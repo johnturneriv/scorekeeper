@@ -138,19 +138,24 @@
             position: absolute;
             right: 2px;
             top: 4px;
-            width: 50px;
-            height: 50px;
-            border: 0;
-            background: transparent;
-            border-radius: 50%;
-            font-size: 32px
+            width: 62px;
+            height: 38px;
+            border: 1px solid var(--line);
+            background: var(--card);
+            color: var(--navy);
+            border-radius: 9px;
+            cursor: pointer
         }
 
         .menu-button:hover {
             background: var(--soft)
         }
 
-        .menu-architect,
+        .menu-label {
+            font: 800 11px Inter, system-ui, sans-serif;
+            letter-spacing: .12em;
+        }
+
         .menu-measure {
             display: none
         }
@@ -159,7 +164,7 @@
             position: absolute;
             z-index: 50;
             right: 4px;
-            top: 55px;
+            top: 66px;
             width: 220px;
             padding: 8px;
             background: #fff;
@@ -192,10 +197,14 @@
         }
 
         .game-code-display {
-            padding: 8px 11px 6px;
+            position: absolute;
+            top: calc(100% + 5px);
+            left: 50%;
+            transform: translateX(-50%);
+            white-space: nowrap;
             color: var(--muted);
             font-family: Inter, system-ui, sans-serif;
-            font-size: 11px;
+            font-size: 10px;
             font-weight: 800;
             letter-spacing: .08em;
             text-transform: uppercase;
@@ -332,11 +341,6 @@
             margin-bottom: 14px;
         }
 
-        .wager-dollar {
-            font-size: 22px;
-            font-weight: 800;
-        }
-
         .wager-amount {
             width: 100%;
             min-width: 0;
@@ -360,166 +364,180 @@
             font-weight: 800;
         }
 
+        #modalCard:has(.winner-popup) {
+            border-radius: 22px;
+            padding: clamp(16px, 5vw, 28px);
+            box-shadow: 0 24px 64px rgba(7, 27, 53, .28);
+        }
+
         .winner-popup {
-            position: relative;
-            text-align: center;
-        }
-
-        .winner-popup.john-disapproved {
-            color: #5f625f
-        }
-
-        .winner-popup.john-disapproved .winner-title {
-            margin-top: 10px;
-            color: #555957;
-            font-family: Inter, system-ui, sans-serif;
-            font-size: 24px;
-            font-style: normal;
-            font-weight: 700;
-            letter-spacing: .02em;
-            text-align: left;
-            padding-right: 132px
-        }
-
-        .winner-popup.john-disapproved .winner-score {
-            text-align: left;
-            padding-right: 132px
-        }
-
-        .winner-popup.john-disapproved .winner-score,
-        .winner-popup.john-disapproved .winner-money-label,
-        .winner-popup.john-disapproved .settlement-title,
-        .winner-popup.john-disapproved .winner-money-total {
-            color: #6c706d
-        }
-
-        .winner-popup.john-disapproved .winner-money {
-            border-color: #b8bbb8;
-            background: #ededeb;
-            box-shadow: none
-        }
-
-        .winner-popup.john-disapproved .winner-done {
-            background: #666a67;
-            color: #f1f1ef
-        }
-
-        .john-protest-stamp {
-            position: absolute;
-            z-index: 2;
-            top: -15px;
-            right: -10px;
-            padding: 8px 11px 7px;
-            border: 4px double #a12d27;
-            color: #a12d27;
-            background: rgba(255, 255, 255, .94);
-            font-family: "Arial Narrow", Inter, sans-serif;
-            font-size: 13px;
-            font-weight: 900;
-            line-height: 1.15;
-            letter-spacing: .08em;
-            opacity: 1;
-            text-align: center;
-            text-transform: uppercase;
-            transform: rotate(7deg)
-        }
-
-        body[data-theme="classic"] .winner-popup:not(.john-disapproved) .winner-title {
-            font-family: "Cormorant Garamond", serif;
-            font-style: italic
-        }
-
-        body[data-theme="poker"] .winner-popup:not(.john-disapproved) .winner-title {
-            font-family: Georgia, "Times New Roman", serif;
-            font-style: normal;
-            font-weight: 800;
-            letter-spacing: .055em
-        }
-
-        body[data-theme="tropical"] .winner-popup:not(.john-disapproved) .winner-title {
-            font-family: "Arial Rounded MT Bold", Inter, system-ui, sans-serif;
-            font-style: normal;
-            font-weight: 900;
-            letter-spacing: .025em
-        }
-
-        body[data-theme="architect"] .winner-popup:not(.john-disapproved) .winner-title {
-            font-family: "Arial Narrow", Inter, system-ui, sans-serif;
-            font-style: normal;
-            font-weight: 900;
-            letter-spacing: .10em;
-            text-transform: uppercase
-        }
-
-        body .winner-popup.john-triumph .winner-title {
-            font-size: clamp(36px, 10vw, 48px);
-            line-height: 1.08;
-            color: var(--red);
-            text-shadow: 2px 2px 0 rgba(168, 134, 69, .30);
-            animation: johnVictoryPulse .72s ease-in-out 2 alternate
-        }
-
-        .winner-popup.john-triumph .winner-score {
+            min-width: 0;
             color: var(--navy);
-            font-size: 15px;
-            font-weight: 900
         }
 
-        .winner-popup.john-triumph .winner-done {
-            background: var(--gold);
-            color: var(--navy)
+        .result-heading {
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--line);
         }
 
-        .winner-popup.john-triumph > :not(.john-confetti) {
-            position: relative;
-            z-index: 2
-        }
-
-        .john-confetti {
-            position: fixed;
-            z-index: 1;
-            inset: 0;
-            overflow: hidden;
-            pointer-events: none
-        }
-
-        .john-confetti i {
-            position: absolute;
-            top: -24px;
-            left: var(--x);
-            width: 9px;
-            height: 16px;
-            border-radius: 2px;
-            background: var(--c);
-            transform: rotate(var(--r));
-            animation: johnConfettiFall var(--t) linear var(--d) forwards
-        }
-
-        @keyframes johnConfettiFall {
-            0% { transform: translate3d(0, -5vh, 0) rotate(0deg) }
-            100% { transform: translate3d(var(--drift), 112vh, 0) rotate(760deg) }
-        }
-
-        @keyframes johnVictoryPulse {
-            from { transform: scale(1) rotate(-1deg) }
-            to { transform: scale(1.06) rotate(1deg) }
+        .result-kicker {
+            margin: 0 0 6px;
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .12em;
+            text-transform: uppercase;
         }
 
         .winner-title {
-            margin: 4px 0 2px;
-            color: var(--red);
-            font-family: "Cormorant Garamond", serif;
-            font-size: 34px;
-            line-height: 1;
-            font-weight: 700;
-            font-style: italic;
+            margin: 0;
+            font-family: Inter, system-ui, sans-serif;
+            font-size: clamp(27px, 7vw, 38px);
+            line-height: 1.12;
+            font-weight: 800;
+            letter-spacing: -.035em;
+            overflow-wrap: anywhere;
         }
 
         .winner-score {
-            margin-bottom: 18px;
+            margin-top: 8px;
             color: var(--muted);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .john-protest-stamp {
+            display: block;
+            width: fit-content;
+            margin: 13px 6px 3px auto;
+            padding: 5px 10px;
+            border: 4px double #a12d27;
+            background: #fff8ee;
+            color: #a12d27;
+            font: 900 12px/1.1 Inter, system-ui, sans-serif;
+            letter-spacing: .09em;
+            text-align: center;
+            text-transform: uppercase;
+            transform: rotate(7deg);
+        }
+
+        .john-victory-callout {
+            margin: 15px 0 0;
+            padding: 12px 14px;
+            border-radius: 12px;
+            background: var(--navy);
+            color: var(--card);
+            font: 900 clamp(20px, 5.8vw, 30px)/1.1 Inter, system-ui, sans-serif;
+            letter-spacing: -.025em;
+            text-transform: uppercase;
+        }
+
+        .john-victory-callout small {
+            display: block;
+            margin-top: 6px;
             font-size: 12px;
             font-weight: 700;
+            letter-spacing: normal;
+            text-transform: none;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .john-victory-callout {
+                animation: johnVictoryEntrance 330ms ease-out both;
+            }
+
+            @keyframes johnVictoryEntrance {
+                0% {
+                    opacity: 0;
+                    transform: scale(.92) rotate(-2deg);
+                }
+
+                65% {
+                    opacity: 1;
+                    transform: scale(1.025);
+                }
+
+                100% {
+                    transform: scale(1);
+                }
+            }
+        }
+
+        .result-form {
+            display: grid;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .result-form label {
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .result-form textarea {
+            width: 100%;
+            min-height: 76px;
+            resize: vertical;
+            padding: 10px 12px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: var(--card);
+            color: var(--navy);
+            font: inherit;
+            font-size: 16px;
+        }
+
+        .result-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .result-actions button {
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 11px 7px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .result-save {
+            background: var(--navy);
+            color: var(--card);
+        }
+
+        .result-delete {
+            background: transparent;
+            color: var(--red);
+        }
+
+        .result-error:empty {
+            display: none;
+        }
+
+        .game-comment-marker {
+            display: inline-block;
+            margin-inline-start: 4px;
+            color: var(--muted);
+            vertical-align: middle;
+        }
+
+        .game-comment {
+            margin: 12px 0;
+            padding: 10px 12px;
+            border-inline-start: 2px solid var(--gold);
+            background: var(--soft);
+            border-radius: 0 8px 8px 0;
+        }
+
+        .game-comment strong {
+            font-size: 12px;
+        }
+
+        .game-comment p {
+            margin: 4px 0 0;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
         }
 
         .winner-money {
@@ -565,17 +583,6 @@
 
         .settlement-row strong {
             white-space: nowrap;
-        }
-
-        .winner-done {
-            width: 100%;
-            margin-top: 18px;
-            padding: 13px;
-            border: 0;
-            border-radius: 10px;
-            background: var(--navy);
-            color: var(--card);
-            font-weight: 800;
         }
 
         .eyebrow {
@@ -1804,8 +1811,13 @@
             height: 8px
         }
 
-        body[data-theme="architect"] .brand-dimension-width:before { left: 0 }
-        body[data-theme="architect"] .brand-dimension-width:after { right: 0 }
+        body[data-theme="architect"] .brand-dimension-width:before {
+            left: 0
+        }
+
+        body[data-theme="architect"] .brand-dimension-width:after {
+            right: 0
+        }
 
         body[data-theme="architect"] .brand-dimension-height {
             left: 207px;
@@ -1823,8 +1835,13 @@
             height: 1px
         }
 
-        body[data-theme="architect"] .brand-dimension-height:before { top: 0 }
-        body[data-theme="architect"] .brand-dimension-height:after { bottom: 0 }
+        body[data-theme="architect"] .brand-dimension-height:before {
+            top: 0
+        }
+
+        body[data-theme="architect"] .brand-dimension-height:after {
+            bottom: 0
+        }
 
         body[data-theme="architect"] .menu-button:hover {
             background: var(--soft)
@@ -1843,16 +1860,12 @@
             box-shadow: 3px 3px 0 rgba(48, 53, 52, .10)
         }
 
-        body[data-theme="architect"] .menu-default {
-            display: none
+        body[data-theme="architect"] .menu-label {
+            font-family: "Arial Narrow", Inter, sans-serif;
         }
 
-        body[data-theme="architect"] .menu-architect {
-            display: block;
-            font-family: "Arial Narrow", Inter, sans-serif;
-            font-size: 11px;
-            font-weight: 900;
-            letter-spacing: .12em
+        body[data-theme="architect"] .game-menu {
+            top: 88px;
         }
 
         body[data-theme="architect"] .menu-measure {
@@ -1888,8 +1901,13 @@
             height: 7px
         }
 
-        body[data-theme="architect"] .menu-measure-width:before { left: 0 }
-        body[data-theme="architect"] .menu-measure-width:after { right: 0 }
+        body[data-theme="architect"] .menu-measure-width:before {
+            left: 0
+        }
+
+        body[data-theme="architect"] .menu-measure-width:after {
+            right: 0
+        }
 
         body[data-theme="architect"] .menu-measure-height {
             right: -15px;
@@ -1907,10 +1925,15 @@
             height: 1px
         }
 
-        body[data-theme="architect"] .menu-measure-height:before { top: 0 }
-        body[data-theme="architect"] .menu-measure-height:after { bottom: 0 }
+        body[data-theme="architect"] .menu-measure-height:before {
+            top: 0
+        }
 
-        body[data-theme="architect"] #scorePage > .page-heading {
+        body[data-theme="architect"] .menu-measure-height:after {
+            bottom: 0
+        }
+
+        body[data-theme="architect"] #scorePage>.page-heading {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 9px;
@@ -2173,7 +2196,7 @@
                 height: 52px
             }
 
-            body[data-theme="architect"] #scorePage > .page-heading {
+            body[data-theme="architect"] #scorePage>.page-heading {
                 gap: 6px
             }
 
@@ -2196,6 +2219,90 @@
             }
         }
 
+
+        #scorePage>.page-heading {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 9px;
+            margin: 12px 0 10px;
+        }
+
+        #scorePage .heading-actions {
+            display: contents;
+        }
+
+        #scorePage #gameStatus {
+            display: none;
+        }
+
+        #scorePage .info-panel {
+            display: flex;
+            min-width: 0;
+            min-height: 52px;
+            padding: 6px 4px;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: var(--soft);
+            cursor: pointer;
+        }
+
+        #scorePage .info-panel:hover {
+            border-color: var(--gold);
+        }
+
+        #scorePage .info-label {
+            display: block;
+            margin-bottom: 4px;
+            color: var(--muted);
+            font-size: 8px;
+            font-weight: 800;
+            letter-spacing: .1em;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        body:not([data-theme="architect"]) #scorePage :is(.dealer-display, .game-timer, .wager-display) {
+            display: block;
+            max-width: 100%;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            color: var(--navy);
+            font-size: clamp(10px, 2.8vw, 13px);
+            font-weight: 800;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        body[data-theme="poker"] #scorePage .info-panel {
+            border-color: var(--gold);
+        }
+
+        .stats-game-row td:nth-child(4),
+        .stats-detail-summary {
+            overflow-wrap: anywhere;
+        }
+
+        .tie-hand-button {
+            padding: 0;
+            border: 0;
+            background: transparent;
+            color: inherit;
+            font: inherit;
+            text-decoration: underline;
+        }
+
+        .tie-player-list {
+            margin-top: 12px;
+        }
+
+        .tie-player-list .manual-name {
+            overflow-wrap: anywhere;
+        }
 
         /* PLAYER LIST / PICKER */
         .modal-backdrop {
@@ -2449,13 +2556,12 @@
                 <div class="brand-sub">GIN RUMMY</div>
             </div>
             <button id="menuButton" class="menu-button" type="button" aria-label="Game menu">
-                <span class="menu-default">☰</span>
-                <span class="menu-architect">MENU</span>
+                <span class="menu-label">MENU</span>
+                <span id="menuGameCode" class="game-code-display">GAME ---</span>
                 <span class="menu-measure menu-measure-width">1 3/4&quot;</span>
                 <span class="menu-measure menu-measure-height">1&quot;</span>
             </button>
             <div id="gameMenu" class="game-menu hidden">
-                <div id="menuGameCode" class="game-code-display">GAME -----</div>
                 <button data-action="join">Join Game</button>
                 <div class="menu-divider"></div>
                 <button data-action="pause">Save & Pause Game</button>
@@ -2566,9 +2672,13 @@
                 const created = data[0];
                 const fresh = createNewGame();
                 fresh.id = created.game_id;
-                fresh.gameCode = created.game_code;
+
                 localStorage.setItem("ginRummyJoinedGameId", fresh.id);
                 await this.insertInitialGame(fresh);
+                const { data: row, error: codeError } = await supabaseClient.from("games")
+                    .select("short_game_code").eq("id", fresh.id).single();
+                if (codeError) throw codeError;
+                fresh.gameCode = row.short_game_code;
                 return fresh;
             },
             async insertInitialGame(g) {
@@ -2579,20 +2689,19 @@
                 if (handError) throw handError;
                 await this.save(g);
             },
-            async save(g) {
+            async save(g, archivedComment) {
                 const elapsed = Number(g.timer?.elapsedMs) || 0;
                 const row = {
                     status: g.status,
                     winning_score: g.winningScore,
                     dealer_player_id: g.dealerId,
                     winner_player_id: g.winnerId,
-                    wager_amount: g.wager?.amount || null,
-                    wager_type: g.wager?.type || "game",
                     timer_elapsed_ms: Math.round(elapsed || 0),
                     timer_started_at: g.timer?.running ? g.timer.startedAt : null,
                     finished_at: g.finishedAt,
                     updated_at: new Date().toISOString()
                 };
+                if (archivedComment) row.game_comment = archivedComment;
                 const { error } = await supabaseClient.from("games").update(row).eq("id", g.id);
                 if (error) throw error;
                 return g;
@@ -2617,14 +2726,21 @@
                 return this.assemble(g, players || [], hands || [], scores);
             },
             assemble(g, players, hands, scores) {
+                const gameHands = hands.map(h => ({
+                    id: h.id,
+                    firstOutPlayerId: h.first_out_player_id,
+                    scores: Object.fromEntries(scores.filter(s => s.hand_id === h.id).map(s => [s.player_id, s.score]))
+                }));
                 return {
-                    id: g.id, gameCode: g.game_code, status: g.status,
+                    id: g.id, gameCode: g.short_game_code, status: g.status,
                     createdAt: g.created_at, updatedAt: g.updated_at, finishedAt: g.finished_at,
                     winningScore: g.winning_score, players: players.map((p, index) => ({ id: p.id, position: p.position ?? index, name: /^player \d+$/i.test(p.name.trim()) ? "Add Name" : p.name })),
-                    hands: hands.map(h => ({ id: h.id, scores: Object.fromEntries(scores.filter(s => s.hand_id === h.id).map(s => [s.player_id, s.score])) })),
+                    hands: g.status === "finished" ? gameHands.filter(hand =>
+                        players.every(player => hand.scores[player.id] != null && hand.scores[player.id] !== "")) : gameHands,
+                    comment: g.game_comment || "",
                     winnerId: g.winner_player_id, currentLeaderId: null, dealerId: g.dealer_player_id,
                     timer: { elapsedMs: Number(g.timer_elapsed_ms) || 0, startedAt: g.timer_started_at, running: g.status === "active" && !!g.timer_started_at },
-                    wager: { amount: g.wager_amount, type: g.wager_type || "game" }
+                    wager: { text: g.wager_text, amount: g.wager_amount, type: g.wager_type || "game" }
                 };
             },
             async loadFinishedGames() {
@@ -2643,24 +2759,36 @@
                 if (value === "") return supabaseClient.from("scores").delete().eq("hand_id", handId).eq("player_id", playerId);
                 return supabaseClient.from("scores").upsert({ hand_id: handId, player_id: playerId, score: Number(value), updated_at: new Date().toISOString() });
             },
+            async saveWager(gameId, wager) {
+                const { error } = await supabaseClient.from("games").update({
+                    wager_amount: wager.amount,
+                    wager_text: wager.text,
+                    wager_type: wager.type,
+                    updated_at: new Date().toISOString()
+                }).eq("id", gameId).select("id").single();
+                if (error) throw error;
+            },
+            async saveFirstOut(handId, playerId) {
+                const { error } = await supabaseClient.from("hands")
+                    .update({ first_out_player_id: playerId }).eq("id", handId)
+                    .is("first_out_player_id", null).select("id").single();
+                if (error) throw error;
+            },
             async addHand(hand, index) { return supabaseClient.from("hands").insert({ id: hand.id, game_id: game.id, hand_number: index + 1 }) },
             async addPlayer(player, index) { return supabaseClient.from("game_players").insert({ id: player.id, game_id: game.id, name: player.name, position: index }) },
             async updatePlayer(player, index) { return supabaseClient.from("game_players").update({ name: player.name, position: index }).eq("id", player.id) },
             async deletePlayer(id) { return supabaseClient.from("game_players").delete().eq("id", id) },
             async join(code) {
-                const { data, error } = await supabaseClient.rpc("join_game", { requested_code: String(code).trim() });
+                const { data, error } = await supabaseClient.rpc("join_game_by_short_code", { requested_code: String(code).trim() });
                 if (error || !data?.length) throw error || new Error("Game code not found.");
                 localStorage.setItem("ginRummyJoinedGameId", data[0].game_id);
                 return this.loadGame(data[0].game_id);
             },
-            async archive(g) {
-                const { data: storedHands } = await supabaseClient.from("hands").select("id").eq("game_id", g.id);
-                const keep = new Set(g.hands.map(h => h.id));
-                const remove = (storedHands || []).filter(h => !keep.has(h.id)).map(h => h.id);
-                if (remove.length) await supabaseClient.from("hands").delete().in("id", remove);
-                await this.save(g);
+            async deleteFinishedGame(gameId) {
+                const { error } = await supabaseClient.from("games").delete()
+                    .eq("id", gameId).eq("status", "finished").select("id").single();
+                if (error) throw error;
             },
-            async deleteFinishedGame(gameId) { const { error } = await supabaseClient.from("games").delete().eq("id", gameId); if (error) throw error },
             async deleteCurrentGame() { const id = game?.id; if (id) { const { error } = await supabaseClient.from("games").delete().eq("id", id); if (error) throw error } localStorage.removeItem("ginRummyJoinedGameId") }
         };
         const playerRepository = {
@@ -2857,11 +2985,11 @@
             showMessage(`${firstPlayer.name} added as the current dealer.`);
         }
 
-        function activateArchitectInfoPanel(selector, action) {
+        function activateInfoPanel(selector, action) {
             const panel = document.querySelector(selector);
             if (!panel) return;
             const activate = event => {
-                if (themeRepository.load() !== "architect" || event.target.closest("button")) return;
+                if (event.target.closest("button")) return;
                 if (event.type === "keydown" && event.key !== "Enter" && event.key !== " ") return;
                 if (event.type === "keydown") event.preventDefault();
                 action();
@@ -2948,31 +3076,77 @@
             })
         }
 
-        function getHandWagerWinner(hand) {
-            if (!game.wager || game.wager.type !== "hand" || Number(game.wager.amount) <= 0) {
-                return null;
-            }
+        function getHandLeaders(hand, players) {
+            if (!players.length || !players.every(p => hand.scores[p.id] !== undefined &&
+                hand.scores[p.id] !== null && hand.scores[p.id] !== "")) return [];
+            const highScore = Math.max(...players.map(p => Number(hand.scores[p.id])));
+            return players.filter(p => Number(hand.scores[p.id]) === highScore);
+        }
 
-            if (!isHandComplete(hand)) {
-                return null;
-            }
+        function hasWager(wager) {
+            return Boolean(wager?.text?.trim() || Number(wager?.amount) > 0);
+        }
 
-            const scores = game.players.map(player => ({
-                player,
-                score: Number(hand.scores[player.id])
-            }));
-
-            const highScore = Math.max(...scores.map(item => item.score));
-            const winners = scores.filter(item => item.score === highScore);
-
-            if (winners.length !== 1) {
-                return null;
-            }
-
+        function getHandWagerWinner(hand, g = game) {
+            if (g.wager?.type !== "hand" || !hasWager(g.wager)) return null;
+            const leaders = getHandLeaders(hand, g.players);
+            const winner = leaders.length > 1
+                ? g.players.find(p => p.id === hand.firstOutPlayerId)
+                : leaders[0];
+            if (!winner) return null;
             return {
-                playerId: winners[0].player.id,
-                payout: Number(game.wager.amount) * (game.players.length - 1)
+                playerId: winner.id,
+                payout: (Number(g.wager.amount) || 0) * (g.players.length - 1)
             };
+        }
+
+        function needsHandTiebreak(hand) {
+            return game.wager?.type === "hand" && hasWager(game.wager) &&
+                getHandLeaders(hand, game.players).length > 1 && !getHandWagerWinner(hand);
+        }
+
+        function openHandTiebreak(hand, onDone) {
+            const gameId = game.id;
+            const handNumber = game.hands.indexOf(hand) + 1;
+            openModal(`
+                <div class="modal-head">
+                    <h3>Who went out first?</h3>
+                    <button class="close-btn" data-close-modal aria-label="Close">×</button>
+                </div>
+                <div class="muted">Hand ${handNumber} tied. The first player out wins the wager.</div>
+                <div class="tie-player-list">
+                    ${game.players.map((p, i) => `<button class="manual-name" data-first-out="${i}">${escapeHtml(p.name)}</button>`).join("")}
+                </div>
+                <div class="muted" id="tieSaveError" role="status"></div>
+            `);
+            modalCard.querySelector("[data-close-modal]").onclick = closeModal;
+            const buttons = [...modalCard.querySelectorAll("[data-first-out]")];
+            const playerIds = game.players.map(p => p.id);
+            buttons.forEach((button, index) => button.onclick = async () => {
+                const currentHand = game.hands.find(h => h.id === hand.id);
+                if (game.id !== gameId || game.status === "finished" || !currentHand ||
+                    !needsHandTiebreak(currentHand) || !game.players.some(p => p.id === playerIds[index])) {
+                    closeModal();
+                    return;
+                }
+                buttons.forEach(choice => choice.disabled = true);
+                const errorNotice = $("tieSaveError");
+                try {
+                    await gameRepository.saveFirstOut(hand.id, playerIds[index]);
+                } catch {
+                    errorNotice.textContent = "Could not save the hand winner. Try again.";
+                    buttons.forEach(choice => choice.disabled = false);
+                    if (game.id === gameId) scheduleRemoteRefresh();
+                    return;
+                }
+                if (game.id !== gameId) return;
+                const savedHand = game.hands.find(h => h.id === hand.id);
+                if (savedHand) savedHand.firstOutPlayerId = playerIds[index];
+                renderGame();
+                if (!errorNotice.isConnected) return;
+                closeModal();
+                onDone?.();
+            });
         }
 
         function renderHands(container) {
@@ -2992,6 +3166,15 @@
                 const num = document.createElement("div");
                 num.className = "round-number";
                 num.textContent = handIndex + 1;
+                if (game.status !== "finished" && needsHandTiebreak(hand)) {
+                    const resolve = document.createElement("button");
+                    resolve.type = "button";
+                    resolve.className = "tie-hand-button";
+                    resolve.textContent = handIndex + 1;
+                    resolve.setAttribute("aria-label", `Resolve the wager tie for hand ${handIndex + 1}`);
+                    resolve.onclick = () => openHandTiebreak(hand);
+                    num.replaceChildren(resolve);
+                }
                 row.appendChild(num);
 
                 const handWagerWinner = getHandWagerWinner(hand);
@@ -3023,7 +3206,7 @@
                     if (handWagerWinner?.playerId === p.id) {
                         const payout = document.createElement("span");
                         payout.className = "hand-payout";
-                        payout.textContent = `+$${handWagerWinner.payout}`;
+                        payout.textContent = handWagerWinner.payout > 0 ? `+$${handWagerWinner.payout}` : "Won wager";
                         wrap.appendChild(payout);
                     }
 
@@ -3108,7 +3291,7 @@
             if (dealerDisplay) dealerDisplay.textContent = dealer?.name?.trim().toUpperCase() || "—";
 
             const menuGameCode = $("menuGameCode");
-            if (menuGameCode) menuGameCode.textContent = game.gameCode ? `GAME ${game.gameCode}` : "GAME -----";
+            if (menuGameCode) menuGameCode.textContent = game.gameCode ? `GAME ${game.gameCode}` : "GAME ---";
 
             const gameFinished = game.status === "finished";
             $("finishButton").textContent = gameFinished ? "GAME ENDED & SAVED" : "END GAME";
@@ -3130,18 +3313,19 @@
             if (!wagerDisplay) return;
 
             const wager = game.wager;
-            const hasWager = wager && Number(wager.amount) > 0;
+            const wagerSet = hasWager(wager);
             const locked = isWagerLocked();
             const winner = determineWinner();
 
-            if (!hasWager) {
+            if (!wagerSet) {
                 wagerDisplay.textContent = locked ? "NO WAGER 🔒" : "+ ADD WAGER";
             } else {
                 const typeLabel = wager.type === "hand" ? "HAND" : "GAME";
-                wagerDisplay.textContent = `$${Number(wager.amount)} · ${typeLabel}${locked && !winner ? " 🔒" : ""}`;
+                wagerDisplay.textContent = `${wager.text || `$${Number(wager.amount)}`} · ${typeLabel}${locked && !winner ? " 🔒" : ""}`;
             }
 
-            if (winner && hasWager) {
+            wagerDisplay.title = wagerDisplay.textContent;
+            if (winner && wagerSet) {
                 wagerDisplay.disabled = false;
                 wagerDisplay.classList.remove("locked");
                 wagerDisplay.onclick = showWinnerPopup;
@@ -3178,17 +3362,9 @@
         </div>
 
         <div class="wager-amount-wrap">
-            <span class="wager-dollar">$</span>
-            <input
-                id="wagerAmount"
-                class="wager-amount"
-                type="number"
-                inputmode="decimal"
-                min="0"
-                step="1"
-                placeholder="0"
-                value="${game.wager.amount ?? ""}"
-            >
+            <input id="wagerAmount" class="wager-amount" type="text"
+                autocomplete="off" maxlength="120" aria-label="Wager"
+                placeholder="e.g. $5 or pay for dinner">
         </div>
 
         <button id="saveWager" class="wager-save">SAVE WAGER</button>
@@ -3209,22 +3385,35 @@
                 };
             });
 
-            $("saveWager").onclick = () => {
-                const amount = Number($("wagerAmount").value);
-
-                if (!Number.isFinite(amount) || amount <= 0) {
-                    $("wagerAmount").focus();
+            const input = $("wagerAmount");
+            input.value = game.wager.text || (game.wager.amount ? String(game.wager.amount) : "");
+            input.addEventListener("keydown", event => {
+                if (event.key === "Enter") $("saveWager").click();
+            });
+            $("saveWager").onclick = async () => {
+                const value = input.value.trim();
+                const monetary = /^\$?\s*(?:[+-]?\d+(?:\.\d{0,2})?|\.\d{1,2})$/.test(value);
+                const amount = monetary ? Number(value.replace("$", "")) : null;
+                if (!value || (monetary && (!Number.isFinite(amount) || amount <= 0))) {
+                    input.focus();
                     return;
                 }
 
-                game.wager = {
-                    amount,
-                    type: selectedType
-                };
-
-                closeModal();
+                const current = game;
+                const wager = { amount, text: monetary ? null : value, type: selectedType };
+                const button = $("saveWager");
+                button.disabled = true;
+                try {
+                    await gameRepository.saveWager(current.id, wager);
+                } catch {
+                    showMessage("Could not save the wager. Try again.");
+                    button.disabled = false;
+                    return;
+                }
+                if (game.id !== current.id) return;
+                game.wager = wager;
+                if (button.isConnected) closeModal();
                 renderGameStatus();
-                gameRepository.save(game);
             };
         }
 
@@ -3252,7 +3441,7 @@
             }
 
             const finishCompletedRow = () => {
-                if (!isHandComplete(game.hands[handIndex])) return;
+                if (game.hands[handIndex]?.id !== hand.id || !isHandComplete(game.hands[handIndex])) return;
 
                 if (document.activeElement === input) {
                     completedHandTimers.set(hand.id, setTimeout(finishCompletedRow, 100));
@@ -3262,37 +3451,28 @@
                 completedHandTimers.delete(hand.id);
 
                 const completedHand = game.hands[handIndex];
-                if (dealerProcessedHandIds.has(completedHand.id)) {
-                    renderGame();
-                    focusScoreCell(Math.min(handIndex + 1, game.hands.length - 1), 0);
-                    return;
-                }
-                dealerProcessedHandIds.add(completedHand.id);
-
-                const currentDealerIndex = Math.max(
-                    0,
-                    game.players.findIndex(p => p.id === game.dealerId)
-                );
-
-                const nextDealerIndex = (currentDealerIndex + 1) % game.players.length;
-                game.dealerId = game.players[nextDealerIndex].id;
-                gameRepository.save(game);
-                if (determineWinner()) {
-                    renderGame();
-                    showWinnerPopup();
-                    return;
+                if (!dealerProcessedHandIds.has(completedHand.id)) {
+                    dealerProcessedHandIds.add(completedHand.id);
+                    const dealerIndex = Math.max(0, game.players.findIndex(p => p.id === game.dealerId));
+                    game.dealerId = game.players[(dealerIndex + 1) % game.players.length].id;
+                    gameRepository.save(game);
                 }
 
-                if (handIndex === game.hands.length - 1) {
+                const winner = determineWinner();
+                if (!winner && handIndex === game.hands.length - 1) {
                     const newHand = createEmptyHand();
                     game.hands.push(newHand);
                     gameRepository.addHand(newHand, game.hands.length - 1);
-                    renderGame();
-                    focusScoreCell(game.hands.length - 1, 0);
-                } else {
-                    renderGame();
-                    focusScoreCell(handIndex + 1, 0);
                 }
+                renderGame();
+
+                const continueGame = () => {
+                    if (winner) showWinnerPopup();
+                    else focusScoreCell(Math.min(handIndex + 1, game.hands.length - 1), 0);
+                };
+                if (!modalBackdrop.classList.contains("hidden")) return;
+                if (needsHandTiebreak(completedHand)) openHandTiebreak(completedHand, continueGame);
+                else continueGame();
             };
 
             completedHandTimers.set(hand.id, setTimeout(finishCompletedRow, 1500));
@@ -3471,7 +3651,7 @@
             showMessage("Game saved and paused.");
         }
         function getWagerSettlement() {
-            if (!game.wager || Number(game.wager.amount) <= 0) {
+            if (!game.wager || !(Number(game.wager.amount) > 0)) {
                 return null;
             }
 
@@ -3725,25 +3905,13 @@
         function playDetectedWinnerSound() {
             const winner = determineWinner();
             if (!winner) return;
-            const hasWager = game.wager && Number(game.wager.amount) > 0;
-            const settlement = hasWager ? getWagerSettlement() : null;
+            const settlement = getWagerSettlement();
             gameSounds.playWin(game.id, winner.name, !!settlement && Number(settlement.balances[winner.id]) > 0);
         }
 
-        function renderJohnConfetti() {
-            const colors = ["#b5231d", "#c49332", "#1f6f58", "#264f87", "#f0d86b"];
-            const pieces = Array.from({ length: 34 }, (_, index) => {
-                const x = (index * 29) % 100;
-                const delay = ((index * 7) % 18) / 10;
-                const duration = 2.7 + ((index * 11) % 16) / 10;
-                const rotation = (index * 47) % 180;
-                const drift = `${((index % 7) - 3) * 13}px`;
-                return `<i style="--x:${x}%;--d:${delay}s;--t:${duration}s;--r:${rotation}deg;--drift:${drift};--c:${colors[index % colors.length]}"></i>`;
-            }).join("");
-            return `<div class="john-confetti" aria-hidden="true">${pieces}</div>`;
-        }
-
         function showWinnerPopup() {
+            const pendingTie = game.hands.find(needsHandTiebreak);
+            if (pendingTie) return openHandTiebreak(pendingTie, showWinnerPopup);
             const winner = determineWinner() || determineLeader();
             if (!winner) return;
             const johnModeActive = gameSounds.isJohnModeEnabled();
@@ -3752,13 +3920,16 @@
             const johnTriumph = johnModeActive && johnWon;
 
             const wager = game.wager;
-            const hasWager = wager && Number(wager.amount) > 0;
-            const settlement = hasWager ? getWagerSettlement() : null;
+            const settlement = getWagerSettlement();
             playDetectedWinnerSound();
 
             let moneyHtml = "";
 
-            if (hasWager && settlement) {
+            if (wager?.text && wager.type === "game") {
+                moneyHtml = `<div class="winner-money"><div class="winner-money-label">wager won</div>
+                    <strong>${escapeHtml(wager.text)}</strong></div>`;
+            }
+            if (settlement) {
                 if (wager.type === "game") {
                     const winnings = Math.max(0, settlement.balances[winner.id]);
 
@@ -3806,56 +3977,123 @@
                 }
             }
 
+            const johnAside = johnDisapproved ? '<p class="john-protest-stamp">Accepted<br>under protest</p>'
+                : johnTriumph ? '<p class="john-victory-callout">Just like I drew it up. <span aria-hidden="true">🏆</span><small>Go ahead, check the score again.</small></p>' : "";
+
             openModal(`
-        <div class="winner-popup${johnDisapproved ? " john-disapproved" : ""}${johnTriumph ? " john-triumph" : ""}">
-            ${johnTriumph ? renderJohnConfetti() : ""}
-            ${johnDisapproved ? '<div class="john-protest-stamp">Result accepted<br>under protest</div>' : ""}
-            <div class="winner-title">${johnTriumph ? "👑 JOHN WINS!!! 🔥" : `${escapeHtml(winner.name)} ${johnDisapproved ? "wins." : "WINS!"}`}</div>
-            <div class="winner-score">${johnDisapproved ? `Final score...${getPlayerTotal(winner.id)} 😒` : johnTriumph ? `FINAL SCORE: ${getPlayerTotal(winner.id)} 🏆 — AS DESIGNED` : `Final score: ${getPlayerTotal(winner.id)}`}</div>
+                <div class="winner-popup">
+                    <header class="result-heading">
+                        <p class="result-kicker">Game result</p>
+                        <h3 class="winner-title">${escapeHtml(winner.name)} wins</h3>
+                        <div class="winner-score">${getPlayerTotal(winner.id)} points</div>
+                        ${johnAside}
+                    </header>
+                    ${moneyHtml}
+                    ${gameResultForm()}
+                </div>
+            `);
+            bindGameResultForm(winner.id);
+        }
 
-            ${moneyHtml}
+        function gameResultForm() {
+            return `<form class="result-form" id="gameResultForm">
+                <label for="gameComment">Game comment <span class="muted">(optional)</span></label>
+                <textarea id="gameComment" maxlength="280" rows="2"></textarea>
+                <div class="result-actions">
+                    <button class="result-save" type="submit">Save game</button>
+                    <button class="result-delete" type="button" id="deleteEndedGame">Delete game</button>
+                </div>
+                <div class="result-error" role="status"></div>
+            </form>`;
+        }
 
-            <button id="winnerDone" class="winner-done">${johnDisapproved ? "DONE 🙄" : johnTriumph ? "VICTORY CONFIRMED 😎" : "DONE"}</button>
-        </div>
-    `);
+        function bindGameResultForm(winnerId) {
+            const form = $("gameResultForm");
+            const field = $("gameComment");
+            const buttons = [...form.querySelectorAll("button")];
+            const errorNotice = form.querySelector(".result-error");
+            const gameId = game.id;
+            const finish = async shouldSave => {
+                if (game.id !== gameId || game.status === "finished" || buttons[0].disabled) return;
+                if (!shouldSave && !confirm("Are you sure you want to delete this game?")) return;
+                if (shouldSave && game.hands.some(needsHandTiebreak)) {
+                    errorNotice.textContent = "Resolve the tied hand wager before saving.";
+                    return;
+                }
 
-            $("winnerDone").onclick = closeModal;
+                const comment = field.value.trim();
+                buttons.forEach(button => button.disabled = true);
+                field.readOnly = true;
+                errorNotice.textContent = "";
+                try {
+                    if (shouldSave) {
+                        const finishedAt = new Date().toISOString();
+                        const archived = {
+                            ...game, status: "finished", winnerId, finishedAt,
+                            comment, timer: { elapsedMs: getGameElapsedMs(), startedAt: null, running: false }
+                        };
+                        await gameRepository.save(archived, comment);
+                        game = archived;
+                    } else {
+                        await gameRepository.deleteCurrentGame();
+                        game.status = "finished";
+                    }
+                } catch (error) {
+                    console.error(error);
+                    errorNotice.textContent = shouldSave ? "Could not save this game. Try again." : "Could not delete this game. Try again.";
+                    buttons.forEach(button => button.disabled = false);
+                    field.readOnly = false;
+                    return;
+                }
+
+                closeModal();
+                stopGameTimer();
+                unsubscribeFromGame();
+                gameSounds.resetJohnMode();
+                if (shouldSave) broadcastStatsChanged();
+                const message = shouldSave ? "Game saved." : "Game deleted.";
+                try {
+                    game = await gameRepository.create();
+                    subscribeToGame();
+                } catch (error) {
+                    console.error(error);
+                    showPage("score");
+                    showMessage(`${message} Reload to start a new game.`);
+                    return;
+                }
+                showPage("score");
+                showMessage(message);
+            };
+
+            form.onsubmit = event => {
+                event.preventDefault();
+                finish(true);
+            };
+            $("deleteEndedGame").onclick = () => finish(false);
         }
 
         function finishGame() {
+            const pendingTie = game.hands.find(needsHandTiebreak);
+            if (pendingTie) return openHandTiebreak(pendingTie, finishGame);
             if (completedHands().length === 0) return showMessage("Enter at least one complete hand first.");
-            stopGameTimer();
-            const leader = determineLeader();
-            openModal(`<div class="modal-head"><h3>end game?</h3><button class="close-btn" data-close-modal>×</button></div><div class="muted" style="line-height:1.5;margin-bottom:14px">Choose whether to save this game to game history or delete it.</div><button class="manual-name" id="saveEndedGame">save game</button><button class="manual-name" id="deleteEndedGame" style="color:var(--red);border-color:var(--red)">delete game</button>`);
+            openModal(`<div class="modal-head"><h3>End game?</h3>
+                <button class="close-btn" data-close-modal aria-label="Close">×</button>
+                </div>${gameResultForm()}`);
             modalCard.querySelector("[data-close-modal]").onclick = closeModal;
-            $("saveEndedGame").onclick = () => saveEndedGame(leader?.id || null);
-            $("deleteEndedGame").onclick = deleteEndedGame
-        }
-
-        async function saveEndedGame(winnerId) {
-            closeModal(); stopGameTimer(); game.hands = completedHands(); game.status = "finished"; game.finishedAt = new Date().toISOString(); game.updatedAt = game.finishedAt; game.winnerId = winnerId;
-            await gameRepository.archive(game);
-            broadcastStatsChanged();
-            gameSounds.resetJohnMode();
-            unsubscribeFromGame();
-            game = await gameRepository.create(); subscribeToGame(); renderGame(); await renderStats(); showPage("score"); showMessage("Game saved. New game created.")
-        }
-
-        async function deleteEndedGame() {
-            closeModal(); gameSounds.resetJohnMode(); await gameRepository.deleteCurrentGame(); unsubscribeFromGame(); game = await gameRepository.create(); subscribeToGame(); renderGame(); showPage("score"); showMessage("Game deleted.")
+            bindGameResultForm(determineLeader()?.id || null);
         }
 
         async function deleteGame() { if (!confirm("Delete this game? This cannot be undone.")) return; gameSounds.resetJohnMode(); await gameRepository.deleteCurrentGame(); unsubscribeFromGame(); game = await gameRepository.create(); subscribeToGame(); renderGame(); showPage("score") }
         function openSettings() { const value = prompt("Winning score:", game.winningScore); if (!value) return; const score = Number(value); if (!Number.isFinite(score) || score <= 0) return showMessage("Enter a valid winning score."); game.winningScore = score; gameRepository.save(game); showMessage(`Winning score set to ${score}.`) }
         function joinGame() {
-            openModal(`<div class="modal-head"><h3>join game</h3><button class="close-btn" data-close-modal>×</button></div><input id="joinGameCode" class="join-code-input" type="text" inputmode="numeric" maxlength="5" placeholder="00000" autocomplete="off"><div id="joinCodeError" class="join-code-error"></div><button id="submitJoinCode" class="manual-name">JOIN GAME</button>`);
+            openModal(`<div class="modal-head"><h3>join game</h3><button class="close-btn" data-close-modal>×</button></div><input id="joinGameCode" class="join-code-input" type="text" inputmode="numeric" maxlength="3" placeholder="000" autocomplete="off"><div id="joinCodeError" class="join-code-error"></div><button id="submitJoinCode" class="manual-name">JOIN GAME</button>`);
             const input = $("joinGameCode");
             const errorNotice = $("joinCodeError");
             const submit = async () => {
                 const code = input.value.trim();
                 errorNotice.textContent = "";
-                if (!/^\d{5}$/.test(code)) {
-                    errorNotice.textContent = "Enter a valid 5-digit game code.";
+                if (!/^\d{3}$/.test(code)) {
+                    errorNotice.textContent = "Enter a valid 3-digit game code.";
                     input.focus();
                     return;
                 }
@@ -3908,13 +4146,11 @@
 
             if (g.wager.type === "hand") {
                 for (const hand of g.hands) {
-                    if (!g.players.every(p => hand.scores[p.id] !== undefined && hand.scores[p.id] !== null && hand.scores[p.id] !== "")) continue;
-                    const high = Math.max(...g.players.map(p => Number(hand.scores[p.id])));
-                    const winners = g.players.filter(p => Number(hand.scores[p.id]) === high);
-                    if (winners.length !== 1) continue;
+                    const result = getHandWagerWinner(hand, g);
+                    if (!result) continue;
                     for (const player of g.players) {
-                        if (player.id === winners[0].id) continue;
-                        balances[winners[0].id] += amount;
+                        if (player.id === result.playerId) continue;
+                        balances[result.playerId] += amount;
                         balances[player.id] -= amount;
                     }
                 }
@@ -3940,7 +4176,12 @@
             return `${amount > 0 ? "+" : amount < 0 ? "−" : ""}$${Math.abs(amount)}`;
         }
 
+        const gameCommentMarker = `<svg class="game-comment-marker" width="13" height="13" viewBox="0 0 16 16" role="img" aria-label="Has a game comment" fill="none" stroke="currentColor">
+            <title>Has a game comment</title><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z" stroke-linejoin="round"/>
+        </svg>`;
+
         function formatArchivedWager(g) {
+            if (g.wager?.text) return escapeHtml(g.wager.text);
             const amount = Number(g.wager?.amount) || 0;
             if (amount <= 0) return "No wager";
             return `$${amount} ${g.wager.type === "hand" ? "per hand" : "per game"}`;
@@ -4042,8 +4283,14 @@
         }
         function renderStatsByGame(s) {
             const games = s.games.slice().sort((a, b) => new Date(b.finishedAt || b.updatedAt) - new Date(a.finishedAt || a.updatedAt));
-            $("statsOverview").innerHTML = `<div class="card player-summary"><div class="stats-section-head"><div class="section-title">by game</div><div class="stats-section-count">${games.length} total game${games.length === 1 ? "" : "s"}</div></div><table class="summary-table stats-list-table"><thead><tr><th>date</th><th>winner</th><th>score</th><th>wager</th><th>time</th></tr></thead><tbody>${games.length ? games.map(g => { const w = g.players.find(p => p.id === g.winnerId); const winningScore = w ? g.hands.reduce((total, hand) => total + Number(hand.scores[w.id] || 0), 0) : "—"; return `<tr class="stats-game-row" data-stats-game-id="${g.id}" style="cursor:pointer"><td>${formatDate(g.finishedAt || g.updatedAt)}</td><td>${escapeHtml(w?.name || "—")}</td><td>${winningScore}</td><td>${formatArchivedWager(g)}</td><td>${formatGameDuration(g.timer?.elapsedMs || 0)}</td></tr>` }).join("") : '<tr><td colspan="5">No finished games yet.</td></tr>'}</tbody></table></div>`;
-            $("statsOverview").querySelectorAll("[data-stats-game-id]").forEach(row => row.onclick = () => toggleStatsGameDetail(row, row.dataset.statsGameId, games))
+            $("statsOverview").innerHTML = `<div class="card player-summary"><div class="stats-section-head"><div class="section-title">by game</div><div class="stats-section-count">${games.length} total game${games.length === 1 ? "" : "s"}</div></div><table class="summary-table stats-list-table"><thead><tr><th>date</th><th>winner</th><th>score</th><th>wager</th><th>time</th><th></th></tr></thead><tbody>${games.length ? games.map(g => { const w = g.players.find(p => p.id === g.winnerId); const winningScore = w ? g.hands.reduce((total, hand) => total + Number(hand.scores[w.id] || 0), 0) : "—"; return `<tr class="stats-game-row" data-stats-game-id="${g.id}" style="cursor:pointer"><td>${formatDate(g.finishedAt || g.updatedAt)}</td><td>${escapeHtml(w?.name || "—")}${g.comment ? gameCommentMarker : ""}</td><td>${winningScore}</td><td>${formatArchivedWager(g)}</td><td>${formatGameDuration(g.timer?.elapsedMs || 0)}</td><td><button type="button" class="stats-delete-button" data-delete-finished-game="${g.id}" aria-label="Delete game from ${formatDate(g.finishedAt || g.updatedAt)}">✕</button></td></tr>` }).join("") : '<tr><td colspan="6">No finished games yet.</td></tr>'}</tbody></table></div>`;
+            $("statsOverview").querySelectorAll("[data-stats-game-id]").forEach(row => row.onclick = () => toggleStatsGameDetail(row, row.dataset.statsGameId, games));
+            $("statsOverview").querySelectorAll("[data-delete-finished-game]").forEach(button => {
+                button.onclick = event => {
+                    event.stopPropagation();
+                    deleteFinishedGame(button.dataset.deleteFinishedGame, button);
+                };
+            });
         }
 
         function showPlayerWinnings(name, stats) {
@@ -4059,14 +4306,16 @@
             await renderStats();
         }
 
-        async function deleteFinishedGame(gameId) {
-            if (!confirm("Delete this game from history? This cannot be undone.")) return;
+        async function deleteFinishedGame(gameId, button) {
+            if (button.disabled || !confirm("Delete this game from history? This cannot be undone.")) return;
+            button.disabled = true;
             try {
                 await gameRepository.deleteFinishedGame(gameId);
                 await renderStats();
                 broadcastStatsChanged();
                 showMessage("Game deleted from history.");
             } catch {
+                button.disabled = false;
                 showMessage("This game could not be deleted.");
             }
         }
@@ -4081,9 +4330,12 @@
             const settlement = getArchivedGameSettlement(g);
             const detail = document.createElement("tr");
             detail.className = "stats-game-detail-row";
-            detail.innerHTML = `<td colspan="5"><div class="inline-game-detail"><div class="inline-game-meta"><span>${formatDateTime(g.finishedAt || g.updatedAt)}</span><span>${formatGameDuration(g.timer?.elapsedMs || 0)}</span></div><div class="stats-detail-summary"><strong>${escapeHtml(winner?.name || "—")} won</strong><span>Wager: ${formatArchivedWager(g)}</span><span>Winner's proceeds: ${formatMoney(settlement.winnerProceeds)}</span></div><div class="inline-score-wrap"><table class="inline-score-table"><thead><tr><th>#</th>${g.players.map(p => `<th class="${p.id === g.winnerId ? "winner-col" : ""}">${escapeHtml(p.name)}</th>`).join("")}</tr></thead><tbody>${g.hands.map((h, i) => `<tr><td>${i + 1}</td>${g.players.map(p => `<td class="${p.id === g.winnerId ? "winner-col" : ""}">${h.scores[p.id] ?? "—"}</td>`).join("")}</tr>`).join("")}<tr><td>Σ</td>${g.players.map(p => `<td class="${p.id === g.winnerId ? "winner-col" : ""}"><strong>${totals[p.id]}</strong></td>`).join("")}</tr></tbody></table></div><button class="manual-name" data-delete-finished-game="${g.id}" style="color:var(--red);border-color:var(--red);margin-top:14px">delete game</button></div></td>`;
+            detail.innerHTML = `<td colspan="6"><div class="inline-game-detail"><div class="inline-game-meta"><span>${formatDateTime(g.finishedAt || g.updatedAt)}</span><span>${formatGameDuration(g.timer?.elapsedMs || 0)}</span></div><div class="stats-detail-summary"><strong>${escapeHtml(winner?.name || "—")} won</strong><span>Wager: ${formatArchivedWager(g)}</span>${g.wager?.text ? "" : `<span>Winner's proceeds: ${formatMoney(settlement.winnerProceeds)}</span>`}</div>${g.comment ? `<div class="game-comment"><strong>Game comment</strong><p>${escapeHtml(g.comment)}</p></div>` : ""}<div class="inline-score-wrap"><table class="inline-score-table"><thead><tr><th>#</th>${g.players.map(p => `<th class="${p.id === g.winnerId ? "winner-col" : ""}">${escapeHtml(p.name)}</th>`).join("")}</tr></thead><tbody>${g.hands.map((h, i) => `<tr><td>${i + 1}</td>${g.players.map(p => `<td class="${p.id === g.winnerId ? "winner-col" : ""}">${h.scores[p.id] ?? "—"}</td>`).join("")}</tr>`).join("")}<tr><td>Σ</td>${g.players.map(p => `<td class="${p.id === g.winnerId ? "winner-col" : ""}"><strong>${totals[p.id]}</strong></td>`).join("")}</tr></tbody></table></div><button class="manual-name" data-delete-finished-game="${g.id}" style="color:var(--red);border-color:var(--red);margin-top:14px">delete game</button></div></td>`;
             row.insertAdjacentElement("afterend", detail)
-            detail.querySelector("[data-delete-finished-game]").onclick = event => { event.stopPropagation(); deleteFinishedGame(gameId) }
+            detail.querySelector("[data-delete-finished-game]").onclick = event => {
+                event.stopPropagation();
+                deleteFinishedGame(gameId, event.currentTarget);
+            };
         }
 
         function formatDate(v) { if (!v) return "—"; return new Date(v).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }) }
@@ -4114,9 +4366,10 @@
                     return;
                 }
 
+                const gameId = game.id;
                 const previousDealerId = game.dealerId;
-                const fresh = await gameRepository.loadGame(game.id);
-                if (!fresh) return;
+                const fresh = await gameRepository.loadGame(gameId);
+                if (!fresh || game.id !== gameId) return;
                 if (fresh.dealerId !== previousDealerId) {
                     const latestCompletedHand = [...fresh.hands].reverse().find(hand =>
                         fresh.players.every(player => hand.scores[player.id] !== undefined && hand.scores[player.id] !== null && hand.scores[player.id] !== "")
@@ -4136,6 +4389,7 @@
             const input = document.querySelector(`.score-cell[data-player-id="${row.player_id}"][data-hand-index="${game.hands.indexOf(hand)}"]`);
             if (input && document.activeElement !== input) input.value = payload.eventType === "DELETE" ? "" : payload.new.score;
             updateTotalsOnly();
+            if (game.wager?.type === "hand" && isHandComplete(hand)) scheduleRemoteRefresh();
             playDetectedWinnerSound();
         }
         function applyRealtimePlayer(payload) {
@@ -4229,14 +4483,14 @@
             if (gameMenu.contains(event.target) || menuButton.contains(event.target)) return;
             closeMenu();
         }, true);
-        modalBackdrop.addEventListener("click", e => { if (e.target === modalBackdrop) closeModal() });
+        modalBackdrop.addEventListener("click", e => { if (e.target === modalBackdrop && !$("gameResultForm")?.querySelector("button:disabled")) closeModal() });
         $("finishButton").onclick = finishGame;
         $("gameTimer").onclick = openTimerControls;
         $("addPlayerButton").onclick = addPlayer;
         enableJohnModeLogoHold();
-        activateArchitectInfoPanel(".dealer-panel", openDealerPicker);
-        activateArchitectInfoPanel(".timer-panel", () => $("gameTimer").click());
-        activateArchitectInfoPanel(".wager-panel", () => $("wagerDisplay").click());
+        activateInfoPanel(".dealer-panel", openDealerPicker);
+        activateInfoPanel(".timer-panel", () => $("gameTimer").click());
+        activateInfoPanel(".wager-panel", () => $("wagerDisplay").click());
         document.querySelectorAll("[data-page]").forEach(b => b.addEventListener("click", () => showPage(b.dataset.page)));
         document.querySelectorAll("[data-stats-tab]").forEach(b => b.addEventListener("click", () => { currentStatsTab = b.dataset.statsTab; renderStats() }));
         initializeApp();
