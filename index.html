@@ -516,28 +516,110 @@
         }
 
         .game-comment-marker {
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
             margin-inline-start: 4px;
-            color: var(--muted);
+            color: #007aff;
+            font-size: 12px;
+            line-height: 1;
             vertical-align: middle;
         }
 
-        .game-comment {
-            margin: 12px 0;
-            padding: 10px 12px;
-            border-inline-start: 2px solid var(--gold);
+        .game-comment-marker[hidden] {
+            display: none;
+        }
+
+        .comments-thread {
+            margin-top: 14px;
+            text-align: left;
+            white-space: normal;
+        }
+
+        .comments-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .comments-heading h4 {
+            margin: 0;
+        }
+
+        .comments-thread .manual-name {
+            width: auto;
+            margin: 0;
+            padding: 6px 10px;
+        }
+
+        .comment-bubble {
+            position: relative;
+            width: fit-content;
+            max-width: min(90%, 440px);
+            margin: 0 0 8px;
+            padding: 8px 30px 8px 11px;
+            border: 1px solid var(--line);
+            border-radius: 10px 10px 10px 2px;
+            background: var(--card);
+            color: var(--navy);
+            overflow-wrap: anywhere;
+        }
+
+        .comment-bubble:nth-child(even) {
+            margin-left: auto;
+            border-radius: 10px 10px 2px 10px;
+        }
+
+        .comment-delete {
+            position: absolute;
+            inset-block-start: 3px;
+            inset-inline-end: 3px;
+            width: 24px;
+            height: 24px;
+            padding: 0;
+            border: 0;
+            border-radius: 4px;
+            background: transparent;
+            color: inherit;
+            font-size: 16px;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        .comment-delete:hover,
+        .comment-delete:focus-visible {
             background: var(--soft);
-            border-radius: 0 8px 8px 0;
         }
 
-        .game-comment strong {
-            font-size: 12px;
+        .comment-bubble time {
+            margin-inline-start: 6px;
+            color: var(--muted);
+            font-size: 10px;
         }
 
-        .game-comment p {
+        .comment-bubble p {
             margin: 4px 0 0;
             white-space: pre-wrap;
-            overflow-wrap: anywhere;
+        }
+
+        .history-form button[type="submit"] {
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 11px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .history-form input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: var(--card);
+            color: var(--navy);
+            font: inherit;
         }
 
         .winner-money {
@@ -657,18 +739,28 @@
             justify-content: center;
             gap: 4px;
             min-width: 0;
-            height: 26px;
+            min-height: 26px;
+        }
+
+        .scorecard-medal {
+            flex: none;
+            font-size: 16px;
+            line-height: 1;
         }
 
         .player-name-text {
             display: block;
             min-width: 0;
             max-width: 100%;
-            overflow: hidden;
+            overflow-wrap: anywhere;
             white-space: nowrap;
             font-size: 14px;
             line-height: 1.1;
             font-weight: 800
+        }
+
+        .player-name-text.wrap-name {
+            white-space: normal;
         }
 
 
@@ -862,6 +954,85 @@
             margin-bottom: 18px
         }
 
+        .stats-tabs {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+
+        .stats-tabs .tab {
+            font-size: 12px;
+        }
+
+        .lineup-picker,
+        .lineup-standings {
+            padding: 14px;
+            margin-bottom: 12px;
+        }
+
+        .lineup-picker label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 800;
+        }
+
+        .lineup-picker select {
+            width: 100%;
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            padding: 8px;
+            background: var(--soft);
+            color: inherit;
+            font: inherit;
+        }
+
+        .lineup-stats-standings {
+            width: 94%;
+            max-width: 520px;
+            margin-inline: auto;
+        }
+
+        .lineup-stats-standings p {
+            text-align: center;
+        }
+
+        .lineup-standings h4 {
+            margin: 0 0 8px;
+        }
+
+        .lineup-standings p {
+            margin: 8px 0 0;
+            font-size: 12px;
+        }
+
+        .lineup-standing {
+            display: grid;
+            grid-template-columns: 4.5rem minmax(0, 1fr) auto;
+            gap: 8px;
+            align-items: baseline;
+            padding: 6px 0;
+        }
+
+        .lineup-standing strong {
+            overflow-wrap: anywhere;
+        }
+
+        .lineup-stats-standings .lineup-standing {
+            grid-template-columns: 3.3rem minmax(0, 1fr) 6.5ch 4ch minmax(5ch, 9ch);
+            gap: clamp(3px, 1.1vw, 8px);
+            font-size: clamp(11px, 3vw, 13px);
+        }
+
+        .lineup-standing small {
+            font-size: inherit;
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+
+        .lineup-standing .lineup-balance {
+            white-space: normal;
+            overflow-wrap: anywhere;
+        }
+
         .tab {
             width: 100%;
             min-width: 0;
@@ -927,24 +1098,22 @@
             font-size: 12px
         }
 
-        .summary-table th,
-        .summary-table td {
+        .summary-table > :is(thead, tbody) > tr > :is(th, td) {
             padding: 11px 7px;
             border-bottom: 1px solid var(--line);
             text-align: right
         }
 
-        .summary-table th:first-child,
-        .summary-table td:first-child {
+        .summary-table > :is(thead, tbody) > tr > :first-child {
             text-align: left
         }
 
-        .summary-table th {
+        .summary-table > thead th {
             font-size: 9px;
             text-transform: uppercase
         }
 
-        .summary-table tr:first-of-type td:first-child {
+        .summary-table > tbody > tr:first-of-type > td:first-child {
             color: var(--red);
             font-weight: 800
         }
@@ -956,13 +1125,47 @@
             white-space: nowrap
         }
 
-        .stats-list-table th,
-        .stats-list-table td,
-        .stats-list-table th:first-child,
-        .stats-list-table td:first-child {
+        .stats-list-table > :is(thead, tbody) > tr > :is(th, td),
+        .stats-list-table > :is(thead, tbody) > tr > :first-child {
             padding-left: 7.7px;
             padding-right: 7.7px;
             text-align: center
+        }
+
+        .stats-games-table,
+        .stats-players-table {
+            min-width: 0;
+            white-space: normal;
+        }
+
+        .stats-players-table .stats-player-games {
+            width: 13%;
+        }
+
+        .stats-players-table .stats-player-wins {
+            width: 11%;
+        }
+
+        .stats-players-table > :is(thead, tbody) > tr > :is(th, td),
+        .stats-players-table > :is(thead, tbody) > tr > :first-child {
+            padding-inline: 3px;
+            overflow-wrap: anywhere;
+        }
+
+        .stats-games-table > tbody > .stats-game-row > td,
+        .stats-games-table > thead > tr > th {
+            padding-inline: 3px;
+            overflow-wrap: anywhere;
+        }
+
+        .stats-list-table .stats-delete-column {
+            width: 32px;
+        }
+
+        :is(.stats-games-table, .stats-players-table) .stats-delete-button {
+            width: 28px;
+            min-height: 32px;
+            padding: 4px 0;
         }
 
         .stats-list-table .stats-name-button {
@@ -1242,7 +1445,7 @@
             box-shadow: inset 0 0 0 2px var(--gold)
         }
 
-        .stats-game-row+.stats-game-detail-row td {
+        .stats-game-row+.stats-game-detail-row > td {
             padding: 0 !important;
             border-bottom: 1px solid var(--line)
         }
@@ -1262,6 +1465,9 @@
         }
 
         .inline-score-wrap {
+            width: 100%;
+            max-width: 500px;
+            margin-inline: auto;
             overflow-x: auto;
             border: 1px solid var(--line);
             border-radius: 10px;
@@ -1270,17 +1476,23 @@
 
         .inline-score-table {
             width: 100%;
-            min-width: 420px;
+            min-width: var(--archived-score-min, 0px);
+            table-layout: fixed;
             border-collapse: collapse;
             font-size: 12px
         }
 
+        .inline-score-table col:first-child {
+            width: 26px;
+        }
+
         .inline-score-table th,
         .inline-score-table td {
-            padding: 8px;
+            padding: 7px 3px;
             border-right: 1px solid var(--line);
             border-bottom: 1px solid var(--line);
-            text-align: center
+            text-align: center;
+            overflow-wrap: anywhere
         }
 
         .inline-score-table th:last-child,
@@ -1288,8 +1500,9 @@
             border-right: 0
         }
 
-        .inline-score-table tr:last-child td {
-            border-bottom: 0
+        .inline-score-table tfoot td {
+            border-bottom: 0;
+            background: var(--soft);
         }
 
         .inline-score-table th {
@@ -1361,7 +1574,7 @@
             box-shadow: inset 0 0 0 2px #d8b45f
         }
 
-        body[data-theme="poker"] .summary-table tr:first-of-type td:first-child,
+        body[data-theme="poker"] .summary-table > tbody > tr:first-of-type > td:first-child,
         body[data-theme="poker"] .inline-score-table .winner-col {
             color: #ff9a91
         }
@@ -1550,7 +1763,7 @@
             color: var(--navy);
         }
 
-        body[data-theme="tropical"] .summary-table tr:first-of-type td:first-child,
+        body[data-theme="tropical"] .summary-table > tbody > tr:first-of-type > td:first-child,
         body[data-theme="tropical"] .inline-score-table .winner-col {
             color: var(--red);
         }
@@ -1558,21 +1771,6 @@
         body[data-theme="tropical"] .theme-choice.active {
             background: var(--soft);
             color: var(--navy);
-        }
-
-        /* Dealer icon — same in all themes */
-        .leader-icon {
-            flex: 0 0 auto;
-            display: inline-grid;
-            place-items: center;
-            width: 28px;
-            height: 28px;
-            padding: 0;
-            border: 0;
-            background: transparent;
-            font-size: 28px;
-            font-weight: 800;
-            line-height: 1;
         }
 
         .total-cell {
@@ -2130,10 +2328,6 @@
             color: var(--red)
         }
 
-        body[data-theme="architect"] .leader-icon {
-            display: none
-        }
-
         body[data-theme="architect"] .add-player-bottom,
         body[data-theme="architect"] .end-game-bottom {
             border-radius: 0;
@@ -2609,9 +2803,12 @@
         </section>
         <section id="statsPage" class="page">
             <div class="page-heading"><span class="eyebrow">statistics</span></div>
-            <div class="card tabs"><button class="tab active" data-stats-tab="overview">OVERVIEW</button><button
-                    class="tab" data-stats-tab="player">BY PLAYER</button><button class="tab" data-stats-tab="game">BY
-                    GAME</button></div>
+            <div class="card tabs stats-tabs">
+                <button class="tab active" data-stats-tab="overview">OVERVIEW</button>
+                <button class="tab" data-stats-tab="lineup">LINEUPS</button>
+                <button class="tab" data-stats-tab="player">PLAYERS</button>
+                <button class="tab" data-stats-tab="game">GAMES</button>
+            </div>
             <div id="statsOverview"></div>
         </section>
     </main>
@@ -2744,16 +2941,36 @@
                 };
             },
             async loadFinishedGames() {
-                const { data: games, error } = await supabaseClient.from("games").select("*").eq("status", "finished").order("finished_at", { ascending: false });
-                if (error || !games?.length) return [];
+                // PostgREST caps each response. Read every page before assembling archived games.
+                const readPages = async makeQuery => {
+                    const rows = [];
+                    const pageSize = 500;
+                    for (let offset = 0; ; offset += pageSize) {
+                        const { data, error } = await makeQuery().range(offset, offset + pageSize - 1);
+                        if (error) throw error;
+                        rows.push(...data);
+                        if (data.length < pageSize) return rows;
+                    }
+                };
+                const readRelated = async (table, column, ids, orderColumn, tieColumn = "id") => {
+                    const rows = [];
+                    for (let index = 0; index < ids.length; index += 80) {
+                        rows.push(...await readPages(() => supabaseClient.from(table).select("*")
+                            .in(column, ids.slice(index, index + 80)).order(orderColumn).order(tieColumn)));
+                    }
+                    return rows;
+                };
+
+                const games = await readPages(() => supabaseClient.from("games").select("*")
+                    .eq("status", "finished").order("finished_at", { ascending: false }).order("id"));
                 const ids = games.map(g => g.id);
-                const [{ data: players }, { data: hands }] = await Promise.all([
-                    supabaseClient.from("game_players").select("*").in("game_id", ids).order("position"),
-                    supabaseClient.from("hands").select("*").in("game_id", ids).order("hand_number")
+                const [players, hands] = await Promise.all([
+                    readRelated("game_players", "game_id", ids, "position"),
+                    readRelated("hands", "game_id", ids, "hand_number")
                 ]);
-                const handIds = (hands || []).map(h => h.id);
-                const { data: scores } = handIds.length ? await supabaseClient.from("scores").select("*").in("hand_id", handIds) : { data: [] };
-                return games.map(g => this.assemble(g, (players || []).filter(p => p.game_id === g.id), (hands || []).filter(h => h.game_id === g.id), scores || []));
+                const scores = await readRelated("scores", "hand_id", hands.map(h => h.id), "hand_id", "player_id");
+                return games.map(g => this.assemble(g, players.filter(p => p.game_id === g.id),
+                    hands.filter(h => h.game_id === g.id), scores));
             },
             async saveScore(handId, playerId, value) {
                 if (value === "") return supabaseClient.from("scores").delete().eq("hand_id", handId).eq("player_id", playerId);
@@ -2784,10 +3001,42 @@
                 localStorage.setItem("ginRummyJoinedGameId", data[0].game_id);
                 return this.loadGame(data[0].game_id);
             },
-            async deleteFinishedGame(gameId) {
-                const { error } = await supabaseClient.from("games").delete()
-                    .eq("id", gameId).eq("status", "finished").select("id").single();
+            async deleteFinishedGame(gameId, pin) {
+                const { error } = await supabaseClient.rpc("scorekeeper_delete_finished_game",
+                    { game_uuid: gameId, delete_pin: pin });
                 if (error) throw error;
+            },
+            async checkPlayerPin(pin) {
+                const { data, error } = await supabaseClient.rpc("scorekeeper_check_player_pin", { delete_pin: pin });
+                if (error) throw error;
+                if (data !== true) throw { code: "22023" };
+            },
+            async loadReplyCounts() {
+                const { data, error } = await supabaseClient.rpc("scorekeeper_game_reply_counts");
+                if (error) throw error;
+                return data;
+            },
+            async loadReplies(gameId) {
+                const replies = [];
+                const pageSize = 200;
+                for (let offset = 0; ; offset += pageSize) {
+                    const { data, error } = await supabaseClient.from("scorekeeper_game_replies")
+                        .select("id,author,message,created_at").eq("game_id", gameId)
+                        .order("created_at").order("id").range(offset, offset + pageSize - 1);
+                    if (error) throw error;
+                    replies.push(...data);
+                    if (data.length < pageSize) return replies;
+                }
+            },
+            async deleteComment(gameId, replyId) {
+                const { error } = await supabaseClient.rpc("scorekeeper_delete_comment",
+                    { game_uuid: gameId, reply_uuid: replyId });
+                if (error) throw error;
+            },
+            async addReply(reply) {
+                const { error } = await supabaseClient.from("scorekeeper_game_replies").insert(reply);
+                // A retry can receive a duplicate ID if the first insert succeeded.
+                if (error && error.code !== "23505") throw error;
             },
             async deleteCurrentGame() { const id = game?.id; if (id) { const { error } = await supabaseClient.from("games").delete().eq("id", id); if (error) throw error } localStorage.removeItem("ginRummyJoinedGameId") }
         };
@@ -2809,14 +3058,6 @@
         function applyTheme(theme) {
             document.body.dataset.theme = theme;
             themeRepository.save(theme)
-        }
-
-        function getLeaderIcon() {
-            const theme = themeRepository.load();
-            if (theme === "poker") return "🃏";
-            if (theme === "tropical") return "🃏";
-            if (theme === "architect") return "🃏";
-            return "🃏"
         }
 
         function openThemePicker() {
@@ -3012,7 +3253,6 @@
             const rows = document.createElement("div"); rows.className = "score-scroll-area";
             renderHands(rows); scorecardElement.appendChild(rows);
             renderTotals(); renderGameStatus(); renderGameTimer();
-            requestAnimationFrame(fitPlayerNames);
         }
 
         function getDisplayedLeader() {
@@ -3053,27 +3293,35 @@
                 name.textContent = p.name.toUpperCase();
                 wrap.appendChild(name);
 
-                if (p.id === game.dealerId) {
-                    const icon = document.createElement("span");
-                    icon.className = "leader-icon";
-                    icon.textContent = getLeaderIcon();
-                    wrap.appendChild(icon);
-                }
-
+                const medal = document.createElement("span");
+                medal.className = "scorecard-medal";
+                medal.dataset.playerId = p.id;
+                medal.setAttribute("role", "img");
+                medal.hidden = true;
+                wrap.appendChild(medal);
                 el.appendChild(wrap);
                 el.onclick = () => openPlayerPicker(p.id);
                 header.appendChild(el);
             }
 
             scorecardElement.appendChild(header);
+            renderScorecardRanks();
         }
 
         function fitPlayerNames() {
-            document.querySelectorAll(".player-name-text").forEach(el => {
-                el.style.fontSize = "14px";
+            scorecardElement.querySelectorAll(".player-name-text").forEach(name => {
+                if (!name.clientWidth) return;
+                name.classList.remove("wrap-name");
                 let size = 14;
-                while (el.scrollWidth > el.clientWidth && size > 8) { size -= .5; el.style.fontSize = `${size}px` }
-            })
+                name.style.fontSize = `${size}px`;
+                while (name.scrollWidth > name.clientWidth && size > 8) {
+                    size -= .5;
+                    name.style.fontSize = `${size}px`;
+                }
+                if (name.scrollWidth > name.clientWidth) {
+                    name.classList.add("wrap-name");
+                }
+            });
         }
 
         function getHandLeaders(hand, players) {
@@ -3989,6 +4237,7 @@
                         ${johnAside}
                     </header>
                     ${moneyHtml}
+                    ${renderResultStandings(winner.id)}
                     ${gameResultForm()}
                 </div>
             `);
@@ -3997,7 +4246,7 @@
 
         function gameResultForm() {
             return `<form class="result-form" id="gameResultForm">
-                <label for="gameComment">Game comment <span class="muted">(optional)</span></label>
+                <label for="gameComment">Comments <span class="muted">(optional)</span></label>
                 <textarea id="gameComment" maxlength="280" rows="2"></textarea>
                 <div class="result-actions">
                     <button class="result-save" type="submit">Save game</button>
@@ -4034,6 +4283,11 @@
                         };
                         await gameRepository.save(archived, comment);
                         game = archived;
+                        historyRequest++;
+                        updateLineupHistory([
+                            { ...archived, hands: completedHands() },
+                            ...finishedGames.filter(g => g.id !== archived.id)
+                        ]);
                     } else {
                         await gameRepository.deleteCurrentGame();
                         game.status = "finished";
@@ -4076,11 +4330,12 @@
             const pendingTie = game.hands.find(needsHandTiebreak);
             if (pendingTie) return openHandTiebreak(pendingTie, finishGame);
             if (completedHands().length === 0) return showMessage("Enter at least one complete hand first.");
+            const winnerId = determineLeader()?.id || null;
             openModal(`<div class="modal-head"><h3>End game?</h3>
                 <button class="close-btn" data-close-modal aria-label="Close">×</button>
-                </div>${gameResultForm()}`);
+                </div>${renderResultStandings(winnerId)}${gameResultForm()}`);
             modalCard.querySelector("[data-close-modal]").onclick = closeModal;
-            bindGameResultForm(determineLeader()?.id || null);
+            bindGameResultForm(winnerId);
         }
 
         async function deleteGame() { if (!confirm("Delete this game? This cannot be undone.")) return; gameSounds.resetJohnMode(); await gameRepository.deleteCurrentGame(); unsubscribeFromGame(); game = await gameRepository.create(); subscribeToGame(); renderGame(); showPage("score") }
@@ -4176,9 +4431,35 @@
             return `${amount > 0 ? "+" : amount < 0 ? "−" : ""}$${Math.abs(amount)}`;
         }
 
-        const gameCommentMarker = `<svg class="game-comment-marker" width="13" height="13" viewBox="0 0 16 16" role="img" aria-label="Has a game comment" fill="none" stroke="currentColor">
-            <title>Has a game comment</title><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z" stroke-linejoin="round"/>
-        </svg>`;
+        function gameCommentMarker(game) {
+            const count = game.comment ? 1 : 0;
+            return `<span class="game-comment-marker" data-game-comment-count="${escapeHtml(game.id)}"
+                data-original-comment-count="${count}" role="img" aria-label="${count} comment" ${count ? "" : "hidden"}>
+                <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
+                    <path d="M8 1.5c-3.6 0-6.5 2.4-6.5 5.4 0 1.6.8 3 2.2 4l-.7 2.8 3-1.7c.6.2 1.3.3 2 .3 3.6 0 6.5-2.4 6.5-5.4S11.6 1.5 8 1.5z"/>
+                </svg><span>${count}</span></span>`;
+        }
+
+        let commentCountRequest = 0;
+        async function refreshGameCommentCounts() {
+            const table = $("statsOverview").querySelector(".stats-games-table");
+            if (!table) return;
+            const badges = table.querySelectorAll("[data-game-comment-count]");
+            if (!badges.length) return;
+            const request = ++commentCountRequest;
+            try {
+                const counts = await gameRepository.loadReplyCounts();
+                if (!table.isConnected || request !== commentCountRequest) return;
+                badges.forEach(badge => {
+                    const count = Number(badge.dataset.originalCommentCount) + Number(counts[badge.dataset.gameCommentCount] || 0);
+                    badge.hidden = count === 0;
+                    badge.querySelector("span").textContent = count;
+                    badge.setAttribute("aria-label", `${count} ${count === 1 ? "comment" : "comments"}`);
+                });
+            } catch (error) {
+                console.error("Could not load game comment counts.", error);
+            }
+        }
 
         function formatArchivedWager(g) {
             if (g.wager?.text) return escapeHtml(g.wager.text);
@@ -4187,11 +4468,10 @@
             return `$${amount} ${g.wager.type === "hand" ? "per hand" : "per game"}`;
         }
 
-        async function buildStats() {
-            const games = await gameRepository.loadFinishedGames();
-            const hidden = new Set(hiddenStatsPlayerRepository.load());
+        function buildStats(games, hidden = new Set(hiddenStatsPlayerRepository.load())) {
             const map = new Map();
             let high = { score: null, name: "" }, low = { score: null, name: "" };
+            let lowGameTime = -Infinity, lowHandIndex = -1;
             let highGame = { score: null, name: "" };
             let biggestLoser = { score: null, name: "" };
             let highMargin = { margin: null, name: "", winningScore: null, secondScore: null };
@@ -4200,6 +4480,7 @@
             for (const g of games) {
                 const totals = {};
                 const settlement = getArchivedGameSettlement(g);
+                const gameTime = Date.parse(g.finishedAt || g.updatedAt || g.createdAt) || 0;
                 for (const p of g.players) {
                     totals[p.id] = g.hands.reduce((t, h) => t + Number(h.scores[p.id] || 0), 0);
                     if (Number(g.winningScore) === 500 && g.winnerId &&
@@ -4213,11 +4494,17 @@
                     stats.points += totals[p.id];
                     stats.netWinnings += settlement.balances[p.id] || 0;
                     if (p.id === g.winnerId) stats.wins++;
-                    for (const h of g.hands) {
-                        const value = h.scores[p.id];
-                        if (value !== undefined) {
-                            if (high.score === null || Number(value) > high.score) high = { score: Number(value), name: p.name };
-                            if (low.score === null || Number(value) < low.score) low = { score: Number(value), name: p.name };
+                    for (const [handIndex, hand] of g.hands.entries()) {
+                        const value = hand.scores[p.id];
+                        if (value == null || value === "") continue;
+                        const score = Number(value);
+                        if (!Number.isFinite(score)) continue;
+                        if (high.score === null || score > high.score) high = { score, name: p.name };
+                        const moreRecent = gameTime > lowGameTime || (gameTime === lowGameTime && handIndex > lowHandIndex);
+                        if (low.score === null || score < low.score || (score === low.score && moreRecent)) {
+                            low = { score, name: p.name };
+                            lowGameTime = gameTime;
+                            lowHandIndex = handIndex;
                         }
                     }
                 }
@@ -4267,30 +4554,206 @@
                 longestGame
             };
         }
+        let finishedGames = [];
+        let lineupGroups = new Map();
+        let selectedLineupKey = null;
+
+        function playerKey(player) {
+            return player.name.trim().toLowerCase();
+        }
+
+        function lineupKey(players) {
+            const keys = players.map(playerKey);
+            if (players.length < 2 || players.some(p => !isPlayerNamed(p) || !playerKey(p)) ||
+                new Set(keys).size !== players.length) return null;
+            return JSON.stringify(keys.sort());
+        }
+
+        function updateLineupHistory(games) {
+            finishedGames = games;
+            const groups = new Map();
+            for (const archived of games) {
+                const key = lineupKey(archived.players);
+                if (!key || !archived.hands.length || !archived.players.some(p => p.id === archived.winnerId)) continue;
+                if (!groups.has(key)) groups.set(key, []);
+                groups.get(key).push(archived);
+            }
+            lineupGroups = new Map([...groups].sort((a, b) => b[1].length - a[1].length));
+            renderScorecardRanks();
+        }
+
+        function lineupStandings(stats) {
+            const players = [...stats.players].sort((a, b) =>
+                b.wins - a.wins || b.points - a.points || a.name.localeCompare(b.name));
+            // Within an exact lineup, total points and average points give the same ordering.
+            let place = 0;
+            return players.map((player, index) => {
+                const previous = players[index - 1];
+                if (previous?.wins !== player.wins || previous.points !== player.points) place = index + 1;
+                return { ...player, place };
+            });
+        }
+
+        function placeLabel(place) {
+            return ["", "First", "Second", "Third", "Fourth", "Fifth", "Sixth",
+                "Seventh", "Eighth", "Ninth", "Tenth"][place] || `Place ${place}`;
+        }
+
+        function medalForPlace(place) {
+            return ["", "🥇", "🥈", "🥉"][place] || "";
+        }
+
+        function renderScorecardRanks() {
+            const archived = lineupGroups.get(lineupKey(game.players));
+            const standings = archived ? lineupStandings(buildStats(archived, new Set())) : [];
+            const places = new Map(standings.map(p => [playerKey(p), p.place]));
+            const players = new Map(game.players.map(p => [p.id, p]));
+            scorecardElement.querySelectorAll(".scorecard-medal").forEach(el => {
+                const player = players.get(el.dataset.playerId);
+                const place = player && places.get(playerKey(player));
+                const medal = medalForPlace(place);
+                el.hidden = !medal;
+                el.textContent = medal;
+                if (medal) {
+                    const tied = standings.filter(p => p.place === place).length > 1;
+                    const label = `${placeLabel(place)} place${tied ? " (tie)" : ""} · ${archived.length} completed games`;
+                    el.setAttribute("aria-label", label);
+                    el.title = label;
+                } else {
+                    el.removeAttribute("aria-label");
+                    el.removeAttribute("title");
+                }
+            });
+            requestAnimationFrame(fitPlayerNames);
+        }
+
+        function standingsRows(standings, details = false) {
+            return standings.map(p => {
+                const medal = medalForPlace(p.place);
+                return `
+                    <div class="lineup-standing">
+                        <span>${placeLabel(p.place)}</span>
+                        <strong>${escapeHtml(p.name)}${medal ? ` <span aria-hidden="true">${medal}</span>` : ""}</strong>
+                        ${details ? `
+                            <small>${p.wins} ${p.wins === 1 ? "win" : "wins"}</small>
+                            <small>${Math.round(100 * p.wins / p.games)}%</small>
+                            <small class="lineup-balance">${formatMoney(p.netWinnings)}</small>` : ""}
+                    </div>`;
+            }).join("");
+        }
+
+        function renderResultStandings(winnerId) {
+            const key = lineupKey(game.players);
+            if (!key) return "";
+            const result = { ...game, winnerId, hands: completedHands() };
+            if (!result.hands.length) return "";
+            const history = (lineupGroups.get(key) || []).filter(g => g.id !== game.id);
+            const standings = lineupStandings(buildStats([result, ...history], new Set()));
+            return `<section class="lineup-standings">
+                <h4>Lineup standings if saved</h4>
+                ${standingsRows(standings)}
+            </section>`;
+        }
+
+        function renderLineupStats() {
+            const container = $("statsOverview");
+            if (!lineupGroups.size) {
+                container.innerHTML = '<p class="card lineup-picker">Save a game with named players to see lineup stats.</p>';
+                return;
+            }
+
+            const mostPlayedKey = lineupGroups.keys().next().value;
+            const activeKey = lineupGroups.has(selectedLineupKey) ? selectedLineupKey : mostPlayedKey;
+            const options = [...lineupGroups].map(([key, games]) => {
+                const names = games[0].players.map(p => p.name.trim()).sort((a, b) => a.localeCompare(b));
+                return `<option value="${escapeHtml(key)}"${key === activeKey ? " selected" : ""}>${escapeHtml(names.join(", "))} (${games.length})</option>`;
+            }).join("");
+            container.innerHTML = `<div class="card lineup-picker">
+                <label for="lineupPicker">Player lineup</label>
+                <select id="lineupPicker">${options}</select>
+            </div><div id="lineupStats"></div>`;
+            $("lineupPicker").onchange = event => {
+                selectedLineupKey = event.target.value;
+                renderSelectedLineup(selectedLineupKey);
+            };
+            renderSelectedLineup(activeKey);
+        }
+
+        function renderSelectedLineup(key) {
+            const games = lineupGroups.get(key);
+            const stats = buildStats(games, new Set());
+            const standings = lineupStandings(stats);
+            const leaders = standings.filter(p => p.place === 1);
+            const top = leaders[0];
+            const hasCashWager = games.some(g => Number(g.wager?.amount) > 0);
+            const metric = (label, value, detail) => `<div class="card metric">
+                <label>${label}</label><strong>${escapeHtml(value ?? "—")}</strong>
+                <small>${escapeHtml(detail || "—")}</small>
+            </div>`;
+            $("lineupStats").innerHTML = `
+                <section class="card lineup-standings lineup-stats-standings">
+                    <h4>Standings · ${games.length} ${games.length === 1 ? "game" : "games"}</h4>
+                    ${standingsRows(standings, true)}
+                    <p>Ranked by wins, then average points per game.</p>
+                </section>
+                <div class="stats-grid">
+                    ${metric("TOP PLAYER", leaders.map(p => p.name).join(", "), `${top.wins} ${top.wins === 1 ? "win" : "wins"}${leaders.length > 1 ? " · tied" : ""}`)}
+                    ${metric("HIGHEST GAME SCORE", stats.highGame.score, stats.highGame.name)}
+                    ${metric("HIGHEST HAND", stats.high.score, stats.high.name)}
+                    ${metric("LATEST LOWEST HAND", stats.low.score, stats.low.name)}
+                    ${metric("BIGGEST WINNING MARGIN", stats.highMargin.margin,
+                        `${stats.highMargin.name} · ${stats.highMargin.winningScore}–${stats.highMargin.secondScore}`)}
+                    ${metric("TOTAL WINNINGS LEADER",
+                        hasCashWager ? standings.filter(p => p.netWinnings === stats.highNet.netWinnings).map(p => p.name).join(", ") : null,
+                        hasCashWager ? `${formatMoney(stats.highNet.netWinnings)} net across this lineup` : "No cash wagers")}
+                </div>`;
+        }
+
         let currentStatsTab = "overview";
+        let historyRequest = 0;
         async function renderStats() {
-            const s = await buildStats();
+            const request = ++historyRequest;
+            try {
+                const games = await gameRepository.loadFinishedGames();
+                if (request !== historyRequest) return;
+                updateLineupHistory(games);
+            } catch (error) {
+                if (request !== historyRequest) return;
+                console.error(error);
+                showMessage("Could not refresh game history.");
+            }
+            renderStatsTab();
+        }
+
+        function renderStatsTab() {
             document.querySelectorAll("[data-stats-tab]").forEach(b => b.classList.toggle("active", b.dataset.statsTab === currentStatsTab));
+            if (currentStatsTab === "lineup") return renderLineupStats();
+            const s = buildStats(finishedGames);
             if (currentStatsTab === "player") return renderStatsByPlayer(s);
             if (currentStatsTab === "game") return renderStatsByGame(s);
             const top = s.players[0];
             $("statsOverview").innerHTML = `<div class="stats-grid"><div class="card metric"><label>HIGHEST GAME SCORE</label><strong>${s.highGame.score ?? "—"}</strong><small>${s.highGame.name ? `by ${escapeHtml(s.highGame.name)}` : "—"}</small></div><div class="card metric"><label>TOP PLAYER</label><strong class="red">${top?.name || "—"}</strong><small>${top ? `${top.wins} wins` : "no games yet"}</small></div><div class="card metric"><label>LOWEST HAND</label><strong>${s.low.score ?? "—"}</strong><small>${s.low.name ? `by ${escapeHtml(s.low.name)}` : "—"}</small></div><div class="card metric"><label>HIGHEST HAND</label><strong class="red">${s.high.score ?? "—"}</strong><small>${s.high.name ? `by ${escapeHtml(s.high.name)}` : "—"}</small></div><div class="card metric"><label>BIGGEST WINNING MARGIN</label><strong>${s.highMargin.margin ?? "—"}</strong><small>${s.highMargin.name ? `${escapeHtml(s.highMargin.name)}: ${s.highMargin.winningScore}–${s.highMargin.secondScore}` : "—"}</small></div><div class="card metric"><label>HIGHEST NET WINNINGS</label><strong class="red">${s.highNet ? formatMoney(s.highNet.netWinnings) : "—"}</strong><small>${s.highNet ? `by ${escapeHtml(s.highNet.name)}` : "—"}</small></div><div class="card metric"><label>BIGGEST LOSER</label><strong>${s.biggestLoser.score ?? "—"}</strong><small>${s.biggestLoser.name ? `by ${escapeHtml(s.biggestLoser.name)}` : "—"}</small></div><div class="card metric"><label>LONGEST GAME</label><strong class="red">${s.longestGame.elapsedMs !== null ? formatGameDuration(s.longestGame.elapsedMs) : "—"}</strong><small>${s.longestGame.name ? `won by ${escapeHtml(s.longestGame.name)}` : "—"}</small></div></div>`;
         }
         function renderStatsByPlayer(s) {
-            $("statsOverview").innerHTML = `<div class="card player-summary"><div class="section-title" style="margin-bottom:8px">by player</div><table class="summary-table stats-list-table"><thead><tr><th>player</th><th>games</th><th>wins</th><th title="Adjusted for number of games played">adj. win %</th><th>total points</th><th>net winnings</th><th></th></tr></thead><tbody>${s.players.length ? s.players.map(p => `<tr><td><button class="stats-name-button" data-stats-player="${escapeHtml(p.name)}">${escapeHtml(p.name)}</button></td><td>${p.games}</td><td>${p.wins}</td><td>${p.adjustedWinPercentage}%</td><td>${p.points}</td><td>${formatMoney(p.netWinnings)}</td><td><button class="stats-delete-button" data-hide-stats-player="${escapeHtml(p.name)}" aria-label="Hide ${escapeHtml(p.name)} from stats">✕</button></td></tr>`).join("") : '<tr><td colspan="7">No players to show.</td></tr>'}</tbody></table></div>`;
+            $("statsOverview").innerHTML = `<div class="card player-summary"><div class="section-title" style="margin-bottom:8px">by player</div><table class="summary-table stats-list-table stats-players-table"><colgroup><col><col class="stats-player-games"><col class="stats-player-wins"><col span="3"><col class="stats-delete-column"></colgroup><thead><tr><th>player</th><th>games</th><th>wins</th><th title="Adjusted for number of games played">adj. win %</th><th>total points</th><th>net winnings</th><th></th></tr></thead><tbody>${s.players.length ? s.players.map(p => `<tr><td><button class="stats-name-button" data-stats-player="${escapeHtml(p.name)}">${escapeHtml(p.name)}</button></td><td>${p.games}</td><td>${p.wins}</td><td>${p.adjustedWinPercentage}%</td><td>${p.points}</td><td>${formatMoney(p.netWinnings)}</td><td><button class="stats-delete-button" data-hide-stats-player="${escapeHtml(p.name)}" aria-label="Hide ${escapeHtml(p.name)} from stats">✕</button></td></tr>`).join("") : '<tr><td colspan="7">No players to show.</td></tr>'}</tbody></table></div>`;
             $("statsOverview").querySelectorAll("[data-stats-player]").forEach(button => button.onclick = () => showPlayerWinnings(button.dataset.statsPlayer, s));
             $("statsOverview").querySelectorAll("[data-hide-stats-player]").forEach(button => button.onclick = () => hideStatsPlayer(button.dataset.hideStatsPlayer));
         }
         function renderStatsByGame(s) {
+            const expandedId = $("statsOverview").querySelector(".stats-game-detail-row")?.dataset.gameId;
             const games = s.games.slice().sort((a, b) => new Date(b.finishedAt || b.updatedAt) - new Date(a.finishedAt || a.updatedAt));
-            $("statsOverview").innerHTML = `<div class="card player-summary"><div class="stats-section-head"><div class="section-title">by game</div><div class="stats-section-count">${games.length} total game${games.length === 1 ? "" : "s"}</div></div><table class="summary-table stats-list-table"><thead><tr><th>date</th><th>winner</th><th>score</th><th>wager</th><th>time</th><th></th></tr></thead><tbody>${games.length ? games.map(g => { const w = g.players.find(p => p.id === g.winnerId); const winningScore = w ? g.hands.reduce((total, hand) => total + Number(hand.scores[w.id] || 0), 0) : "—"; return `<tr class="stats-game-row" data-stats-game-id="${g.id}" style="cursor:pointer"><td>${formatDate(g.finishedAt || g.updatedAt)}</td><td>${escapeHtml(w?.name || "—")}${g.comment ? gameCommentMarker : ""}</td><td>${winningScore}</td><td>${formatArchivedWager(g)}</td><td>${formatGameDuration(g.timer?.elapsedMs || 0)}</td><td><button type="button" class="stats-delete-button" data-delete-finished-game="${g.id}" aria-label="Delete game from ${formatDate(g.finishedAt || g.updatedAt)}">✕</button></td></tr>` }).join("") : '<tr><td colspan="6">No finished games yet.</td></tr>'}</tbody></table></div>`;
-            $("statsOverview").querySelectorAll("[data-stats-game-id]").forEach(row => row.onclick = () => toggleStatsGameDetail(row, row.dataset.statsGameId, games));
+            $("statsOverview").innerHTML = `<div class="card player-summary"><div class="stats-section-head"><div class="section-title">by game</div><div class="stats-section-count">${games.length} total game${games.length === 1 ? "" : "s"}</div></div><table class="summary-table stats-list-table stats-games-table"><colgroup><col span="5"><col class="stats-delete-column"></colgroup><thead><tr><th>date</th><th>winner</th><th>score</th><th>wager</th><th>time</th><th></th></tr></thead><tbody>${games.length ? games.map(g => { const w = g.players.find(p => p.id === g.winnerId); const winningScore = w ? g.hands.reduce((total, hand) => total + Number(hand.scores[w.id] || 0), 0) : "—"; return `<tr class="stats-game-row" data-stats-game-id="${g.id}" style="cursor:pointer"><td>${formatDate(g.finishedAt || g.updatedAt)}</td><td>${escapeHtml(w?.name || "—")}${gameCommentMarker(g)}</td><td>${winningScore}</td><td>${formatArchivedWager(g)}</td><td>${formatGameDuration(g.timer?.elapsedMs || 0)}</td><td><button type="button" class="stats-delete-button" data-delete-finished-game="${g.id}" aria-label="Delete game from ${formatDate(g.finishedAt || g.updatedAt)}">✕</button></td></tr>` }).join("") : '<tr><td colspan="6">No finished games yet.</td></tr>'}</tbody></table></div>`;
+            $("statsOverview").querySelectorAll("[data-stats-game-id]").forEach(row => {
+                row.onclick = () => toggleStatsGameDetail(row, row.dataset.statsGameId, games);
+                if (row.dataset.statsGameId === expandedId) row.onclick();
+            });
             $("statsOverview").querySelectorAll("[data-delete-finished-game]").forEach(button => {
                 button.onclick = event => {
                     event.stopPropagation();
                     deleteFinishedGame(button.dataset.deleteFinishedGame, button);
                 };
             });
+            refreshGameCommentCounts();
         }
 
         function showPlayerWinnings(name, stats) {
@@ -4300,23 +4763,149 @@
             modalCard.querySelector("[data-close-modal]").onclick = closeModal;
         }
 
-        async function hideStatsPlayer(name) {
-            if (!confirm(`Hide ${name} from player statistics? Their old games will remain.`)) return;
-            hiddenStatsPlayerRepository.hide(name);
-            await renderStats();
+        function hideStatsPlayer(name) {
+            const form = openHistoryForm("Hide player from stats", `
+                <p>Hide ${escapeHtml(name)} from stats on this device. Their saved games stay in history.</p>
+                ${deletePinField}`, "Hide player");
+            bindHistoryForm(form, async () => {
+                await gameRepository.checkPlayerPin(form.querySelector("input").value);
+                hiddenStatsPlayerRepository.hide(name);
+            }, renderStatsTab, error => error.code === "22023" ? "Incorrect PIN." : "Could not hide the player. Try again.");
         }
 
-        async function deleteFinishedGame(gameId, button) {
-            if (button.disabled || !confirm("Delete this game from history? This cannot be undone.")) return;
-            button.disabled = true;
-            try {
-                await gameRepository.deleteFinishedGame(gameId);
-                await renderStats();
+        const deletePinField = `<label for="historyDeletePin">Delete PIN</label>
+            <input id="historyDeletePin" type="password" inputmode="numeric" maxlength="4"
+                pattern="[0-9]{4}" autocomplete="off" required>`;
+
+        function deleteFinishedGame(gameId, button) {
+            if (button.disabled) return;
+            const form = openHistoryForm("Delete saved game", `
+                <p>This permanently removes the game and its comments.</p>
+                ${deletePinField}`, "Delete game");
+            bindHistoryForm(form, async () => {
+                await gameRepository.deleteFinishedGame(gameId, form.querySelector("input").value);
+            }, () => {
+                historyRequest++;
+                updateLineupHistory(finishedGames.filter(g => g.id !== gameId));
+                renderStatsTab();
                 broadcastStatsChanged();
                 showMessage("Game deleted from history.");
+            }, error => error.code === "22023" ? "Incorrect PIN." : "Could not delete the game. Try again.");
+        }
+
+        function openHistoryForm(title, fields, action) {
+            openModal(`<div class="modal-head"><h3>${title}</h3>
+                <button type="button" class="close-btn" data-close-modal aria-label="Close">×</button>
+                </div><form id="historyForm" class="history-form result-form">
+                    ${fields}
+                    <button type="submit" class="result-save">${action}</button>
+                    <div class="result-error" role="status"></div>
+                </form>`);
+            modalCard.querySelector("[data-close-modal]").onclick = closeModal;
+            const form = $("historyForm");
+            form.querySelector("input").focus();
+            return form;
+        }
+
+        function bindHistoryForm(form, submit, onSuccess, errorMessage) {
+            const button = form.querySelector("button");
+            const close = modalCard.querySelector("[data-close-modal]");
+            const notice = form.querySelector(".result-error");
+            form.onsubmit = async event => {
+                event.preventDefault();
+                if (button.disabled) return;
+                notice.textContent = "";
+                button.disabled = true;
+                close.disabled = true;
+                try {
+                    await submit();
+                } catch (error) {
+                    notice.textContent = errorMessage(error);
+                    button.disabled = false;
+                    close.disabled = false;
+                    return;
+                }
+                if (form.isConnected) closeModal();
+                onSuccess();
+            };
+        }
+
+        function openReplyForm(gameId) {
+            const form = openHistoryForm("Add comment", `
+                <label for="replyName">Your name</label>
+                <input id="replyName" name="author" type="text" autocomplete="name" maxlength="60" required>
+                <label for="replyBody">Comment</label>
+                <textarea id="replyBody" name="message" maxlength="500" rows="4" required></textarea>`, "Post comment");
+            let pending;
+            bindHistoryForm(form, async () => {
+                const author = form.elements.author.value.trim();
+                const message = form.elements.message.value.trim();
+                if (!author || !message) {
+                    throw new Error("Enter your name and a comment.", { cause: "missing-reply-fields" });
+                }
+                if (pending?.author !== author || pending?.message !== message) {
+                    pending = { id: crypto.randomUUID(), game_id: gameId, author, message };
+                }
+                await gameRepository.addReply(pending);
+            }, () => {
+                refreshGameComments(gameId);
+                statsChannel?.send({ type: "broadcast", event: "game-reply-added", payload: { gameId } });
+            }, error => error.cause === "missing-reply-fields" ? error.message : "Could not post the comment. Try again.");
+        }
+
+        function commentBubble(author, message, date, replyId = "") {
+            return `<article class="comment-bubble"><strong>${escapeHtml(author)}</strong>
+                ${date ? `<time datetime="${escapeHtml(date)}">${formatDateTime(date)}</time>` : ""}
+                <button type="button" class="comment-delete" data-delete-comment="${escapeHtml(replyId)}"
+                    aria-label="Delete comment by ${escapeHtml(author)}">×</button>
+                <p>${escapeHtml(message)}</p></article>`;
+        }
+
+        async function deleteComment(gameId, button) {
+            if (button.disabled || !confirm("Delete this comment?")) return;
+            button.disabled = true;
+            const replyId = button.dataset.deleteComment || null;
+            try {
+                await gameRepository.deleteComment(gameId, replyId);
             } catch {
                 button.disabled = false;
-                showMessage("This game could not be deleted.");
+                showMessage("Could not delete the comment. Try again.");
+                return;
+            }
+
+            button.closest(".comment-bubble")?.remove();
+            if (replyId) {
+                refreshGameComments(gameId);
+                statsChannel?.send({ type: "broadcast", event: "game-reply-deleted", payload: { gameId } });
+            } else {
+                historyRequest++;
+                const archived = finishedGames.find(g => g.id === gameId);
+                if (archived) archived.comment = "";
+                if (currentStatsTab === "game") renderStatsTab();
+                broadcastStatsChanged();
+            }
+        }
+
+        function refreshGameComments(gameId) {
+            refreshGameCommentCounts();
+            refreshOpenThread(gameId);
+        }
+
+        async function refreshOpenThread(gameId) {
+            const thread = $("statsOverview").querySelector(".comments-thread");
+            if (!thread || thread.dataset.gameId !== gameId) return;
+            const request = String(Number(thread.dataset.request || 0) + 1);
+            thread.dataset.request = request;
+            const entries = thread.querySelector(".comment-replies");
+            try {
+                const replies = await gameRepository.loadReplies(gameId);
+                if (!thread.isConnected || thread.dataset.request !== request) return;
+                entries.innerHTML = replies.map(reply => commentBubble(reply.author, reply.message, reply.created_at, reply.id)).join("");
+                thread.querySelector(".comments-status").textContent = replies.length || thread.dataset.hasOriginal === "true"
+                    ? "" : "No comments yet.";
+            } catch {
+                if (!thread.isConnected || thread.dataset.request !== request) return;
+                thread.querySelector(".comments-status").textContent = "Could not load replies.";
             }
         }
 
@@ -4324,18 +4913,45 @@
             const existing = row.nextElementSibling;
             if (existing?.classList.contains("stats-game-detail-row")) { existing.remove(); return }
             document.querySelectorAll(".stats-game-detail-row").forEach(el => el.remove());
-            const g = games.find(x => x.id === gameId); if (!g) return;
+            const g = games.find(x => x.id === gameId);
+            if (!g) return;
             const winner = g.players.find(p => p.id === g.winnerId);
             const totals = Object.fromEntries(g.players.map(p => [p.id, g.hands.reduce((t, h) => t + Number(h.scores[p.id] || 0), 0)]));
             const settlement = getArchivedGameSettlement(g);
+            const winnerClass = player => player.id === g.winnerId ? ' class="winner-col"' : "";
             const detail = document.createElement("tr");
             detail.className = "stats-game-detail-row";
-            detail.innerHTML = `<td colspan="6"><div class="inline-game-detail"><div class="inline-game-meta"><span>${formatDateTime(g.finishedAt || g.updatedAt)}</span><span>${formatGameDuration(g.timer?.elapsedMs || 0)}</span></div><div class="stats-detail-summary"><strong>${escapeHtml(winner?.name || "—")} won</strong><span>Wager: ${formatArchivedWager(g)}</span>${g.wager?.text ? "" : `<span>Winner's proceeds: ${formatMoney(settlement.winnerProceeds)}</span>`}</div>${g.comment ? `<div class="game-comment"><strong>Game comment</strong><p>${escapeHtml(g.comment)}</p></div>` : ""}<div class="inline-score-wrap"><table class="inline-score-table"><thead><tr><th>#</th>${g.players.map(p => `<th class="${p.id === g.winnerId ? "winner-col" : ""}">${escapeHtml(p.name)}</th>`).join("")}</tr></thead><tbody>${g.hands.map((h, i) => `<tr><td>${i + 1}</td>${g.players.map(p => `<td class="${p.id === g.winnerId ? "winner-col" : ""}">${h.scores[p.id] ?? "—"}</td>`).join("")}</tr>`).join("")}<tr><td>Σ</td>${g.players.map(p => `<td class="${p.id === g.winnerId ? "winner-col" : ""}"><strong>${totals[p.id]}</strong></td>`).join("")}</tr></tbody></table></div><button class="manual-name" data-delete-finished-game="${g.id}" style="color:var(--red);border-color:var(--red);margin-top:14px">delete game</button></div></td>`;
-            row.insertAdjacentElement("afterend", detail)
-            detail.querySelector("[data-delete-finished-game]").onclick = event => {
-                event.stopPropagation();
-                deleteFinishedGame(gameId, event.currentTarget);
+            detail.dataset.gameId = gameId;
+            detail.innerHTML = `<td colspan="6"><div class="inline-game-detail">
+                <div class="inline-game-meta"><span>${formatDateTime(g.finishedAt || g.updatedAt)}</span><span>${formatGameDuration(g.timer?.elapsedMs || 0)}</span></div>
+                <div class="stats-detail-summary"><strong>${escapeHtml(winner?.name || "—")} won</strong>
+                    <span>Wager: ${formatArchivedWager(g)}</span>
+                    ${g.wager?.text ? "" : `<span>Winner's proceeds: ${formatMoney(settlement.winnerProceeds)}</span>`}
+                </div>
+                <div class="inline-score-wrap">
+                    <table class="inline-score-table" aria-label="Saved scorecard" style="--archived-score-min:${g.players.length >= 5 ? 26 + 46 * g.players.length : 0}px">
+                        <colgroup><col><col span="${Math.max(1, g.players.length)}"></colgroup>
+                        <thead><tr><th scope="col">#</th>${g.players.map(p => `<th scope="col"${winnerClass(p)}>${escapeHtml(p.name)}</th>`).join("")}</tr></thead>
+                        <tbody>${g.hands.map((h, i) => `<tr><td>${i + 1}</td>${g.players.map(p => `<td${winnerClass(p)}>${escapeHtml(h.scores[p.id] ?? "—")}</td>`).join("")}</tr>`).join("")}</tbody>
+                        <tfoot><tr><td>Σ</td>${g.players.map(p => `<td${winnerClass(p)}><strong>${totals[p.id]}</strong></td>`).join("")}</tr></tfoot>
+                    </table>
+                </div>
+                <section class="comments-thread" data-game-id="${escapeHtml(gameId)}" data-has-original="${Boolean(g.comment)}">
+                    <div class="comments-heading"><h4>Comments</h4><button type="button" class="manual-name" data-add-reply>Add comment</button></div>
+                    ${g.comment ? commentBubble("Original comment", g.comment, g.finishedAt) : ""}
+                    <div class="comment-replies" aria-live="polite"></div>
+                    <div class="muted comments-status" role="status">Loading replies…</div>
+                </section>
+                <button type="button" class="manual-name" data-delete-finished-game style="color:var(--red);border-color:var(--red);margin-top:14px">delete game</button>
+            </div></td>`;
+            row.insertAdjacentElement("afterend", detail);
+            detail.querySelector("[data-add-reply]").onclick = () => openReplyForm(gameId);
+            detail.querySelector(".comments-thread").onclick = event => {
+                const button = event.target.closest("[data-delete-comment]");
+                if (button) deleteComment(gameId, button);
             };
+            detail.querySelector("[data-delete-finished-game]").onclick = event => deleteFinishedGame(gameId, event.currentTarget);
+            refreshOpenThread(gameId);
         }
 
         function formatDate(v) { if (!v) return "—"; return new Date(v).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }) }
@@ -4346,8 +4962,10 @@
             if (statsChannel) supabaseClient.removeChannel(statsChannel);
             statsChannel = supabaseClient.channel("shared-stats-updates")
                 .on("broadcast", { event: "stats-changed" }, () => {
-                    if (currentPage === "stats") renderStats();
+                    renderStats();
                 })
+                .on("broadcast", { event: "game-reply-added" }, ({ payload }) => refreshGameComments(payload?.gameId))
+                .on("broadcast", { event: "game-reply-deleted" }, ({ payload }) => refreshGameComments(payload?.gameId))
                 .subscribe();
         }
         function broadcastStatsChanged() {
@@ -4483,7 +5101,7 @@
             if (gameMenu.contains(event.target) || menuButton.contains(event.target)) return;
             closeMenu();
         }, true);
-        modalBackdrop.addEventListener("click", e => { if (e.target === modalBackdrop && !$("gameResultForm")?.querySelector("button:disabled")) closeModal() });
+        modalBackdrop.addEventListener("click", e => { if (e.target === modalBackdrop && !modalCard.querySelector("#gameResultForm button:disabled, #historyForm button:disabled")) closeModal() });
         $("finishButton").onclick = finishGame;
         $("gameTimer").onclick = openTimerControls;
         $("addPlayerButton").onclick = addPlayer;
@@ -4492,7 +5110,18 @@
         activateInfoPanel(".timer-panel", () => $("gameTimer").click());
         activateInfoPanel(".wager-panel", () => $("wagerDisplay").click());
         document.querySelectorAll("[data-page]").forEach(b => b.addEventListener("click", () => showPage(b.dataset.page)));
-        document.querySelectorAll("[data-stats-tab]").forEach(b => b.addEventListener("click", () => { currentStatsTab = b.dataset.statsTab; renderStats() }));
+        document.querySelectorAll("[data-stats-tab]").forEach(b => b.addEventListener("click", () => { currentStatsTab = b.dataset.statsTab; renderStatsTab() }));
+        window.addEventListener("resize", fitPlayerNames);
+        document.fonts?.ready.then(fitPlayerNames);
+        if (typeof ResizeObserver !== "undefined") {
+            let scorecardWidth;
+            new ResizeObserver(([entry]) => {
+                const width = entry.contentRect.width;
+                if (width === scorecardWidth) return;
+                scorecardWidth = width;
+                requestAnimationFrame(fitPlayerNames);
+            }).observe(scorecardElement);
+        }
         initializeApp();
     </script>
 </body>
