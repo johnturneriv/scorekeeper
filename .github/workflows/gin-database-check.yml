@@ -16,14 +16,14 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Check games access without downloading scores
+      - name: Check database response without a player session
         run: |
           python3 - <<'PY'
-          import pathlib, re, time, urllib.request
+          import json, urllib.error, pathlib, re, time, urllib.request
           html = pathlib.Path("index.html").read_text()
           key = re.search(r'const SUPABASE_PUBLISHABLE_KEY\s*=\s*"(sb_publishable_[^"]+)"', html).group(1)
           url = "https://anytokbzwcqtjgurwikv.supabase.co/rest/v1/games?select=id&limit=1"
-          request = urllib.request.Request(url, headers={"apikey": key}, method="HEAD")
+          request = urllib.request.Request(url, headers={"apikey": key}, method="GET")
           for attempt in range(3):
               try:
                   with urllib.request.urlopen(request, timeout=15) as response:
@@ -31,6 +31,16 @@ jobs:
                           raise RuntimeError("Unexpected database response")
                       print("Games endpoint available", response.status)
                       break
+              except urllib.error.HTTPError as error:
+                  # PostgreSQL can deny unsigned reads. SQLSTATE 42501 confirms
+                  # the database answered without creating a player session.
+                  if error.code in (401, 403):
+                      code = json.load(error).get("code")
+                      if code == "42501":
+                          print("Database responded and enforced table permissions (42501)")
+                          break
+                      print("Unexpected API error code:", str(code)[:20])
+                  raise
               except OSError:
                   if attempt == 2:
                       raise
