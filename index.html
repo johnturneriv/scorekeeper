@@ -2737,50 +2737,89 @@
             }
         }
 
-        /* Retro Lanes — enamel lettering and a striped bowling score sheet. */
+        /* Retro Lanes — cosmic bowling. */
         body[data-theme="lanes"] {
-            --bg: #f8ecd5;
-            --card: #fffaf0;
-            --navy: #103f44;
-            --red: #bd3928;
-            --gold: #975108;
-            --muted: #506963;
-            --line: #c6cbb9;
-            --soft: #f3ead5;
-            --shadow: 0 4px 0 #103f4419;
-            --stripes: linear-gradient(#d84b31 0 33%, #f8ae36 33% 66%, #19817c 66%);
-            background: radial-gradient(#b2783920 .7px, transparent .9px) 0 0 / 6px 6px, var(--bg);
+            --bg: #241d47;
+            --card: #fffaff;
+            --navy: #26234c;
+            --red: #ac1c55;
+            --gold: #663597;
+            --muted: #5a5878;
+            --line: #cbc9e1;
+            --soft: #eeeafa;
+            --shadow: 0 4px 0 #26234c19;
+            --stripes: linear-gradient(#ff5896 0 33%, #ad81ff 33% 66%, #66e4ff 66%);
+            background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20158%20116%22%3E%3Cpath%20fill%3D%22%2398edff%22%20d%3D%22M15%206l2%209%207%202-7%202-2%209-2-9-7-2%207-2zM102%2080l1%206%205%201-5%201-1%206-1-6-5-1%205-1z%22%2F%3E%3Cpath%20fill%3D%22%23ff8cb9%22%20d%3D%22M92%2023l1.5%206%205%201-5%201-1.5%206-1-6-5-1%205-1zM36%2082l2%209%207%202-7%202-2%209-2-9-7-2%207-2z%22%2F%3E%3Cg%20fill%3D%22%23faf4ff%22%3E%3Ccircle%20cx%3D%2262%22%20cy%3D%2256%22%20r%3D%221.7%22%2F%3E%3Ccircle%20cx%3D%22128%22%20cy%3D%2211%22%20r%3D%221%22%2F%3E%3Ccircle%20cx%3D%225%22%20cy%3D%2269%22%20r%3D%221.3%22%2F%3E%3Ccircle%20cx%3D%2270%22%20cy%3D%22106%22%20r%3D%221%22%2F%3E%3Ccircle%20cx%3D%22141%22%20cy%3D%2249%22%20r%3D%222%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") 0 0 / 158px 116px repeat,
+                radial-gradient(ellipse at 0 8%, #563582, transparent 52%),
+                linear-gradient(157deg, #171633, #302154 65%, #161630);
+        }
+
+        body[data-theme="lanes"] .topbar {
+            color: white;
+        }
+
+        body[data-theme="lanes"] .topbar::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: min(18vw, 84px);
+            height: 88px;
+            background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2080%2084%22%3E%3Cellipse%20cx%3D%2239%22%20cy%3D%2272%22%20rx%3D%2234%22%20ry%3D%225%22%20fill%3D%22%23120d37%22%2F%3E%3Cg%20transform%3D%22translate(32%2066)%20rotate(-24)%22%3E%3Cpath%20d%3D%22M-6%200Q-13%20-10%20-6%20-25Q-2%20-33%20-4%20-41C-9%20-57%209%20-57%204%20-41Q2%20-33%206%20-25Q13%20-10%206%200Z%22%20fill%3D%22%23fff6ed%22%20stroke%3D%22%23251c4e%22%20stroke-width%3D%221.5%22%2F%3E%3Cpath%20d%3D%22M-3.4%20-38h6.8M-3.5%20-34h7%22%20stroke%3D%22%23fa416b%22%20stroke-width%3D%222.6%22%2F%3E%3Cpath%20d%3D%22M4%20-24Q11%20-11%205%20-2H1Q6%20-10%204%20-24%22%20fill%3D%22%23b6b2eb%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(47%2062)%20rotate(18)%22%3E%3Cpath%20d%3D%22M-6%200Q-13%20-10%20-6%20-25Q-2%20-33%20-4%20-41C-9%20-57%209%20-57%204%20-41Q2%20-33%206%20-25Q13%20-10%206%200Z%22%20fill%3D%22%23fff6ed%22%20stroke%3D%22%23251c4e%22%20stroke-width%3D%221.5%22%2F%3E%3Cpath%20d%3D%22M-3.4%20-38h6.8M-3.5%20-34h7%22%20stroke%3D%22%23fa416b%22%20stroke-width%3D%222.6%22%2F%3E%3Cpath%20d%3D%22M4%20-24Q11%20-11%205%20-2H1Q6%20-10%204%20-24%22%20fill%3D%22%23b6b2eb%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(34%2072)%20rotate(-6)%22%3E%3Cpath%20d%3D%22M-6%200Q-13%20-10%20-6%20-25Q-2%20-33%20-4%20-41C-9%20-57%209%20-57%204%20-41Q2%20-33%206%20-25Q13%20-10%206%200Z%22%20fill%3D%22%23fff6ed%22%20stroke%3D%22%23251c4e%22%20stroke-width%3D%221.5%22%2F%3E%3Cpath%20d%3D%22M-3.4%20-38h6.8M-3.5%20-34h7%22%20stroke%3D%22%23fa416b%22%20stroke-width%3D%222.6%22%2F%3E%3Cpath%20d%3D%22M4%20-24Q11%20-11%205%20-2H1Q6%20-10%204%20-24%22%20fill%3D%22%23b6b2eb%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2255%22%20cy%3D%2260%22%20r%3D%2218%22%20fill%3D%22%23ff558f%22%20stroke%3D%22%23261945%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M39%2065Q56%2076%2070%2052Q76%2072%2056%2077Q43%2077%2039%2065%22%20fill%3D%22%23bf327b%22%2F%3E%3Cpath%20d%3D%22M42%2057Q44%2049%2052%2047%22%20stroke%3D%22%23ffbfcc%22%20fill%3D%22none%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3Cg%20fill%3D%22%232b1746%22%3E%3Ccircle%20cx%3D%2255%22%20cy%3D%2254%22%20r%3D%222.5%22%2F%3E%3Ccircle%20cx%3D%2262%22%20cy%3D%2252%22%20r%3D%222.5%22%2F%3E%3Ccircle%20cx%3D%2261%22%20cy%3D%2260%22%20r%3D%222.8%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center / contain no-repeat;
+            pointer-events: none;
+        }
+
+        body[data-theme="lanes"] .brand .red { color: #ff80ad }
+        body[data-theme="lanes"] .game-code-display,
+        body[data-theme="lanes"] .message { color: #f4f1ff }
+        body[data-theme="lanes"] :is(.menu-button, .game-menu) { color: var(--navy) }
+        body[data-theme="lanes"] #statsPage {
+            background: var(--card);
+            border-radius: 15px;
+            padding: 6px 8px;
+        }
+
+        body[data-theme="lanes"] .message:empty {
+            height: 40px;
+            background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%2040%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23ff669e%22%20stroke-width%3D%224%22%20transform%3D%22translate(0%200)%22%20d%3D%22M-5%202C82%202%2062%2040%20153%2017S274%20-7%20321%209S378%2018%20405%206%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23a68afa%22%20stroke-width%3D%224%22%20transform%3D%22translate(0%207)%22%20d%3D%22M-5%202C82%202%2062%2040%20153%2017S274%20-7%20321%209S378%2018%20405%206%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%2361e5ff%22%20stroke-width%3D%224%22%20transform%3D%22translate(0%2014)%22%20d%3D%22M-5%202C82%202%2062%2040%20153%2017S274%20-7%20321%209S378%2018%20405%206%22%2F%3E%3C%2Fsvg%3E") center / 100% auto no-repeat;
+        }
+
+        body[data-theme="lanes"] .total-cell.leader-circle::after {
+            border-color: #ff87bd;
+        }
+
+        body[data-theme="lanes"] .score-bottom-actions button {
+            background: var(--card);
+        }
+
+        body[data-theme="lanes"] .score-bottom-actions .end-game-bottom {
+            background: #ffe9f1;
         }
 
         body[data-theme="lanes"] .brand {
             position: relative;
             transform: rotate(-4deg);
+            background: radial-gradient(ellipse, #251f49 32%, transparent 72%);
         }
 
         body[data-theme="lanes"] .brand-name {
             font-family: Georgia, "Times New Roman", serif;
             font-weight: 900;
+            font-size: clamp(40px, 12vw, 57px);
             letter-spacing: -.055em;
-            text-shadow: 1px 2px var(--bg), 2px 4px #f8ae36;
+            text-shadow: 1px 2px var(--bg), 2px 4px #ad81ff;
         }
 
-        body[data-theme="lanes"] .brand::before,
         body[data-theme="lanes"] .brand::after {
             content: "";
             position: absolute;
             width: 20px;
             height: 28px;
-            background: #19817c;
             clip-path: polygon(50% 0, 60% 41%, 100% 50%, 60% 59%, 50% 100%, 40% 59%, 0 50%, 40% 41%);
-            left: -23px;
-            top: 20%;
-        }
-
-        body[data-theme="lanes"] .brand::after {
-            left: auto;
+            pointer-events: none;
             right: -18px;
             top: 58%;
-            background: #d84b31;
+            background: #ff5896;
             transform: scale(.75);
         }
 
@@ -2804,11 +2843,11 @@
         body[data-theme="lanes"] .scorecard-wrapper {
             border: 2px solid var(--navy);
             border-radius: 14px;
-            box-shadow: 0 4px var(--navy);
+            box-shadow: 0 0 0 1px #ae9deb, 0 5px 12px #110b3070;
         }
 
         body[data-theme="lanes"] .player-grid {
-            background: var(--stripes) top / 100% 9px no-repeat, var(--navy);
+            background: var(--stripes) top / 100% 9px no-repeat, #373060;
             padding-top: 9px;
             color: var(--card);
             border: 0;
@@ -2819,11 +2858,11 @@
         }
 
         body[data-theme="lanes"] .player-header:hover {
-            background: #176966;
+            background: #504780;
         }
 
         body[data-theme="lanes"] .round-number {
-            background: #fce0ac;
+            background: #ded9fa;
             color: var(--navy);
         }
 
@@ -2832,7 +2871,7 @@
         }
 
         body[data-theme="lanes"] .hand-row:nth-child(even) .score-cell-wrap {
-            background: #e8f2e9;
+            background: #efeffc;
         }
 
         body[data-theme="lanes"] .score-cell {
@@ -2841,18 +2880,18 @@
         }
 
         body[data-theme="lanes"] .score-cell::placeholder {
-            color: #879f98;
+            color: #8886a6;
         }
 
         body[data-theme="lanes"] .score-cell:focus {
-            background: #fff1c7;
-            box-shadow: inset 0 0 0 2px #cf492f;
+            background: #d8f7ff;
+            box-shadow: inset 0 0 0 2px #287ca1;
         }
 
         body[data-theme="lanes"] :is(.total-section, .total-row, .total-cell, .total-spacer) {
-            background: #ffda90;
-            border-color: #103f4455;
-            color: var(--navy);
+            background: #393261;
+            border-color: #ffffff38;
+            color: #8bf1ff;
         }
 
         body[data-theme="lanes"] .total-section {
@@ -2873,13 +2912,13 @@
         }
 
         body[data-theme="lanes"] .theme-choice.active {
-            background: #ffda90;
+            background: #e5dbff;
             box-shadow: inset 0 0 0 2px var(--navy);
         }
 
         body[data-theme="lanes"] .bottom-nav {
             background: var(--navy);
-            border-top: 3px solid #19817c;
+            border-top: 3px solid #66e4ff;
         }
 
         body[data-theme="lanes"] .nav-btn {
@@ -2888,13 +2927,13 @@
         }
 
         body[data-theme="lanes"] .nav-btn.active {
-            color: #ffcc70;
-            box-shadow: inset 0 3px #ffcc70;
+            color: #74edff;
+            box-shadow: inset 0 3px #74edff;
         }
 
         @media (max-width: 365px) {
             body[data-theme="lanes"] .brand-name {
-                font-size: 44px;
+                font-size: 40px;
             }
 
             body[data-theme="lanes"] .brand::after {
