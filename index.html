@@ -2737,208 +2737,149 @@
             }
         }
 
-        /* Retro Lanes — cosmic bowling. */
+        /* Neon City. Keep the lanes preference for existing players. */
         body[data-theme="lanes"] {
-            --bg: #241d47;
-            --card: #fffaff;
-            --navy: #26234c;
-            --red: #ac1c55;
-            --gold: #663597;
-            --muted: #5a5878;
-            --line: #cbc9e1;
-            --soft: #eeeafa;
-            --shadow: 0 4px 0 #26234c19;
-            --stripes: linear-gradient(#ff5896 0 33%, #ad81ff 33% 66%, #66e4ff 66%);
-            background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20158%20116%22%3E%3Cpath%20fill%3D%22%2398edff%22%20d%3D%22M15%206l2%209%207%202-7%202-2%209-2-9-7-2%207-2zM102%2080l1%206%205%201-5%201-1%206-1-6-5-1%205-1z%22%2F%3E%3Cpath%20fill%3D%22%23ff8cb9%22%20d%3D%22M92%2023l1.5%206%205%201-5%201-1.5%206-1-6-5-1%205-1zM36%2082l2%209%207%202-7%202-2%209-2-9-7-2%207-2z%22%2F%3E%3Cg%20fill%3D%22%23faf4ff%22%3E%3Ccircle%20cx%3D%2262%22%20cy%3D%2256%22%20r%3D%221.7%22%2F%3E%3Ccircle%20cx%3D%22128%22%20cy%3D%2211%22%20r%3D%221%22%2F%3E%3Ccircle%20cx%3D%225%22%20cy%3D%2269%22%20r%3D%221.3%22%2F%3E%3Ccircle%20cx%3D%2270%22%20cy%3D%22106%22%20r%3D%221%22%2F%3E%3Ccircle%20cx%3D%22141%22%20cy%3D%2249%22%20r%3D%222%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") 0 0 / 158px 116px repeat,
-                radial-gradient(ellipse at 0 8%, #563582, transparent 52%),
-                linear-gradient(157deg, #171633, #302154 65%, #161630);
+            color-scheme: dark;
+            --bg: #06091c;
+            --card: #10152e;
+            --navy: #f1f4ff;
+            --red: #ff80c7;
+            --gold: #ffe293;
+            --muted: #b5bce1;
+            --line: #303960;
+            --soft: #1b2040;
+            --shadow: 0 6px 18px #03051788;
+            --ice: #65f6ff;
+            --glow: linear-gradient(90deg, #24eaff, #9571ff 50%, #ff45b2);
+            background: radial-gradient(ellipse at 0 50%, #113263, transparent 52%),
+                        radial-gradient(ellipse at 100% 65%, #471541, transparent 55%), var(--bg);
         }
 
-        body[data-theme="lanes"] .topbar {
-            color: white;
-        }
-
-        body[data-theme="lanes"] .topbar::before {
-            content: "";
-            position: absolute;
-            left: 0;
-            top: 0;
-            width: min(18vw, 84px);
-            height: 88px;
-            background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2080%2084%22%3E%3Cellipse%20cx%3D%2239%22%20cy%3D%2272%22%20rx%3D%2234%22%20ry%3D%225%22%20fill%3D%22%23120d37%22%2F%3E%3Cg%20transform%3D%22translate(32%2066)%20rotate(-24)%22%3E%3Cpath%20d%3D%22M-6%200Q-13%20-10%20-6%20-25Q-2%20-33%20-4%20-41C-9%20-57%209%20-57%204%20-41Q2%20-33%206%20-25Q13%20-10%206%200Z%22%20fill%3D%22%23fff6ed%22%20stroke%3D%22%23251c4e%22%20stroke-width%3D%221.5%22%2F%3E%3Cpath%20d%3D%22M-3.4%20-38h6.8M-3.5%20-34h7%22%20stroke%3D%22%23fa416b%22%20stroke-width%3D%222.6%22%2F%3E%3Cpath%20d%3D%22M4%20-24Q11%20-11%205%20-2H1Q6%20-10%204%20-24%22%20fill%3D%22%23b6b2eb%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(47%2062)%20rotate(18)%22%3E%3Cpath%20d%3D%22M-6%200Q-13%20-10%20-6%20-25Q-2%20-33%20-4%20-41C-9%20-57%209%20-57%204%20-41Q2%20-33%206%20-25Q13%20-10%206%200Z%22%20fill%3D%22%23fff6ed%22%20stroke%3D%22%23251c4e%22%20stroke-width%3D%221.5%22%2F%3E%3Cpath%20d%3D%22M-3.4%20-38h6.8M-3.5%20-34h7%22%20stroke%3D%22%23fa416b%22%20stroke-width%3D%222.6%22%2F%3E%3Cpath%20d%3D%22M4%20-24Q11%20-11%205%20-2H1Q6%20-10%204%20-24%22%20fill%3D%22%23b6b2eb%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(34%2072)%20rotate(-6)%22%3E%3Cpath%20d%3D%22M-6%200Q-13%20-10%20-6%20-25Q-2%20-33%20-4%20-41C-9%20-57%209%20-57%204%20-41Q2%20-33%206%20-25Q13%20-10%206%200Z%22%20fill%3D%22%23fff6ed%22%20stroke%3D%22%23251c4e%22%20stroke-width%3D%221.5%22%2F%3E%3Cpath%20d%3D%22M-3.4%20-38h6.8M-3.5%20-34h7%22%20stroke%3D%22%23fa416b%22%20stroke-width%3D%222.6%22%2F%3E%3Cpath%20d%3D%22M4%20-24Q11%20-11%205%20-2H1Q6%20-10%204%20-24%22%20fill%3D%22%23b6b2eb%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2255%22%20cy%3D%2260%22%20r%3D%2218%22%20fill%3D%22%23ff558f%22%20stroke%3D%22%23261945%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M39%2065Q56%2076%2070%2052Q76%2072%2056%2077Q43%2077%2039%2065%22%20fill%3D%22%23bf327b%22%2F%3E%3Cpath%20d%3D%22M42%2057Q44%2049%2052%2047%22%20stroke%3D%22%23ffbfcc%22%20fill%3D%22none%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3Cg%20fill%3D%22%232b1746%22%3E%3Ccircle%20cx%3D%2255%22%20cy%3D%2254%22%20r%3D%222.5%22%2F%3E%3Ccircle%20cx%3D%2262%22%20cy%3D%2252%22%20r%3D%222.5%22%2F%3E%3Ccircle%20cx%3D%2261%22%20cy%3D%2260%22%20r%3D%222.8%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center / contain no-repeat;
-            pointer-events: none;
-        }
-
-        body[data-theme="lanes"] .brand .red { color: #ff80ad }
-        body[data-theme="lanes"] .game-code-display,
-        body[data-theme="lanes"] .message { color: #f4f1ff }
-        body[data-theme="lanes"] :is(.menu-button, .game-menu) { color: var(--navy) }
-        body[data-theme="lanes"] #statsPage {
-            background: var(--card);
-            border-radius: 15px;
-            padding: 6px 8px;
-        }
-
-        body[data-theme="lanes"] .message:empty {
-            height: 40px;
-            background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%2040%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23ff669e%22%20stroke-width%3D%224%22%20transform%3D%22translate(0%200)%22%20d%3D%22M-5%202C82%202%2062%2040%20153%2017S274%20-7%20321%209S378%2018%20405%206%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23a68afa%22%20stroke-width%3D%224%22%20transform%3D%22translate(0%207)%22%20d%3D%22M-5%202C82%202%2062%2040%20153%2017S274%20-7%20321%209S378%2018%20405%206%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%2361e5ff%22%20stroke-width%3D%224%22%20transform%3D%22translate(0%2014)%22%20d%3D%22M-5%202C82%202%2062%2040%20153%2017S274%20-7%20321%209S378%2018%20405%206%22%2F%3E%3C%2Fsvg%3E") center / 100% auto no-repeat;
-        }
-
-        body[data-theme="lanes"] .total-cell.leader-circle::after {
-            border-color: #ff87bd;
-        }
-
-        body[data-theme="lanes"] .score-bottom-actions button {
-            background: var(--card);
-        }
-
-        body[data-theme="lanes"] .score-bottom-actions .end-game-bottom {
-            background: #ffe9f1;
+        body[data-theme="lanes"] .app {
+            background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20126%22%20preserveAspectRatio%3D%22none%22%20width%3D%22800%22%20height%3D%22252%22%3E%0A%3Cdefs%3E%0A%3ClinearGradient%20id%3D%22sky%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%2304081b%22%2F%3E%3Cstop%20offset%3D%22.45%22%20stop-color%3D%22%23201550%22%2F%3E%3Cstop%20offset%3D%22.8%22%20stop-color%3D%22%23b63799%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23201444%22%2F%3E%3C%2FlinearGradient%3E%0A%3CradialGradient%20id%3D%22shade%22%3E%3Cstop%20stop-color%3D%22%2305091e%22%2F%3E%3Cstop%20offset%3D%22.62%22%20stop-color%3D%22%23060b24%22%20stop-opacity%3D%22.92%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23080c25%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%0A%3Cpattern%20id%3D%22w%22%20width%3D%2212%22%20height%3D%2214%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Cpath%20stroke%3D%22%236097eb%22%20d%3D%22M1%202h2m2%200h2m2%204h2M1%2010h2%22%2F%3E%3Cpath%20stroke%3D%22%23fa70e9%22%20d%3D%22M5%206h2m2%204h2%22%2F%3E%3Cpath%20stroke%3D%22%23273b76%22%20d%3D%22M9%202h2M1%206h2m2%204h2%22%2F%3E%3C%2Fpattern%3E%0A%3ClinearGradient%20id%3D%22h%22%3E%3Cstop%20stop-color%3D%22%2339f9ff%22%2F%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%238c75ff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ff46bb%22%2F%3E%3C%2FlinearGradient%3E%0A%3C%2Fdefs%3E%0A%3Cpath%20fill%3D%22url(%23sky)%22%20d%3D%22M0%200h400v126H0z%22%2F%3E%0A%3Cpath%20stroke%3D%22%23fff%22%20stroke-linecap%3D%22round%22%20d%3D%22M16%2022h.4M69%2017h1M81%2048h1M130%2026h.5M149%2010h1M226%2016h.3M306%2010h1M365%2013h.4M395%2033h.3M264%2024h.3M63%2039h.4%22%2F%3E%0A%3Cpath%20fill%3D%22%23362062%22%20d%3D%22M0%2079h18V60h9v23h28V45h9v10h7v24h9V61h11v14h8v-7h22v19h31V76h20v9h31v-8h26v4h28V61h13v6h8v15h25V54h12v15h32V36h13v20h16V44h13v28h11v54H0z%22%2F%3E%0A%3Cpath%20fill%3D%22%231b1945%22%20d%3D%22M0%20105V47h14v23h15v17h33V62h14v26h18V45h12v34h17V63h18v28h140V69h10v-8h8v20h22V44h15v37h35V61h19v-9h10v74H0z%22%2F%3E%0A%3Cg%20transform%3D%22translate(-4%2065)%22%3E%3Cpath%20fill%3D%22%23080d28%22%20d%3D%22M0%200h25v61H0z%22%2F%3E%3Cpath%20fill%3D%22url(%23w)%22%20d%3D%22M2%203h21v55H2z%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%2339edff%22%20d%3D%22M0%2045V0h25v9%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(26%2036)%22%3E%3Cpath%20fill%3D%22%23080d28%22%20d%3D%22M0%200h23v90H0z%22%2F%3E%3Cpath%20fill%3D%22url(%23w)%22%20d%3D%22M2%203h19v84H2z%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23fc50bc%22%20d%3D%22M0%2074V0h23v9%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(51%2079)%22%3E%3Cpath%20fill%3D%22%23080d28%22%20d%3D%22M0%200h19v47H0z%22%2F%3E%3Cpath%20fill%3D%22url(%23w)%22%20d%3D%22M2%203h15v41H2z%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%2339edff%22%20d%3D%22M0%2031V0h19v9%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(75%2056)%22%3E%3Cpath%20fill%3D%22%23080d28%22%20d%3D%22M0%200h14v70H0z%22%2F%3E%3Cpath%20fill%3D%22url(%23w)%22%20d%3D%22M2%203h10v64H2z%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23fc50bc%22%20d%3D%22M0%2054V0h14v9%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(95%2085)%22%3E%3Cpath%20fill%3D%22%23080d28%22%20d%3D%22M0%200h25v41H0z%22%2F%3E%3Cpath%20fill%3D%22url(%23w)%22%20d%3D%22M2%203h21v35H2z%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%2339edff%22%20d%3D%22M0%2025V0h25v9%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(130%2093)%22%3E%3Cpath%20fill%3D%22%23080d28%22%20d%3D%22M0%200h17v33H0z%22%2F%3E%3Cpath%20fill%3D%22url(%23w)%22%20d%3D%22M2%203h13v27H2z%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23fc50bc%22%20d%3D%22M0%2017V0h17v9%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(248%2097)%22%3E%3Cpath%20fill%3D%22%23080d28%22%20d%3D%22M0%200h19v29H0z%22%2F%3E%3Cpath%20fill%3D%22url(%23w)%22%20d%3D%22M2%203h15v23H2z%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%2339edff%22%20d%3D%22M0%2013V0h19v9%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(275%2083)%22%3E%3Cpath%20fill%3D%22%23080d28%22%20d%3D%22M0%200h18v43H0z%22%2F%3E%3Cpath%20fill%3D%22url(%23w)%22%20d%3D%22M2%203h14v37H2z%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23fc50bc%22%20d%3D%22M0%2027V0h18v9%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(300%2042)%22%3E%3Cpath%20fill%3D%22%23080d28%22%20d%3D%22M0%200h18v84H0z%22%2F%3E%3Cpath%20fill%3D%22url(%23w)%22%20d%3D%22M2%203h14v78H2z%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%2339edff%22%20d%3D%22M0%2068V0h18v9%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(321%2085)%22%3E%3Cpath%20fill%3D%22%23080d28%22%20d%3D%22M0%200h20v41H0z%22%2F%3E%3Cpath%20fill%3D%22url(%23w)%22%20d%3D%22M2%203h16v35H2z%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23fc50bc%22%20d%3D%22M0%2025V0h20v9%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(350%2091)%22%3E%3Cpath%20fill%3D%22%23080d28%22%20d%3D%22M0%200h20v35H0z%22%2F%3E%3Cpath%20fill%3D%22url(%23w)%22%20d%3D%22M2%203h16v29H2z%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%2339edff%22%20d%3D%22M0%2019V0h20v9%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(376%2074)%22%3E%3Cpath%20fill%3D%22%23080d28%22%20d%3D%22M0%200h26v52H0z%22%2F%3E%3Cpath%20fill%3D%22url(%23w)%22%20d%3D%22M2%203h22v46H2z%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23fc50bc%22%20d%3D%22M0%2036V0h26v9%22%2F%3E%3C%2Fg%3E%3Cpath%20fill%3D%22%23080d28%22%20stroke%3D%22%23f56abb%22%20d%3D%22M30%2036V29h4v-6h7v6h4v7zM37.5%2023V9%22%2F%3E%3Cpath%20stroke%3D%22%2359eaff%22%20fill%3D%22none%22%20d%3D%22M303%2042V32l12-9v19M309%2028V15M30%2045v49m3-49v49%22%2F%3E%3Cpath%20stroke%3D%22%23ff64bf%22%20d%3D%22M381%2080h19m-19%203h19m-19%203h19%22%2F%3E%0A%3Cpath%20fill%3D%22%23060b20%22%20d%3D%22M0%2094h9v6h10V87h13v18h12v-8h14v12h31v-7h15v7h25v-6h20v7h26v-9h24v7h36v-6h19v5h28v-7h10v6h20v-8h21v-4h12v12h19v-4h14v-9h22v33H0z%22%2F%3E%0A%3Cellipse%20cx%3D%22200%22%20cy%3D%2255%22%20rx%3D%22130%22%20ry%3D%2267%22%20fill%3D%22url(%23shade)%22%2F%3E%0A%3Cpath%20stroke%3D%22url(%23h)%22%20fill%3D%22none%22%20d%3D%22M0%20114Q74%2091%20143%20113H255Q336%2089%20400%20114M0%20117H400%22%20stroke-width%3D%221.5%22%2F%3E%0A%3Cpath%20stroke%3D%22%239d72ff%22%20d%3D%22M54%20113V91m5%2022V91m279%2022V91m5%2022V91M0%20121h115m82%200h65m43%200h95%22%2F%3E%0A%3C%2Fsvg%3E") center calc(max(18px, env(safe-area-inset-top)) - 18px) / 100% 122px no-repeat;
         }
 
         body[data-theme="lanes"] .brand {
-            position: relative;
-            transform: rotate(-4deg);
-            background: radial-gradient(ellipse, #251f49 32%, transparent 72%);
+            color: var(--ice);
+            text-shadow: 0 0 6px #00bfff, 0 0 19px #0095ff96;
+        }
+
+        body[data-theme="lanes"] .brand .red {
+            color: #ff9ad9;
+            text-shadow: 0 0 6px #ff139f, 0 0 18px #fa0099bb;
         }
 
         body[data-theme="lanes"] .brand-name {
-            font-family: Georgia, "Times New Roman", serif;
-            font-weight: 900;
-            font-size: clamp(40px, 12vw, 57px);
+            font: italic 700 clamp(40px, 12vw, 57px)/.8 Georgia, serif;
             letter-spacing: -.055em;
-            text-shadow: 1px 2px var(--bg), 2px 4px #ad81ff;
-        }
-
-        body[data-theme="lanes"] .brand::after {
-            content: "";
-            position: absolute;
-            width: 20px;
-            height: 28px;
-            clip-path: polygon(50% 0, 60% 41%, 100% 50%, 60% 59%, 50% 100%, 40% 59%, 0 50%, 40% 41%);
-            pointer-events: none;
-            right: -18px;
-            top: 58%;
-            background: #ff5896;
-            transform: scale(.75);
         }
 
         body[data-theme="lanes"] .brand-sub {
-            margin-top: 11px;
+            color: white;
+            margin-top: 10px;
+            text-shadow: 0 0 5px #ae79ff;
         }
 
         body[data-theme="lanes"] .brand-sub::before,
         body[data-theme="lanes"] .brand-sub::after {
-            background: var(--stripes);
-            height: 6px;
-            width: 26px;
+            background: var(--glow);
         }
 
-        body[data-theme="lanes"] :is(.menu-button, #scorePage .info-panel) {
-            border: 1px solid var(--navy);
-            box-shadow: 0 2px var(--navy);
-            background: var(--card);
+        body[data-theme="lanes"] .game-code-display {
+            color: white;
+            background: #080b25ed;
+            padding: 2px 4px;
+            border-radius: 4px;
+        }
+
+        body[data-theme="lanes"] :is(.menu-button, .add-player-bottom, .end-game-bottom) {
+            background: #080f29;
+            color: var(--ice);
+            border: 1px solid #37c9ed;
+            box-shadow: 0 0 9px #00d9ff36, inset 0 0 12px #00d9ff15;
+        }
+
+        body[data-theme="lanes"] .end-game-bottom {
+            color: var(--red);
+            border-color: #f156ac;
+            box-shadow: 0 0 9px #ff089d3a, inset 0 0 12px #ff089d16;
+        }
+
+        body[data-theme="lanes"] #scorePage .info-panel {
+            background: #0c122a;
+            border-color: #485586;
+        }
+
+        body[data-theme="lanes"] #scorePage .info-panel:hover {
+            border-color: var(--ice);
         }
 
         body[data-theme="lanes"] .scorecard-wrapper {
-            border: 2px solid var(--navy);
+            border: 1px solid #6563bc;
             border-radius: 14px;
-            box-shadow: 0 0 0 1px #ae9deb, 0 5px 12px #110b3070;
+            box-shadow: -3px 0 14px #04dcff25, 3px 0 14px #ff34bc30;
         }
 
         body[data-theme="lanes"] .player-grid {
-            background: var(--stripes) top / 100% 9px no-repeat, #373060;
-            padding-top: 9px;
-            color: var(--card);
-            border: 0;
+            background: var(--glow) top / 100% 3px no-repeat, #191837;
+            padding-top: 3px;
+            color: #f1eaff;
         }
 
-        body[data-theme="lanes"] .player-header {
-            border-color: #ffffff36;
-        }
-
-        body[data-theme="lanes"] .player-header:hover {
-            background: #504780;
-        }
-
-        body[data-theme="lanes"] .round-number {
-            background: #ded9fa;
-            color: var(--navy);
-        }
-
-        body[data-theme="lanes"] .score-cell-wrap {
-            background: var(--card);
-        }
-
-        body[data-theme="lanes"] .hand-row:nth-child(even) .score-cell-wrap {
-            background: #efeffc;
-        }
-
-        body[data-theme="lanes"] .score-cell {
-            font-variant-numeric: tabular-nums;
-            caret-color: var(--red);
-        }
-
-        body[data-theme="lanes"] .score-cell::placeholder {
-            color: #8886a6;
-        }
+        body[data-theme="lanes"] .player-header:hover { background: #312953 }
+        body[data-theme="lanes"] .round-number { color: #b8aaff; background: #191938 }
+        body[data-theme="lanes"] .score-cell-wrap { background: #0a1025 }
+        body[data-theme="lanes"] .hand-row:nth-child(even) .score-cell-wrap { background: #101731 }
+        body[data-theme="lanes"] .score-cell::placeholder { color: #657097 }
 
         body[data-theme="lanes"] .score-cell:focus {
-            background: #d8f7ff;
-            box-shadow: inset 0 0 0 2px #287ca1;
+            background: #102b44;
+            caret-color: var(--ice);
+            box-shadow: inset 0 0 0 2px var(--ice);
         }
 
         body[data-theme="lanes"] :is(.total-section, .total-row, .total-cell, .total-spacer) {
-            background: #393261;
-            border-color: #ffffff38;
-            color: #8bf1ff;
+            background: #121937;
+            color: var(--ice);
+            text-shadow: 0 0 9px #00cfff85;
         }
 
-        body[data-theme="lanes"] .total-section {
-            border-top-color: var(--navy);
-        }
-
+        body[data-theme="lanes"] .total-section { border-top: 2px solid #8c74ff }
         body[data-theme="lanes"] :is(.player-header, .score-cell, .total-cell).winner {
-            background: var(--red);
-            color: white;
+            background: #472148;
+            color: #ffbce4;
+            text-shadow: 0 0 8px #fe30ad;
         }
 
-        body[data-theme="lanes"] .total-cell.winner::after {
-            border-color: white;
-        }
-
-        body[data-theme="lanes"] :is(.game-menu, .modal-card, .theme-choice) {
+        body[data-theme="lanes"] :is(.game-menu, .modal-card, .tab, .manual-name, input:not(.score-cell), select) {
             background: var(--card);
+            color: var(--navy);
         }
 
-        body[data-theme="lanes"] .theme-choice.active {
-            background: #e5dbff;
-            box-shadow: inset 0 0 0 2px var(--navy);
+        body[data-theme="lanes"] :is(.theme-choice.active, .tab.active, .player-list-add button, .result-save, .wager-save) {
+            color: var(--ice);
+            background: #122744;
+            box-shadow: inset 0 0 0 1px #4ad9ff;
+        }
+
+        body[data-theme="lanes"] .message:empty {
+            height: 38px;
+            background: repeating-linear-gradient(0deg, transparent 0 5px, #ac75ff70 5px 6px),
+                        repeating-conic-gradient(from 0deg at 50% -50%, #798fff80 0deg .55deg, transparent .55deg 12deg);
+            mask-image: linear-gradient(transparent, black);
+            -webkit-mask-image: linear-gradient(transparent, black);
         }
 
         body[data-theme="lanes"] .bottom-nav {
-            background: var(--navy);
-            border-top: 3px solid #66e4ff;
+            background: var(--glow) top / 100% 2px no-repeat, #080d23;
+            border: 0;
         }
 
-        body[data-theme="lanes"] .nav-btn {
-            color: var(--card);
-            border-right-color: #ffffff30;
-        }
-
+        body[data-theme="lanes"] .nav-btn { color: var(--muted) }
         body[data-theme="lanes"] .nav-btn.active {
-            color: #74edff;
-            box-shadow: inset 0 3px #74edff;
-        }
-
-        @media (max-width: 365px) {
-            body[data-theme="lanes"] .brand-name {
-                font-size: 40px;
-            }
-
-            body[data-theme="lanes"] .brand::after {
-                display: none;
-            }
+            color: var(--ice);
+            text-shadow: 0 0 10px #00cfff80;
+            background: linear-gradient(#00cdff1c, transparent);
         }
     </style>
 </head>
@@ -3266,7 +3207,7 @@
 
         function openThemePicker() {
             const current = themeRepository.load();
-            openModal(`<div class="modal-head"><h3>change theme</h3><button class="close-btn" data-close-modal>×</button></div><div class="theme-options"><button class="theme-choice ${current === "classic" ? "active" : ""}" data-theme-choice="classic">Classic</button><button class="theme-choice ${current === "poker" ? "active" : ""}" data-theme-choice="poker">Poker Night</button><button class="theme-choice ${current === "tropical" ? "active" : ""}" data-theme-choice="tropical">Tropical</button><button class="theme-choice ${current === "architect" ? "active" : ""}" data-theme-choice="architect">Architectural</button><button class="theme-choice ${current === "lanes" ? "active" : ""}" data-theme-choice="lanes">Retro Lanes</button></div>`);
+            openModal(`<div class="modal-head"><h3>change theme</h3><button class="close-btn" data-close-modal>×</button></div><div class="theme-options"><button class="theme-choice ${current === "classic" ? "active" : ""}" data-theme-choice="classic">Classic</button><button class="theme-choice ${current === "poker" ? "active" : ""}" data-theme-choice="poker">Poker Night</button><button class="theme-choice ${current === "tropical" ? "active" : ""}" data-theme-choice="tropical">Tropical</button><button class="theme-choice ${current === "architect" ? "active" : ""}" data-theme-choice="architect">Architectural</button><button class="theme-choice ${current === "lanes" ? "active" : ""}" data-theme-choice="lanes">Neon City</button></div>`);
             modalCard.querySelector("[data-close-modal]").onclick = closeModal;
             modalCard.querySelectorAll("[data-theme-choice]").forEach(button => button.onclick = () => {
                 applyTheme(button.dataset.themeChoice);
