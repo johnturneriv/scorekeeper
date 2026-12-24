@@ -2897,7 +2897,6 @@
             --sky: url("themes/city-top.webp");
             --sky-ratio: 1160/438;
             --base-ratio: 1160/330;
-            --shade: radial-gradient(ellipse 41% 68px at 50% 65px, #04091fce 15%, transparent);
         }
 
         body[data-theme="classic"] {
@@ -2923,7 +2922,6 @@
             --sky: url("themes/tropical-top.webp");
             --sky-ratio: 852/604;
             --base-ratio: 852/292;
-            --shade: radial-gradient(ellipse 41% 68px at 50% 65px, #043049df 15%, transparent);
             background: linear-gradient(#17516b, #166373 122px, #1c8993 52%, #166373);
         }
 
@@ -2935,7 +2933,7 @@
         }
 
         /* One viewport-sized scene behind the entire game, independent of row count.
-           The wide edge details blend into a proportional full-bleed crop. */
+           Only soften the joins, keeping the artwork at full opacity elsewhere. */
         .scene {
             position: fixed;
             inset: 0 0 calc(50px + env(safe-area-inset-bottom));
@@ -2959,17 +2957,17 @@
         .scene::before {
             top: 0;
             aspect-ratio: var(--sky-ratio);
-            background-image: var(--shade, linear-gradient(transparent,transparent)), var(--sky);
-            -webkit-mask-image: linear-gradient(black 70%, transparent);
-            mask-image: linear-gradient(black 70%, transparent);
+            background-image: var(--sky);
+            -webkit-mask-image: linear-gradient(black calc(100% - 6px), transparent);
+            mask-image: linear-gradient(black calc(100% - 6px), transparent);
         }
 
         .scene::after {
             bottom: 0;
             aspect-ratio: var(--base-ratio);
             background-image: var(--footer-art);
-            -webkit-mask-image: linear-gradient(transparent, black 29%);
-            mask-image: linear-gradient(transparent, black 29%);
+            -webkit-mask-image: linear-gradient(transparent, black 5px);
+            mask-image: linear-gradient(transparent, black 5px);
         }
 
         body[data-theme="classic"] .game-code-display {
@@ -2988,7 +2986,7 @@
         body[data-theme="poker"] .game-code-display { color: #fff1c8 }
         body[data-theme="tropical"] .menu-button { color: var(--navy) }
         body[data-theme="tropical"] .game-code-display { color: white; text-shadow: 0 1px 3px #073f49 }
-        body[data-theme="tropical"] .brand { text-shadow: 0 1px 4px #053244, 0 0 10px #053244 }
+        body[data-theme="tropical"] .brand { text-shadow: 0 1px 2px #032f43, 0 0 5px #053244, 0 0 10px #053244 }
         body[data-theme="tropical"] .brand .red { color: #ffbd94 }
 
         body[data-theme="poker"] .brand .red { color: #ff8276 }
