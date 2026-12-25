@@ -2893,26 +2893,17 @@
         }
 
         body[data-theme="lanes"] {
-            --footer-art: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201160%20330%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22p%22%3E%3Cstop%20stop-color%3D%22%23384158%22%2F%3E%3Cstop%20offset%3D%22.45%22%20stop-color%3D%22%23303038%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23493747%22%2F%3E%3C%2FlinearGradient%3E%3Cfilter%20id%3D%22a%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.38%20.62%22%20numOctaves%3D%223%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20type%3D%22saturate%22%20values%3D%220%22%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Cpath%20fill%3D%22url(%23p)%22%20d%3D%22M0%200H1160V330H0Z%22%2F%3E%3Cpath%20fill%3D%22%23c79940%22%20d%3D%22M576%200H579L558%20330H510ZM581%200H584L650%20330H602Z%22%2F%3E%3Cpath%20fill%3D%22%23666573%22%20d%3D%22M0%200H510L0%20175ZM1160%200H650L1160%20175Z%22%2F%3E%3Cpath%20stroke%3D%22%23242734%22%20stroke-width%3D%2210%22%20d%3D%22M0%20181L510%200M1160%20181L650%200%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23252731%22%20stroke-width%3D%222%22%20d%3D%22M60%20330L185%20263L166%20254L215%20232L210%20223L285%20203M763%20130L794%20154L839%20167L914%20235L936%20239L1015%20330%22%2F%3E%3Cpath%20filter%3D%22url(%23a)%22%20opacity%3D%22.56%22%20d%3D%22M0%200H1160V330H0Z%22%2F%3E%3C%2Fsvg%3E");
-            --sky: url("themes/city-top.webp");
-            --sky-ratio: 1160/438;
-            --base-ratio: 1160/330;
+            --sky: url("themes/neon-waterfront.webp");
         }
 
         body[data-theme="classic"] {
-            --footer-art: url("themes/classic-base.webp");
-            --sky: url("themes/classic-top.webp");
-            --sky-ratio: 1086/333;
-            --base-ratio: 1086/202;
+            --sky: url("themes/classic-full.webp");
             background: radial-gradient(#99703321 .7px, transparent .9px) 0 0 / 5px 5px,
                         radial-gradient(ellipse at 50% 8%, #fff6dc, #ead09a);
         }
 
         body[data-theme="poker"] {
-            --footer-art: url("themes/poker-base.webp");
-            --sky: url("themes/poker-top.webp");
-            --sky-ratio: 1024/375;
-            --base-ratio: 1024/244;
+            --sky: url("themes/poker-full.webp");
             background: repeating-linear-gradient(125deg, transparent 0 2px, #07291e29 2px 3px),
                         radial-gradient(ellipse at top, #195644, #04241d);
         }
@@ -2932,8 +2923,8 @@
             --base-ratio: 1160/150;
         }
 
-        /* One viewport-sized scene behind the entire game, independent of row count.
-           Only soften the joins, keeping the artwork at full opacity elsewhere. */
+        /* Keep the backdrop fixed as the scorecard scrolls. Only Tropical and
+           Architectural use additional artwork at the edges. */
         .scene {
             position: fixed;
             inset: 0 0 calc(50px + env(safe-area-inset-bottom));
@@ -2947,7 +2938,8 @@
 
         body { isolation: isolate }
 
-        .scene::before, .scene::after {
+        body:is([data-theme="tropical"], [data-theme="architect"]) .scene::before,
+        body:is([data-theme="tropical"], [data-theme="architect"]) .scene::after {
             content: "";
             position: absolute;
             inset-inline: 0;
