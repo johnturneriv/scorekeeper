@@ -4335,6 +4335,7 @@
             }
 
             let winSession = 0;
+            let winContext = null;
             const winSources = new Set();
             function stopWin() {
                 ++winSession;
@@ -4343,6 +4344,14 @@
                     source.disconnect();
                 }
                 winSources.clear();
+                // iOS can suspend output with a final audio block queued. Never
+                // resume the winner's context on a later scorecard gesture.
+                if (winContext) {
+                    const retired = winContext;
+                    winContext = null;
+                    if (context === retired) context = null;
+                    retired.close().catch(() => { });
+                }
             }
 
             function tone(frequency, start, duration, volume, forWin = false) {
@@ -4384,6 +4393,7 @@
                     source.connect(gain);
                     gain.connect(context.destination);
                     source.onended = () => { winSources.delete(source); source.disconnect(); gain.disconnect(); };
+                    winContext = context;
                     winSources.add(source);
                     source.start();
                     playedGames.add(gameId);
@@ -4578,13 +4588,14 @@
             const finish = async shouldSave => {
                 if (game.id !== gameId || game.status === "finished" || buttons[0].disabled) return;
                 if (conflict) { closeModal(); reviewConflict(); return; }
-                if (!shouldSave && !confirm("Are you sure you want to delete this game?")) return;
                 if (shouldSave && game.hands.some(needsHandTiebreak)) {
                     errorNotice.textContent = "Resolve the tied hand wager before saving.";
                     return;
                 }
 
+                // Stop before the native dialog can interrupt audio playback.
                 gameSounds.stopWin();
+                if (!shouldSave && !confirm("Are you sure you want to delete this game?")) return;
                 const comment = field.value.trim();
                 buttons.forEach(button => button.disabled = true);
                 field.readOnly = true;
