@@ -1835,13 +1835,12 @@
             --line: rgba(48, 53, 52, .28);
             --soft: rgba(48, 53, 52, .075);
             --shadow: 6px 7px 0 rgba(48, 53, 52, .13);
-            background-color: #deded9;
-            background-image:
-                linear-gradient(rgba(48, 53, 52, .055) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(48, 53, 52, .055) 1px, transparent 1px),
-                radial-gradient(circle at 20% 12%, rgba(255, 255, 255, .72), transparent 26%),
-                radial-gradient(circle at 80% 76%, rgba(48, 53, 52, .07), transparent 31%);
-            background-size: 24px 24px, 24px 24px, auto, auto;
+            --paper-grid:
+                linear-gradient(#42677926 1px, transparent 1px) 0 0 / 80px 80px,
+                linear-gradient(90deg, #42677926 1px, transparent 1px) 0 0 / 80px 80px,
+                linear-gradient(#42677920 1px, transparent 1px) 0 0 / 16px 16px,
+                linear-gradient(90deg, #42677920 1px, transparent 1px) 0 0 / 16px 16px;
+            background: var(--paper-grid), #f7f2e8;
             color: var(--navy)
         }
 
@@ -2871,15 +2870,15 @@
             background: linear-gradient(#17516b, #166373 122px, #1c8993 52%, #166373);
         }
 
-        body[data-theme="architect"] {
-            --footer-art: url("themes/studio-base.webp");
-            --sky: url("themes/studio-top.webp");
-            --sky-ratio: 1160/385;
-            --base-ratio: 1160/150;
+        /* Use a fixed, native-resolution grid across the whole drafting sheet. */
+        body[data-theme="architect"] .scene {
+            max-width: none;
+            background: var(--paper-grid), #f7f2e8;
+        }
+        body[data-theme="architect"] .winner-popup .result-heading {
+            background: var(--paper-grid), var(--result-band);
         }
 
-        /* Keep the backdrop fixed as the scorecard scrolls. Only Tropical and
-           Architectural use additional artwork at the edges. */
         .scene {
             position: fixed;
             inset: 0 0 calc(50px + env(safe-area-inset-bottom));
@@ -2893,16 +2892,15 @@
 
         body { isolation: isolate }
 
-        body:is([data-theme="tropical"], [data-theme="architect"]) .scene::before,
-        body:is([data-theme="tropical"], [data-theme="architect"]) .scene::after {
+        body[data-theme="tropical"] .scene::before,
+        body[data-theme="tropical"] .scene::after {
             content: "";
             position: absolute;
             inset-inline: 0;
             background: center / cover no-repeat;
         }
 
-        body[data-theme="tropical"] .scene::before,
-        .scene::before {
+        body[data-theme="tropical"] .scene::before {
             top: 0;
             aspect-ratio: var(--sky-ratio);
             background-image: var(--sky);
@@ -2910,8 +2908,7 @@
             mask-image: linear-gradient(black calc(100% - 6px), transparent);
         }
 
-        body[data-theme="tropical"] .scene::after,
-        .scene::after {
+        body[data-theme="tropical"] .scene::after {
             bottom: 0;
             aspect-ratio: var(--base-ratio);
             background-image: var(--footer-art);
@@ -3995,7 +3992,7 @@
                 renderGameTimer();
 
                 const continueGame = () => {
-                    if (winner) showWinnerPopup();
+                    if (winner && !completedHandTimers.size) showWinnerPopup();
                 };
                 if (!modalBackdrop.classList.contains("hidden")) return;
                 if (needsHandTiebreak(completedHand)) openHandTiebreak(completedHand, continueGame);
@@ -4090,8 +4087,8 @@
  if (game.players.length <= APP_CONFIG.minPlayers) return showMessage("A game needs at least 2 players."); const names = game.players.map((p, i) => `${i + 1}. ${p.name}`).join("\n"), response = prompt(`Enter player number to remove:\n\n${names}`); if (!response) return; const i = Number(response) - 1; if (i < 0 || i >= game.players.length) return showMessage("That player number is not valid."); const removed = game.players[i]; if (!confirm(`Remove ${removed.name} from this game?`)) return; game.players.splice(i, 1); gameRepository.deletePlayer(removed.id); game.players.forEach((p, index) => gameRepository.updatePlayer(p, index)); for (const h of game.hands) delete h.scores[removed.id]; renderGame(); showMessage(`${removed.name} removed.`) }
         function renamePlayer(id) { const p = game.players.find(x => x.id === id); if (!p) return; const name = prompt("Player name:", p.name); if (!name?.trim()) return; p.name = name.trim(); gameRepository.updatePlayer(p, game.players.indexOf(p)); closeModal(); renderGame(); scheduleGameTimerStart(id) }
 
-        function openModal(html) { modalCard.innerHTML = html; modalBackdrop.classList.remove("hidden"); modalBackdrop.setAttribute("aria-hidden", "false") }
-        function closeModal() { modalBackdrop.classList.add("hidden"); modalBackdrop.setAttribute("aria-hidden", "true"); modalCard.innerHTML = "" }
+        function openModal(html) { gameSounds.stopWin(); modalCard.innerHTML = html; modalBackdrop.classList.remove("hidden"); modalBackdrop.setAttribute("aria-hidden", "false") }
+        function closeModal() { gameSounds.stopWin(); modalBackdrop.classList.add("hidden"); modalBackdrop.setAttribute("aria-hidden", "true"); modalCard.innerHTML = "" }
         async function openPlayerListManager() {
             const saved = await playerRepository.load();
             openModal(`<div class="modal-head"><h3>player list</h3><button class="close-btn" data-close-modal>×</button></div><div id="savedPlayerRows">${saved.length ? saved.map(player => `<div class="saved-player" data-saved-player-id="${player.id}"><span style="font-weight:700">${escapeHtml(player.name)}</span><div class="saved-player-actions"><button class="drag-saved" type="button" aria-label="Drag to reorder ${escapeHtml(player.name)}">≡</button><button class="remove-saved" data-remove-saved="${player.id}" aria-label="Remove ${escapeHtml(player.name)}">×</button></div></div>`).join("") : '<div class="empty-state">No saved players yet.</div>'}</div><div class="player-list-add"><input id="newSavedPlayer" type="text" placeholder="new player name"><button id="saveNewPlayer">add</button></div>`);
@@ -4337,34 +4334,48 @@
                 return reactionLoadPromise;
             }
 
-            function tone(frequency, start, duration, volume, type = "sine") {
+            let winSession = 0;
+            const winSources = new Set();
+            function stopWin() {
+                ++winSession;
+                for (const source of winSources) {
+                    try { source.stop(); } catch { }
+                    source.disconnect();
+                }
+                winSources.clear();
+            }
+
+            function tone(frequency, start, duration, volume, forWin = false) {
                 const oscillator = context.createOscillator();
                 const envelope = context.createGain();
-                oscillator.type = type;
+                oscillator.type = "sine";
                 oscillator.frequency.setValueAtTime(frequency, start);
                 envelope.gain.setValueAtTime(0, start);
                 envelope.gain.linearRampToValueAtTime(volume, start + 0.008);
                 envelope.gain.exponentialRampToValueAtTime(0.0001, start + duration);
                 oscillator.connect(envelope);
                 envelope.connect(context.destination);
-                oscillator.onended = () => { oscillator.disconnect(); envelope.disconnect(); };
+                if (forWin) winSources.add(oscillator);
+                oscillator.onended = () => {
+                    winSources.delete(oscillator);
+                    oscillator.disconnect();
+                    envelope.disconnect();
+                };
                 oscillator.start(start);
                 oscillator.stop(start + duration + 0.02);
             }
 
             async function playWin(gameId, winnerName, wonMoney) {
-                if (playedGames.has(gameId)) return;
-                playedGames.add(gameId);
-                try {
-                    const key = `ginRummyWinSound:${gameId}`;
-                    if (localStorage.getItem(key)) return;
-                    localStorage.setItem(key, "played");
-                } catch { }
-                if (!enabled) return;
+                if (!enabled || document.hidden || playedGames.has(gameId)) return;
+                const session = winSession;
+                const key = "ginRummyWinSound:" + gameId;
+                try { if (localStorage.getItem(key)) return; } catch { }
                 try {
                     unlock();
                     const buffers = await loadReactionBuffers();
-                    if (!buffers || !context || context.state !== "running") return;
+                    if (session !== winSession || !enabled || document.hidden || currentPage !== "score" ||
+                        game?.id !== gameId || modalBackdrop.classList.contains("hidden") ||
+                        !modalCard.querySelector(".winner-popup") || !buffers || context?.state !== "running") return;
                     const shouldBoo = johnMode && johnIsPlaying() && winnerName.trim().toLowerCase() !== "john";
                     const source = context.createBufferSource();
                     const gain = context.createGain();
@@ -4372,16 +4383,19 @@
                     gain.gain.value = shouldBoo ? 0.9 : 0.8;
                     source.connect(gain);
                     gain.connect(context.destination);
-                    source.onended = () => { source.disconnect(); gain.disconnect(); };
+                    source.onended = () => { winSources.delete(source); source.disconnect(); gain.disconnect(); };
+                    winSources.add(source);
                     source.start();
+                    playedGames.add(gameId);
+                    try { localStorage.setItem(key, "played"); } catch { }
                     if (wonMoney && !shouldBoo) {
                         // A brief series of softly ringing metallic coin taps.
                         const start = context.currentTime + 1.25;
                         [0, 0.075, 0.13, 0.225, 0.285].forEach((delay, index) => {
                             const base = [1760, 2093, 1568, 2349, 1976][index];
-                            tone(base, start + delay, 0.2, 0.025);
-                            tone(base * 1.47, start + delay, 0.12, 0.012);
-                            tone(base * 2.09, start + delay, 0.07, 0.006);
+                            tone(base, start + delay, 0.2, 0.025, true);
+                            tone(base * 1.47, start + delay, 0.12, 0.012, true);
+                            tone(base * 2.09, start + delay, 0.07, 0.006, true);
                         });
                     }
                 } catch { }
@@ -4391,6 +4405,7 @@
             document.addEventListener("keydown", unlock);
             $("soundToggleButton").onclick = () => {
                 enabled = !enabled;
+                if (!enabled) stopWin();
                 try { localStorage.setItem("ginRummySoundEnabled", String(enabled)); } catch { }
                 if (enabled) unlock();
                 updateButtons();
@@ -4404,7 +4419,7 @@
             }
             updateButtons();
             return {
-                playWin,
+                playWin, stopWin,
                 updateButtons,
                 playRecord() {
                     if (!enabled) return;
@@ -4451,18 +4466,15 @@
             brand.addEventListener("contextmenu", event => event.preventDefault());
         }
 
-        function playDetectedWinnerSound() {
-            const winner = determineWinner();
-            if (!winner) return;
-            const settlement = getWagerSettlement();
-            gameSounds.playWin(game.id, winner.name, !!settlement && Number(settlement.balances[winner.id]) > 0);
-        }
-
         function showWinnerPopup() {
+            if (document.hidden || currentPage !== "score" || game.status === "finished") return;
             const pendingTie = game.hands.find(needsHandTiebreak);
             if (pendingTie) return openHandTiebreak(pendingTie, showWinnerPopup);
-            const winner = determineWinner() || determineLeader();
+            const winner = determineWinner();
             if (!winner) return;
+            const scoresComplete = game.hands.every(hand => isHandComplete(hand) ||
+                game.players.every(p => hand.scores[p.id] == null || hand.scores[p.id] === ""));
+            if (!scoresComplete) return;
             const johnModeActive = gameSounds.isJohnModeEnabled() && johnIsPlaying();
             const johnWon = winner.name.trim().toLowerCase() === "john";
             const johnDisapproved = johnModeActive && !johnWon;
@@ -4470,7 +4482,6 @@
 
             const wager = game.wager;
             const settlement = getWagerSettlement();
-            playDetectedWinnerSound();
 
             let moneyHtml = "";
 
@@ -4543,6 +4554,7 @@
                 </div>
             `);
             bindGameResultForm(winner.id);
+            gameSounds.playWin(game.id, winner.name, !!settlement && Number(settlement.balances[winner.id]) > 0);
         }
 
         function gameResultForm() {
@@ -4572,6 +4584,7 @@
                     return;
                 }
 
+                gameSounds.stopWin();
                 const comment = field.value.trim();
                 buttons.forEach(button => button.disabled = true);
                 field.readOnly = true;
@@ -4955,9 +4968,9 @@
         $("syncNotice").onclick = retryConnection;
         window.addEventListener("offline",updateSyncNotice);
         window.addEventListener("online", retryConnection);
-        window.addEventListener("pagehide", () => { if (game && book.edits.length) persistGame(); });
+        window.addEventListener("pagehide", () => { gameSounds.stopWin(); if (game && book.edits.length) persistGame(); });
         document.addEventListener("visibilitychange", () => {
-            if (document.hidden) { if (game && book.edits.length) requestSync(); }
+            if (document.hidden) { gameSounds.stopWin(); if (game && book.edits.length) requestSync(); }
             else if (game && navigator.onLine && (book.edits.length || restoring || syncError)) retryConnection();
         });
         function toggleMenu() { if (!game) return; gameMenu.classList.toggle("hidden") } function closeMenu() { gameMenu.classList.add("hidden") }
@@ -4979,7 +4992,7 @@
         }
         function showMessage(m) { messageElement.textContent = m; clearTimeout(showMessage.timeout); showMessage.timeout = setTimeout(() => messageElement.textContent = "", 2500) }
 
-        function showPage(page) { currentPage = page; document.querySelectorAll(".page").forEach(x => x.classList.remove("active")); $(`${page}Page`).classList.add("active"); document.querySelectorAll(".nav-btn").forEach(x => x.classList.toggle("active", x.dataset.page === page)); if (page === "score") renderGame(); if (page === "stats") renderStats(); window.scrollTo(0, 0) }
+        function showPage(page) { gameSounds.stopWin(); currentPage = page; document.querySelectorAll(".page").forEach(x => x.classList.remove("active")); $(`${page}Page`).classList.add("active"); document.querySelectorAll(".nav-btn").forEach(x => x.classList.toggle("active", x.dataset.page === page)); if (page === "score") renderGame(); if (page === "stats") renderStats(); window.scrollTo(0, 0) }
         function getArchivedGameSettlement(g) {
             const balances = Object.fromEntries(g.players.map(p => [p.id, 0]));
             const amount = Number(g.wager?.amount) || 0;
@@ -5623,7 +5636,6 @@
             if (!wasComplete && isHandComplete(hand)) checkHandRecord(hand);
             persistGame();
             if (game.wager?.type === "hand" && isHandComplete(hand)) scheduleRemoteRefresh();
-            playDetectedWinnerSound();
         }
         function applyRealtimePlayer(payload) {
             if (document.activeElement?.matches(".score-cell")) {
