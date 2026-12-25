@@ -196,44 +196,6 @@
             color: var(--red)
         }
 
-        .game-code-display {
-            position: absolute;
-            top: calc(100% + 5px);
-            left: 50%;
-            transform: translateX(-50%);
-            white-space: nowrap;
-            color: var(--muted);
-            font-family: Inter, system-ui, sans-serif;
-            font-size: 10px;
-            font-weight: 800;
-            letter-spacing: .08em;
-            text-transform: uppercase;
-        }
-
-        .join-code-input {
-            width: 100%;
-            box-sizing: border-box;
-            padding: 13px;
-            border: 1px solid var(--line);
-            border-radius: 9px;
-            background: var(--card);
-            color: var(--navy);
-            font-size: 20px;
-            font-weight: 800;
-            letter-spacing: .14em;
-            text-align: center;
-            outline: none;
-        }
-
-        .join-code-error {
-            min-height: 18px;
-            margin: 7px 0 3px;
-            color: var(--red);
-            font-size: 12px;
-            font-weight: 700;
-            text-align: center;
-        }
-
         .menu-divider {
             height: 1px;
             background: var(--line);
@@ -2766,13 +2728,6 @@
             background: var(--glow);
         }
 
-        body[data-theme="lanes"] .game-code-display {
-            color: white;
-            background: #080b25ed;
-            padding: 2px 4px;
-            border-radius: 4px;
-        }
-
         body[data-theme="lanes"] :is(.menu-button, .add-player-bottom, .end-game-bottom) {
             background: #080f29;
             color: var(--ice);
@@ -2962,22 +2917,7 @@
             mask-image: linear-gradient(transparent, black 5px);
         }
 
-        body[data-theme="classic"] .game-code-display {
-            background: #fff0cfed;
-            color: #4e341c;
-            padding: 2px 4px;
-            border-radius: 4px;
-        }
-        body[data-theme="tropical"] #menuGameCode,
-        body[data-theme="poker"] #menuGameCode {
-            background: #062538d9;
-            padding: 2px 4px;
-            border-radius: 4px;
-        }
-        body[data-theme="architect"] #menuGameCode { background: #efeee8 }
-        body[data-theme="poker"] .game-code-display { color: #fff1c8 }
         body[data-theme="tropical"] .menu-button { color: var(--navy) }
-        body[data-theme="tropical"] .game-code-display { color: white; text-shadow: 0 1px 3px #073f49 }
         body[data-theme="tropical"] .brand { text-shadow: 0 1px 2px #032f43, 0 0 5px #053244, 0 0 10px #053244 }
         body[data-theme="tropical"] .brand .red { color: #ffbd94 }
 
@@ -2988,6 +2928,68 @@
                 font-size: clamp(37px, 12vw, 51px);
             }
         }
+        /* Invitation, connection status and personal bests */
+        #invite {
+            position:absolute; right:10px; top:46px; width:46px; height:46px;
+            border:0; background:white; padding:0; border-radius:6px; overflow:hidden;
+            box-shadow:0 1px 5px #0004;
+        }
+        #invite svg,.invite-large svg { display:block; width:100%; height:auto }
+        #invite[hidden],#syncNotice[hidden] { display:none }
+        body[data-theme="architect"] #menuButton { top:15px }
+        body[data-theme="architect"] #invite { top:59px; right:20px }
+        .invite-large { width:min(100%,340px); margin:14px auto; border-radius:12px; overflow:hidden }
+        .invite-note { text-align:center; font-size:14px; line-height:1.45; color:var(--navy) }
+        .invite-copy { display:block; width:100%; padding:13px; border:1px solid var(--line);
+            background:var(--soft); color:var(--navy); font-weight:700; border-radius:12px }
+        #syncNotice { display:block; margin:10px auto 4px; border:1px solid var(--line);
+            background:var(--card); color:var(--navy); border-radius:12px; font-size:12px;
+            font-weight:700; padding:8px 13px; line-height:1.4 }
+        #recordToast { position:fixed; z-index:500; top:max(14px,env(safe-area-inset-top));
+            left:50%; transform:translateX(-50%); width:min(91%,390px); pointer-events:none;
+            text-align:center; background:var(--card); color:var(--navy);
+            box-shadow:0 8px 30px #0005; border:1px solid var(--accent); border-radius:16px;
+            padding:14px; font-size:15px; font-weight:800; overflow-wrap:anywhere }
+        #recordToast:empty { display:none }
+        #recordToast strong { display:block; font-size:11px; text-transform:uppercase;
+            letter-spacing:.14em; margin-bottom:5px; color:var(--accent) }
+        @media (prefers-reduced-motion:no-preference) {
+            #recordToast:not(:empty) { animation:recordPop .42s ease-out }
+            @keyframes recordPop { 0% { transform:translate(-50%,-25px) scale(.86); opacity:0 }
+                70% { transform:translate(-50%,3px) scale(1.04) } }
+        }
+        body { --accent:#875317; --result-ink:#fff6da; --result-wash:#091932b8; --result-band:#102845 }
+        body[data-theme="classic"] { --result-wash:#fae9bc70; --result-ink:#0d2945; --result-band:#f1d498 }
+        body[data-theme="poker"] { --accent:#ffda83; --result-band:#08281e; --result-wash:#05161177 }
+        body[data-theme="tropical"] { --accent:#075c60; --result-band:#056169; --result-wash:#00303e8c }
+        body[data-theme="architect"] { --accent:#88402c; --result-band:#ede9dd; --result-ink:#2a302e; --result-wash:#efece493 }
+        body[data-theme="lanes"] { --accent:var(--ice); --result-band:#120f30; --result-wash:#02072366 }
+        #modalCard:has(#gameResultForm) { background:var(--card); color:var(--navy);
+            border:1px solid var(--accent); padding:16px; width:min(calc(100vw - 36px),490px); min-width:0 }
+        .winner-popup .result-heading { border-radius:14px; padding:22px 12px 18px;
+            text-align:center; color:var(--result-ink); background:linear-gradient(var(--result-wash),var(--result-wash)),
+            var(--sky) center top / cover no-repeat,var(--result-band); border:1px solid var(--line) }
+        .winner-popup :is(.result-kicker,.winner-score) { color:inherit }
+        .winner-popup .winner-score { display:inline-block; padding:5px 12px; border-radius:20px;
+            color:var(--result-ink); background:var(--result-band); font-weight:800 }
+        .winner-popup .result-kicker::before { content:"♠  ♥  "; letter-spacing:.25em }
+        .winner-popup .result-kicker::after { content:"  ♦  ♣"; letter-spacing:.25em }
+        .winner-popup .john-victory-callout { background:var(--result-band); color:var(--result-ink);
+            border:1px solid currentColor; font-size:clamp(16px,4vw,21px) }
+        .winner-popup .john-protest-stamp { background:var(--card); border-color:currentColor; color:var(--red) }
+        .winner-popup .winner-money-total { color:var(--accent) }
+        body[data-theme="classic"] .winner-title { font:italic 700 34px Georgia,serif }
+        body[data-theme="classic"] .result-heading { border:4px double #926427 }
+        body[data-theme="poker"] .result-heading { border:2px solid #c9a25b; box-shadow:inset 0 0 0 4px #08281e }
+        body[data-theme="poker"] .winner-title { font-family:Georgia,serif; color:#ffde93 }
+        body[data-theme="tropical"] .winner-title { text-shadow:0 2px 6px #003342 }
+        body[data-theme="architect"] #modalCard:has(#gameResultForm),
+        body[data-theme="architect"] .result-heading { border-radius:0; border:2px solid var(--navy) }
+        body[data-theme="architect"] .winner-title { text-transform:uppercase; letter-spacing:.025em; font-weight:900 }
+        body[data-theme="lanes"] .result-heading { border-color:#ab73ff; box-shadow:0 0 16px #d047ff48 }
+        body[data-theme="lanes"] .winner-title { color:var(--ice); text-shadow:0 0 10px #009cff,0 2px 4px #02051a }
+        body[data-theme="lanes"] .winner-score { color:#ffa8db; box-shadow:0 0 9px #ff4aa878 }
+        body[data-theme="lanes"] .john-victory-callout { color:var(--ice); box-shadow:0 0 12px #10ddeb6b }
     </style>
 </head>
 
@@ -3004,13 +3006,11 @@
             </div>
             <button id="menuButton" class="menu-button" type="button" aria-label="Game menu">
                 <span class="menu-label">MENU</span>
-                <span id="menuGameCode" class="game-code-display">GAME ---</span>
                 <span class="menu-measure menu-measure-width">1 3/4&quot;</span>
                 <span class="menu-measure menu-measure-height">1&quot;</span>
             </button>
+            <button type="button" hidden id="invite" aria-label="Expand QR code to join this game"></button>
             <div id="gameMenu" class="game-menu hidden">
-                <button data-action="join">Join Game</button>
-                <div class="menu-divider"></div>
                 <button data-action="pause">Save & Pause Game</button>
                 <div class="menu-divider"></div>
                 <button data-action="players">Add Player</button>
@@ -3025,6 +3025,7 @@
         </header>
 
         <section id="scorePage" class="page active">
+            <button hidden type="button" id="syncNotice" aria-live="polite"></button>
             <div class="page-heading">
                 <div class="info-panel dealer-panel" role="button" tabindex="0" aria-label="Change current dealer">
                     <span class="info-label">Current Dealer</span>
@@ -3075,11 +3076,13 @@
         <div id="modalCard" class="modal-card" role="dialog" aria-modal="true"></div>
     </div>
 
+    <div role="status" id="recordToast" aria-live="polite"></div>
+    <script src="./game-qr.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
         const SUPABASE_URL = "https://anytokbzwcqtjgurwikv.supabase.co";
         const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_M0WZYzUogTWROcl3egGAJg_X0G997_t";
-        const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+        const supabaseClient = window.supabase?.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
         const APP_CONFIG = { minPlayers: 2, maxPlayers: 8, defaultWinningScore: 500, initialVisibleHands: 4 };
         const DEFAULT_SAVED_PLAYERS = [];
         function createId() { return typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2) }
@@ -3125,10 +3128,12 @@
 
                 localStorage.setItem("ginRummyJoinedGameId", fresh.id);
                 await this.insertInitialGame(fresh);
-                const { data: row, error: codeError } = await supabaseClient.from("games")
-                    .select("short_game_code").eq("id", fresh.id).single();
-                if (codeError) throw codeError;
-                fresh.gameCode = row.short_game_code;
+                fresh.gameCode = created.short_game_code;
+                if (fresh.gameCode == null) {
+                    const {data:row,error} = await supabaseClient.from("games").select("short_game_code").eq("id",fresh.id).single();
+                    if (error) throw error;
+                    fresh.gameCode = row.short_game_code;
+                }
                 return fresh;
             },
             async insertInitialGame(g) {
@@ -3161,16 +3166,18 @@
                 return id ? this.loadGame(id) : null;
             },
             async loadGame(id) {
-                const [{ data: g, error }, { data: players }, { data: hands }] = await Promise.all([
-                    supabaseClient.from("games").select("*").eq("id", id).single(),
+                const [{ data: g, error }, { data: players, error: pe }, { data: hands, error: he }] = await Promise.all([
+                    supabaseClient.from("games").select("*").eq("id", id).maybeSingle(),
                     supabaseClient.from("game_players").select("*").eq("game_id", id).order("position"),
                     supabaseClient.from("hands").select("*").eq("game_id", id).order("hand_number")
                 ]);
-                if (error) return null;
+                if (error || pe || he) throw error || pe || he;
+                if (!g) return null;
                 const handIds = (hands || []).map(h => h.id);
                 let scores = [];
                 if (handIds.length) {
                     const result = await supabaseClient.from("scores").select("*").in("hand_id", handIds);
+                    if (result.error) throw result.error;
                     scores = result.data || [];
                 }
                 return this.assemble(g, players || [], hands || [], scores);
@@ -3225,10 +3232,6 @@
                 return games.map(g => this.assemble(g, players.filter(p => p.game_id === g.id),
                     hands.filter(h => h.game_id === g.id), scores));
             },
-            async saveScore(handId, playerId, value) {
-                if (value === "") return supabaseClient.from("scores").delete().eq("hand_id", handId).eq("player_id", playerId);
-                return supabaseClient.from("scores").upsert({ hand_id: handId, player_id: playerId, score: Number(value), updated_at: new Date().toISOString() });
-            },
             async saveWager(gameId, wager) {
                 const { error } = await supabaseClient.from("games").update({
                     wager_amount: wager.amount,
@@ -3248,10 +3251,10 @@
             async addPlayer(player, index) { return supabaseClient.from("game_players").insert({ id: player.id, game_id: game.id, name: player.name, position: index }) },
             async updatePlayer(player, index) { return supabaseClient.from("game_players").update({ name: player.name, position: index }).eq("id", player.id) },
             async deletePlayer(id) { return supabaseClient.from("game_players").delete().eq("id", id) },
-            async join(code) {
+            async join(code, expectedId) {
                 const { data, error } = await supabaseClient.rpc("join_game_by_short_code", { requested_code: String(code).trim() });
                 if (error || !data?.length) throw error || new Error("Game code not found.");
-                localStorage.setItem("ginRummyJoinedGameId", data[0].game_id);
+                if (String(data[0].game_id) !== expectedId) throw new Error("Invite expired");
                 return this.loadGame(data[0].game_id);
             },
             async deleteFinishedGame(gameId, pin) {
@@ -3413,6 +3416,8 @@
         }
 
         function openTimerControls() {
+            if (!onlineOnly()) return;
+
             const paused = game.status === "paused";
             openModal(`<div class="modal-head"><h3>game timer</h3><button class="close-btn" data-close-modal>×</button></div><button class="manual-name" id="timerPauseButton">${paused ? "RESUME TIMER" : "PAUSE TIMER"}</button><button class="manual-name" id="timerRestartButton">RESTART TIMER</button>`);
             modalCard.querySelector("[data-close-modal]").onclick = closeModal;
@@ -3427,6 +3432,8 @@
         }
 
         async function openDealerPicker() {
+            if (!onlineOnly()) return;
+
             if (game.status === "finished") return showMessage("The dealer cannot be changed after the game ends.");
             const namedPlayers = game.players.filter(isPlayerNamed);
 
@@ -3633,7 +3640,8 @@
                 buttons.forEach(choice => choice.disabled = true);
                 const errorNotice = $("tieSaveError");
                 try {
-                    await gameRepository.saveFirstOut(hand.id, playerIds[index]);
+                    const position = game.hands.indexOf(currentHand);
+                    queueEdit({kind:"tie", key:"tie:"+position, index:position, value:playerIds[index]});
                 } catch {
                     errorNotice.textContent = "Could not save the hand winner. Try again.";
                     buttons.forEach(choice => choice.disabled = false);
@@ -3791,9 +3799,8 @@
             const dealer = game.players.find(player => player.id === game.dealerId);
             if (dealerDisplay) dealerDisplay.textContent = dealer?.name?.trim().toUpperCase() || "—";
 
-            const menuGameCode = $("menuGameCode");
-            if (menuGameCode) menuGameCode.textContent = game.gameCode ? `GAME ${game.gameCode}` : "GAME ---";
-
+            drawInvite();
+            persistGame();
             const gameFinished = game.status === "finished";
             $("finishButton").textContent = gameFinished ? "GAME ENDED & SAVED" : "END GAME";
             $("finishButton").disabled = gameFinished;
@@ -3839,6 +3846,8 @@
         }
 
         function openWagerPicker() {
+            if (!onlineOnly()) return;
+
             if (isWagerLocked()) return;
 
             if (!game.wager) {
@@ -3922,13 +3931,16 @@
             const input = e.target;
             const handIndex = Number(input.dataset.handIndex);
             const playerId = input.dataset.playerId;
+            if (input.validity.badInput || game.status === "finished") return;
             const value = input.value;
+            const previous = game.hands[handIndex].scores[playerId];
 
             if (value === "") {
                 delete game.hands[handIndex].scores[playerId];
             } else {
                 game.hands[handIndex].scores[playerId] = Number(value);
             }
+            queueScore(handIndex,playerId,value,previous);
             updateTotalsOnly();
 
             const hand = game.hands[handIndex];
@@ -3942,7 +3954,10 @@
             }
 
             const finishCompletedRow = () => {
-                if (game.hands[handIndex]?.id !== hand.id || !isHandComplete(game.hands[handIndex])) return;
+                if (game.status === "finished" || game.hands[handIndex]?.id !== hand.id || !isHandComplete(game.hands[handIndex])) {
+                    completedHandTimers.delete(hand.id);
+                    return;
+                }
 
                 if (document.activeElement === input) {
                     completedHandTimers.set(hand.id, setTimeout(finishCompletedRow, 100));
@@ -3956,19 +3971,24 @@
                     dealerProcessedHandIds.add(completedHand.id);
                     const dealerIndex = Math.max(0, game.players.findIndex(p => p.id === game.dealerId));
                     game.dealerId = game.players[(dealerIndex + 1) % game.players.length].id;
-                    gameRepository.save(game);
+                    queueEdit({kind:"dealer",key:"dealer",value:game.dealerId});
                 }
+                checkHandRecord(completedHand);
 
                 const winner = determineWinner();
                 if (!winner && handIndex === game.hands.length - 1) {
                     const newHand = createEmptyHand();
                     game.hands.push(newHand);
-                    gameRepository.addHand(newHand, game.hands.length - 1);
+                    const index = game.hands.length - 1;
+                    queueEdit({kind:"hand",key:"h:"+index,index});
                 }
+                const editing = document.activeElement?.matches(".score-cell") ? document.activeElement : null;
+                const restoreFocus = editing && [editing.dataset.handIndex, editing.dataset.playerIndex];
                 renderGame();
 
                 const continueGame = () => {
                     if (winner) showWinnerPopup();
+                    else if (restoreFocus) focusScoreCell(...restoreFocus);
                     else focusScoreCell(Math.min(handIndex + 1, game.hands.length - 1), 0);
                 };
                 if (!modalBackdrop.classList.contains("hidden")) return;
@@ -3977,15 +3997,13 @@
             };
 
             completedHandTimers.set(hand.id, setTimeout(finishCompletedRow, 1500));
+            persistGame();
         }
         function handleScoreBlur(e) {
             const input = e.target;
             const handIndex = Number(input.dataset.handIndex);
-            gameRepository.saveScore(
-                game.hands[handIndex].id,
-                input.dataset.playerId,
-                input.value
-            );
+            if (input.validity.badInput) input.value = game.hands[handIndex]?.scores[input.dataset.playerId] ?? "";
+            requestSync();
         }
         function handleScoreKeyDown(e) { if (e.key !== "Enter") return; e.preventDefault(); moveToNextScoreCell(Number(e.target.dataset.handIndex), Number(e.target.dataset.playerIndex)) }
         function moveToNextScoreCell(handIndex, playerIndex) {
@@ -4037,6 +4055,8 @@
 
         let addingPlayer = false;
         async function addPlayer() {
+            if (!onlineOnly()) return;
+
             if (addingPlayer || game.status === "finished") return;
             if (game.players.length >= APP_CONFIG.maxPlayers) return showMessage(`Maximum of ${APP_CONFIG.maxPlayers} players.`);
             addingPlayer = true;
@@ -4059,7 +4079,9 @@
                 $("addPlayerButton").disabled = game.status === "finished";
             }
         }
-        function removePlayer() { if (game.players.length <= APP_CONFIG.minPlayers) return showMessage("A game needs at least 2 players."); const names = game.players.map((p, i) => `${i + 1}. ${p.name}`).join("\n"), response = prompt(`Enter player number to remove:\n\n${names}`); if (!response) return; const i = Number(response) - 1; if (i < 0 || i >= game.players.length) return showMessage("That player number is not valid."); const removed = game.players[i]; if (!confirm(`Remove ${removed.name} from this game?`)) return; game.players.splice(i, 1); gameRepository.deletePlayer(removed.id); game.players.forEach((p, index) => gameRepository.updatePlayer(p, index)); for (const h of game.hands) delete h.scores[removed.id]; renderGame(); showMessage(`${removed.name} removed.`) }
+        function removePlayer() {
+            if (!onlineOnly()) return;
+ if (game.players.length <= APP_CONFIG.minPlayers) return showMessage("A game needs at least 2 players."); const names = game.players.map((p, i) => `${i + 1}. ${p.name}`).join("\n"), response = prompt(`Enter player number to remove:\n\n${names}`); if (!response) return; const i = Number(response) - 1; if (i < 0 || i >= game.players.length) return showMessage("That player number is not valid."); const removed = game.players[i]; if (!confirm(`Remove ${removed.name} from this game?`)) return; game.players.splice(i, 1); gameRepository.deletePlayer(removed.id); game.players.forEach((p, index) => gameRepository.updatePlayer(p, index)); for (const h of game.hands) delete h.scores[removed.id]; renderGame(); showMessage(`${removed.name} removed.`) }
         function renamePlayer(id) { const p = game.players.find(x => x.id === id); if (!p) return; const name = prompt("Player name:", p.name); if (!name?.trim()) return; p.name = name.trim(); gameRepository.updatePlayer(p, game.players.indexOf(p)); closeModal(); renderGame(); scheduleGameTimerStart(id) }
 
         function openModal(html) { modalCard.innerHTML = html; modalBackdrop.classList.remove("hidden"); modalBackdrop.setAttribute("aria-hidden", "false") }
@@ -4114,6 +4136,8 @@
             });
         }
         async function openPlayerPicker(playerId) {
+            if (!onlineOnly()) return;
+
             const gameId = game.id;
             if (!game.players.some(p => p.id === playerId)) return;
             const saved = await playerRepository.load();
@@ -4138,6 +4162,8 @@
         function escapeHtml(value) { return String(value).replace(/[&<>'"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" }[c])) }
 
         async function togglePauseGame() {
+            if (!onlineOnly()) return;
+
             if (game.status === "paused") {
                 await startGameTimer();
                 renderGameStatus();
@@ -4517,6 +4543,7 @@
             const gameId = game.id;
             const finish = async shouldSave => {
                 if (game.id !== gameId || game.status === "finished" || buttons[0].disabled) return;
+                if (conflict) { closeModal(); reviewConflict(); return; }
                 if (!shouldSave && !confirm("Are you sure you want to delete this game?")) return;
                 if (shouldSave && game.hands.some(needsHandTiebreak)) {
                     errorNotice.textContent = "Resolve the tied hand wager before saving.";
@@ -4528,6 +4555,12 @@
                 field.readOnly = true;
                 errorNotice.textContent = "";
                 try {
+                    if (!navigator.onLine || restoring || !(await flushScores()) || book.edits.length || game.id !== gameId) {
+                        errorNotice.textContent = "Scores are stored on this phone. Reconnect and sync before ending the game.";
+                        buttons.forEach(button => button.disabled = false);
+                        field.readOnly = false;
+                        return;
+                    }
                     if (shouldSave) {
                         const finishedAt = new Date().toISOString();
                         const archived = {
@@ -4535,6 +4568,8 @@
                             comment, timer: { elapsedMs: getGameElapsedMs(), startedAt: null, running: false }
                         };
                         await gameRepository.save(archived, comment);
+                        const records = recordLines(archived, null, book.announced);
+                        if (records.length) celebrate(records);
                         game = archived;
                         historyRequest++;
                         updateLineupHistory([
@@ -4553,6 +4588,9 @@
                     return;
                 }
 
+                localStorage.removeItem(bookKey(gameId));
+                localStorage.removeItem(joinedKey);
+                book = emptyBook();
                 closeModal();
                 stopGameTimer();
                 unsubscribeFromGame();
@@ -4580,6 +4618,7 @@
         }
 
         function finishGame() {
+            if (!game) return;
             const pendingTie = game.hands.find(needsHandTiebreak);
             if (pendingTie) return openHandTiebreak(pendingTie, finishGame);
             if (completedHands().length === 0) return showMessage("Enter at least one complete hand first.");
@@ -4591,44 +4630,306 @@
             bindGameResultForm(winnerId);
         }
 
-        async function deleteGame() { if (!confirm("Delete this game? This cannot be undone.")) return; gameSounds.resetJohnMode(); await gameRepository.deleteCurrentGame(); unsubscribeFromGame(); game = await gameRepository.create(); subscribeToGame(); renderGame(); showPage("score") }
-        function openSettings() { const value = prompt("Winning score:", game.winningScore); if (!value) return; const score = Number(value); if (!Number.isFinite(score) || score <= 0) return showMessage("Enter a valid winning score."); game.winningScore = score; gameRepository.save(game); showMessage(`Winning score set to ${score}.`) }
-        function joinGame() {
-            openModal(`<div class="modal-head"><h3>join game</h3><button class="close-btn" data-close-modal>×</button></div><input id="joinGameCode" class="join-code-input" type="text" inputmode="numeric" maxlength="3" placeholder="000" autocomplete="off"><div id="joinCodeError" class="join-code-error"></div><button id="submitJoinCode" class="manual-name">JOIN GAME</button>`);
-            const input = $("joinGameCode");
-            const errorNotice = $("joinCodeError");
-            const submit = async () => {
-                const code = input.value.trim();
-                errorNotice.textContent = "";
-                if (!/^\d{3}$/.test(code)) {
-                    errorNotice.textContent = "Enter a valid 3-digit game code.";
-                    input.focus();
-                    return;
-                }
-                try {
-                    const joined = await gameRepository.join(code);
-                    if (!joined) throw new Error();
-                    unsubscribeFromGame();
-                    game = joined;
-                    game.hands.filter(isHandComplete).forEach(hand => dealerProcessedHandIds.add(hand.id));
-                    normalizeGameTimer();
-                    ensureMinimumHands();
-                    subscribeToGame();
-                    closeModal();
-                    renderGame();
-                    showPage("score");
-                    showMessage(`Joined game ${game.gameCode}.`);
-                } catch {
-                    errorNotice.textContent = "Invalid game code. Check the number and try again.";
-                    input.focus();
-                }
-            };
-            modalCard.querySelector("[data-close-modal]").onclick = closeModal;
-            $("submitJoinCode").onclick = submit;
-            input.addEventListener("keydown", event => { if (event.key === "Enter") submit() });
-            requestAnimationFrame(() => input.focus());
+        async function deleteGame() { if (!onlineOnly() || !(await flushScores())) return; if (!confirm("Delete this game? This cannot be undone.")) return; gameSounds.resetJohnMode(); await gameRepository.deleteCurrentGame(); localStorage.removeItem(bookKey(game.id)); book = emptyBook(); unsubscribeFromGame(); game = await gameRepository.create(); subscribeToGame(); renderGame(); showPage("score") }
+        function openSettings() {
+            if (!onlineOnly()) return;
+ const value = prompt("Winning score:", game.winningScore); if (!value) return; const score = Number(value); if (!Number.isFinite(score) || score <= 0) return showMessage("Enter a valid winning score."); game.winningScore = score; gameRepository.save(game); showMessage(`Winning score set to ${score}.`) }
+
+        const joinedKey = "ginRummyJoinedGameId";
+        function inviteUrl(g) {
+            const url = new URL("./", location.href);
+            url.hash = "join=" + String(g.gameCode).padStart(3, "0") + "." + g.id;
+            return url.href;
         }
-        function toggleMenu() { gameMenu.classList.toggle("hidden") } function closeMenu() { gameMenu.classList.add("hidden") }
+        function parseInvite(hash) {
+            const match = /^#join=(\d{3})\.([0-9]{1,18}|[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12})$/i.exec(hash);
+            return match && { code: match[1], id: match[2] };
+        }
+        function drawInvite() {
+            const button = $("invite");
+            button.hidden = !game || game.status === "finished" || game.gameCode == null || !window.gameQR;
+            if (button.hidden) return;
+            const link = inviteUrl(game);
+            if (button.dataset.link === link) return;
+            button.innerHTML = gameQR(link);
+            button.dataset.link = link;
+        }
+        function expandInvite() {
+            const link = inviteUrl(game);
+            openModal('<div class="modal-head"><h3>Scan to join</h3><button class="close-btn" aria-label="Close">×</button></div>' +
+                '<div class="invite-large">' + gameQR(link) + '</div>' +
+                '<p class="invite-note">Open your camera and tap the link to join this game. Anyone with the link can edit scores.</p>' +
+                '<button class="invite-copy">Copy game link</button>');
+            modalCard.querySelector(".close-btn").onclick = closeModal;
+            modalCard.querySelector(".invite-copy").onclick = async e => {
+                const button = e.currentTarget;
+                try { await navigator.clipboard.writeText(link); button.textContent = "Link copied"; }
+                catch { prompt("Copy this game link", link); }
+            };
+        }
+        $("invite").onclick = expandInvite;
+        window.addEventListener("hashchange", () => {
+            if (location.hash.startsWith("#join=")) location.reload();
+        });
+
+        // Compare completed hands only. Players use the same identity as the Stats tab.
+        let personalBests = {};
+        let recordTimeout;
+        function bestsFor(games) {
+            const bests = new Map();
+            for (const archived of games) for (const player of archived.players) {
+                if (!isPlayerNamed(player)) continue;
+                const scores = archived.hands.map(h => h.scores[player.id]).filter(Number.isFinite);
+                if (!scores.length) continue;
+                const key = playerKey(player);
+                const best = bests.get(key) || { hand: -Infinity, total: -Infinity };
+                best.hand = Math.max(best.hand, ...scores);
+                best.total = Math.max(best.total, scores.reduce((n,v) => n + v, 0));
+                bests.set(key, best);
+            }
+            return Object.fromEntries(bests);
+        }
+        function setBests(games) {
+            personalBests = bestsFor(games);
+            try { localStorage.setItem("gin500.bests", JSON.stringify(personalBests)); } catch {}
+        }
+        function celebrate(lines) {
+            if (!lines.length) return;
+            const toast = $("recordToast");
+            clearTimeout(recordTimeout);
+            toast.replaceChildren();
+            const title = document.createElement("strong");
+            title.textContent = "🏆 Personal best";
+            toast.append(title);
+            for (const line of lines) {
+                const row = document.createElement("div");
+                row.textContent = line;
+                toast.append(row);
+            }
+            recordTimeout = setTimeout(() => toast.replaceChildren(), 3600);
+        }
+        function recordLines(g, hand, announced) {
+            const lines = [];
+            const complete = g.hands.filter(h => g.players.every(p => Number.isFinite(h.scores[p.id])));
+            if (!complete.length || (hand && !complete.includes(hand))) return lines;
+            for (const p of g.players) {
+                const key = playerKey(p);
+                if (!isPlayerNamed(p) || !Object.hasOwn(personalBests,key)) continue;
+                const record = personalBests[key];
+                const points = hand ? hand.scores[p.id] : complete.reduce((sum,h) => sum + h.scores[p.id],0);
+                const prior = hand ? Math.max(record.hand, announced[p.id] ?? -Infinity,
+                    ...complete.filter(h => h !== hand).map(h => h.scores[p.id])) : record.total;
+                if (points <= prior) continue;
+                if (hand) announced[p.id] = points;
+                lines.push(p.name + " · " + points + (hand ? " in one hand" : " in one game") + " (was " + prior + ")");
+            }
+            return lines;
+        }
+        function checkHandRecord(hand) {
+            const lines = recordLines(game, hand, book.announced);
+            if (lines.length) { persistGame(); celebrate(lines); }
+        }
+
+        // A durable outbox belongs to one game. Never replay a row against another game.
+        const bookKey = id => "gin500.game." + id;
+        const readJSON = key => {
+            try { return JSON.parse(localStorage.getItem(key)); } catch { return null; }
+        };
+        const emptyBook = () => ({ edits: [], announced: {} });
+        let book = emptyBook(), syncing = null, retryTimer, syncError = "", conflict = null;
+        let storageWarning = false, revision = 0, needsRefresh = false, restoring = false;
+        function updateSyncNotice() {
+            const button = $("syncNotice");
+            const count = book.edits.length;
+            const text = storageWarning ? "Phone storage full · Keep this page open" :
+                conflict ? "Score changed on another phone · Tap to review" :
+                !navigator.onLine ? (count ? "Offline · Saved here, waiting to sync" : "Offline · Scores will save on this phone") :
+                syncError;
+            button.textContent = text;
+            button.hidden = !text;
+        }
+        function persistGame() {
+            if (!game) return;
+            try {
+                const key = bookKey(game.id);
+                if (game.status === "finished" && !book.edits.length) localStorage.removeItem(key);
+                else {
+                    const unprocessed = [...completedHandTimers.keys()].filter(id => !dealerProcessedHandIds.has(id));
+                    localStorage.setItem(key, JSON.stringify({ ...book, snapshot: game, unprocessed }));
+                }
+                storageWarning = false;
+            } catch { storageWarning = true; }
+            updateSyncNotice();
+        }
+        function queueEdit(edit, defer = false) {
+            const existing = book.edits.find(e => e.key === edit.key && !e.sent);
+            if (existing) existing.value = edit.value;
+            else book.edits.push(edit);
+            revision++;
+            persistGame();
+            requestSync(defer ? 950 : 40);
+        }
+        function queueScore(index, player, value, previous) {
+            queueEdit({ kind:"score", key:"s:" + index + ":" + player, index, player,
+                value: value === "" ? null : Number(value), before: previous ?? null }, true);
+        }
+        function requestSync(ms = 0) {
+            clearTimeout(retryTimer);
+            if (navigator.onLine && !restoring && !conflict && book.edits.length)
+                retryTimer = setTimeout(flushScores, ms);
+        }
+        function checkWrite(result) {
+            if (result.error) throw result.error;
+        }
+        async function sendEdit(edit, remote, id) {
+            if (edit.kind === "dealer") {
+                if (remote.dealerId === edit.value) return;
+                checkWrite(await supabaseClient.from("games").update({dealer_player_id:edit.value})
+                    .eq("id",id).neq("status","finished").select("id").single());
+                remote.dealerId = edit.value;
+                return;
+            }
+            let row = remote.hands[edit.index];
+            if (!row) {
+                if (edit.index !== remote.hands.length) throw new Error("Missing previous hand");
+                const hand = game.hands[edit.index];
+                checkWrite(await gameRepository.addHand(hand,edit.index));
+                row = { id:hand.id, scores:{} };
+                remote.hands.push(row);
+            }
+            // Two scorekeepers can independently add the same numbered hand while offline.
+            if (game.hands[edit.index].id !== row.id) {
+                if (dealerProcessedHandIds.has(game.hands[edit.index].id)) dealerProcessedHandIds.add(row.id);
+                game.hands[edit.index].id = row.id;
+            }
+            if (edit.kind === "hand") return;
+            if (edit.kind === "tie") {
+                if (row.firstOutPlayerId && row.firstOutPlayerId !== edit.value) {
+                    game.hands[edit.index].firstOutPlayerId = row.firstOutPlayerId;
+                    showMessage("Using the hand winner already chosen on another phone.");
+                } else if (!row.firstOutPlayerId) await gameRepository.saveFirstOut(row.id,edit.value);
+                return;
+            }
+            const player = remote.players.find(p => p.id === edit.player);
+            if (!player) throw new Error("Player no longer available");
+            const current = row.scores[edit.player] ?? null;
+            if (current === edit.value) return;
+            if (current !== edit.before) {
+                conflict = { edit, current, name:player.name };
+                throw new Error("Score changed");
+            }
+            // Match the previous score so a simultaneous edit cannot be silently overwritten.
+            const table = supabaseClient.from("scores");
+            const where = q => q.eq("hand_id",row.id).eq("player_id",edit.player).eq("score",current);
+            const patch = { score:edit.value, updated_at:new Date().toISOString() };
+            const write = edit.value === null ? where(table.delete()) :
+                current === null ? table.insert({hand_id:row.id,player_id:edit.player,...patch}) : where(table.update(patch));
+            checkWrite(await write.select("player_id").single());
+            if (edit.value === null) delete row.scores[edit.player];
+            else row.scores[edit.player] = edit.value;
+        }
+        async function drainScores() {
+            const id = game.id;
+            try {
+                const remote = await gameRepository.loadGame(id);
+                if (game.id !== id) return false;
+                if (!remote || remote.status === "finished") {
+                    syncError = "Game closed or unavailable · Tap to review local scores";
+                    return false;
+                }
+                if (book.edits.some(e => e.kind === "score" && !remote.players.some(p => p.id === e.player))) {
+                    syncError = "Game closed or player removed · Tap to review local scores";
+                    return false;
+                }
+                while (book.edits.length && game.id === id) {
+                    const edit = book.edits[0];
+                    edit.sent = true;
+                    await sendEdit(edit,remote,id);
+                    book.edits.shift();
+                    persistGame();
+                }
+                syncError = "";
+                return true;
+            } catch (err) {
+                console.warn("Scores pending",err.message);
+                syncError = "Sync interrupted · Saved here · Tap to retry";
+                if (!conflict) requestSync(7000);
+                return false;
+            }
+        }
+        function flushScores() {
+            if (syncing) return syncing;
+            if (!book.edits.length) return Promise.resolve(true);
+            if (!navigator.onLine || restoring || conflict || !game) return Promise.resolve(false);
+            clearTimeout(retryTimer);
+            syncing = drainScores().finally(() => {
+                syncing = null;
+                updateSyncNotice();
+                if (!book.edits.length && needsRefresh) scheduleRemoteRefresh();
+                else if (book.edits.length && !syncError && !conflict) requestSync();
+            });
+            return syncing;
+        }
+        function reviewConflict() {
+            const {edit,current,name} = conflict;
+            const cell = game.hands[edit.index];
+            const local = cell.scores[edit.player] ?? null;
+            const label = n => n === null ? "blank" : String(n);
+            openModal('<div class="modal-head"><h3>Which score should count?</h3><button class="close-btn">×</button></div>' +
+                '<p>' + escapeHtml(name) + ' · Hand ' + (edit.index+1) + '</p>' +
+                '<button class="manual-name" id="useLocal">This phone · ' + label(local) + '</button>' +
+                '<button class="manual-name" id="useRemote">Other phone · ' + label(current) + '</button>');
+            modalCard.querySelector(".close-btn").onclick = closeModal;
+            const resolve = value => {
+                book.edits = book.edits.filter(e => e.key !== edit.key);
+                if (value === null) delete cell.scores[edit.player]; else cell.scores[edit.player] = value;
+                if (value !== current) book.edits.unshift({...edit,before:current,value,sent:false});
+                conflict = null; syncError = ""; revision++;
+                closeModal(); renderGame(); persistGame(); requestSync();
+                scheduleRemoteRefresh();
+            };
+            $("useLocal").onclick = () => resolve(local);
+            $("useRemote").onclick = () => resolve(current);
+        }
+        function onlineOnly() {
+            if (game && navigator.onLine && !restoring) return true;
+            showMessage("Reconnect for this action. You can still enter scores.");
+            return false;
+        }
+        function retryConnection() {
+            if (!navigator.onLine) return updateSyncNotice();
+            if (!game) return location.reload();
+            if (conflict) return reviewConflict();
+            if (syncError.startsWith("Game closed")) {
+                const rows = game.hands.map((h,i) => "Hand " + (i+1) + " · " +
+                    game.players.map(p => p.name + " " + (h.scores[p.id] ?? "—")).join(", "));
+                openModal('<div class="modal-head"><h3>Local scores</h3><button class="close-btn">×</button></div>' +
+                    '<p>The game may have ended on another phone. Keep a copy before leaving.</p>' +
+                    rows.map(row => "<p>" + escapeHtml(row) + "</p>").join("") +
+                    '<button class="manual-name" id="retrySync">Try again</button><button class="manual-name" id="leaveClosed">Leave this game</button>');
+                modalCard.querySelector(".close-btn").onclick = closeModal;
+                $("retrySync").onclick = () => { closeModal(); requestSync(); };
+                $("leaveClosed").onclick = () => {
+                    if (!confirm("Leave this scorecard without sending the pending scores?")) return;
+                    localStorage.removeItem(joinedKey);
+                    location.reload();
+                };
+                return;
+            }
+            if (restoring) return reconnectGame();
+            needsRefresh = true;
+            if (book.edits.length) requestSync();
+            else scheduleRemoteRefresh();
+        }
+        $("syncNotice").onclick = retryConnection;
+        window.addEventListener("offline",updateSyncNotice);
+        window.addEventListener("online", retryConnection);
+        window.addEventListener("pagehide", () => { if (game && book.edits.length) persistGame(); });
+        document.addEventListener("visibilitychange", () => {
+            if (document.hidden) { if (game && book.edits.length) requestSync(); }
+            else if (game && navigator.onLine && (book.edits.length || restoring || syncError)) retryConnection();
+        });
+        function toggleMenu() { if (!game) return; gameMenu.classList.toggle("hidden") } function closeMenu() { gameMenu.classList.add("hidden") }
         async function handleMenuAction(e) {
             const b = e.target.closest("[data-action]");
             if (!b) return;
@@ -4636,8 +4937,8 @@
             closeMenu();
             const a = b.dataset.action;
 
+            if (a === "players" && !onlineOnly()) return;
             if (a === "pause") await togglePauseGame();
-            else if (a === "join") await joinGame();
             else if (a === "players") openPlayerListManager();
             else if (a === "remove-player") removePlayer();
             else if (a === "theme") openThemePicker();
@@ -4824,6 +5125,7 @@
 
         function updateLineupHistory(games) {
             finishedGames = games;
+            setBests(games);
             const groups = new Map();
             for (const archived of games) {
                 const key = lineupKey(archived.players);
@@ -5228,6 +5530,10 @@
         function scheduleRemoteRefresh() {
             clearTimeout(remoteRefreshTimer);
             remoteRefreshTimer = setTimeout(async () => {
+                if (!game || book.edits.length || syncing || restoring || !navigator.onLine) {
+                    needsRefresh = true;
+                    return;
+                }
                 const activeScore = document.activeElement?.closest?.(".score-cell");
                 if (activeScore) {
                     if (activeScore.dataset.remoteRefreshPending !== "true") {
@@ -5239,13 +5545,27 @@
 
                 const gameId = game.id;
                 const previousDealerId = game.dealerId;
-                const fresh = await gameRepository.loadGame(gameId);
-                if (!fresh || game.id !== gameId) return;
+                const before = revision;
+                let fresh;
+                try { fresh = await gameRepository.loadGame(gameId); }
+                catch {
+                    needsRefresh = true;
+                    setTimeout(() => { if (needsRefresh && navigator.onLine && game?.id === gameId) scheduleRemoteRefresh(); }, 8000);
+                    return;
+                }
+                if (!fresh || game.id !== gameId || (game.status === "finished" && fresh.status !== "finished")) return;
+                if (before !== revision || book.edits.length || document.activeElement?.matches(".score-cell")) {
+                    scheduleRemoteRefresh(); return;
+                }
+                needsRefresh = false;
                 if (fresh.dealerId !== previousDealerId) {
                     const latestCompletedHand = [...fresh.hands].reverse().find(hand =>
                         fresh.players.every(player => hand.scores[player.id] !== undefined && hand.scores[player.id] !== null && hand.scores[player.id] !== "")
                     );
                     if (latestCompletedHand) dealerProcessedHandIds.add(latestCompletedHand.id);
+                }
+                if (fresh.status === "finished" && game.status !== "finished") {
+                    celebrate(recordLines(fresh,null,book.announced));
                 }
                 game = fresh; normalizeGameTimer(); ensureMinimumHands(); renderGame(); runGameTimerDisplay();
                 if (currentPage === "stats") await renderStats();
@@ -5255,17 +5575,25 @@
             const row = payload.new?.hand_id ? payload.new : payload.old;
             const hand = game.hands.find(h => h.id === row?.hand_id);
             if (!hand || !game.players.some(p => p.id === row.player_id)) return;
+            if (book.edits.some(e => e.key === "s:"+game.hands.indexOf(hand)+":"+row.player_id)) {
+                needsRefresh = true; return;
+            }
+            revision++;
+            const wasComplete = isHandComplete(hand);
             if (payload.eventType === "DELETE") delete hand.scores[row.player_id];
             else hand.scores[row.player_id] = payload.new.score;
             const input = document.querySelector(`.score-cell[data-player-id="${row.player_id}"][data-hand-index="${game.hands.indexOf(hand)}"]`);
             if (input && document.activeElement !== input) input.value = payload.eventType === "DELETE" ? "" : payload.new.score;
             updateTotalsOnly();
+            if (!wasComplete && isHandComplete(hand)) checkHandRecord(hand);
+            persistGame();
             if (game.wager?.type === "hand" && isHandComplete(hand)) scheduleRemoteRefresh();
             playDetectedWinnerSound();
         }
         function applyRealtimePlayer(payload) {
             const row = payload.new?.id ? payload.new : payload.old;
             if (!row) return;
+            if (book.edits.length) { needsRefresh = true; return; }
             const index = game.players.findIndex(player => player.id === row.id);
             if (payload.eventType === "DELETE") {
                 if (index >= 0) game.players.splice(index, 1);
@@ -5279,8 +5607,14 @@
             renderGame();
         }
         function applyRealtimeGame(payload) {
+            if (book.edits.length && (payload.eventType === "DELETE" || payload.new?.status === "finished")) {
+                syncError = "Game closed on another phone · Tap to review local scores";
+                updateSyncNotice();
+                return;
+            }
             if (payload.eventType === "DELETE") {
                 game.status = "finished";
+                drawInvite();
                 stopGameTimer();
                 $("finishButton").textContent = "GAME ENDED & DELETED";
                 $("finishButton").disabled = true;
@@ -5294,6 +5628,7 @@
                 showMessage("This game was ended and saved.");
                 return;
             }
+            if (book.edits.length || syncing) { needsRefresh = true; return; }
             if (payload.new.dealer_player_id !== game.dealerId) {
                 const latestCompletedHand = [...game.hands].reverse().find(isHandComplete);
                 if (latestCompletedHand) dealerProcessedHandIds.add(latestCompletedHand.id);
@@ -5330,21 +5665,125 @@
                 .on("postgres_changes", { event: "*", schema: "public", table: "scores" }, applyRealtimeScore)
                 .on("postgres_changes", { event: "*", schema: "public", table: "saved_players" }, refreshOpenSavedPlayerList)
                 .subscribe(status => {
-                    if (status !== "SUBSCRIBED") return;
+                    if (status !== "SUBSCRIBED") { needsRefresh = true; return; }
+                    if (book.edits.length) requestSync();
+                    if (needsRefresh) scheduleRemoteRefresh();
                     realtimeChannel.send({ type: "broadcast", event: "john-mode-request", payload: {} });
                     if (gameSounds.isController()) broadcastJohnMode();
                 });
         }
+
+        async function signInForGame() {
+            const {data,error} = await supabaseClient.auth.getSession();
+            if (error) throw error;
+            if (!data.session) {
+                const auth = await supabaseClient.auth.signInAnonymously();
+                if (auth.error) throw auth.error;
+            }
+        }
+        let reconnecting = false;
+        async function reconnectGame() {
+            if (reconnecting || !navigator.onLine) return;
+            if (!supabaseClient) return location.reload();
+            reconnecting = true;
+            try {
+                await signInForGame();
+                restoring = false;
+                syncError = "";
+                subscribeToGame(); subscribeToStatsUpdates();
+                needsRefresh = true;
+                if (book.edits.length) await flushScores(); else scheduleRemoteRefresh();
+                renderStats();
+            } catch {
+                restoring = true;
+                syncError = "Reconnecting · Saved on this phone";
+                setTimeout(reconnectGame,8000);
+            } finally {
+                reconnecting = false;
+                updateSyncNotice();
+            }
+        }
+        function openScorebook(g, cached) {
+            game = g;
+            book = cached || emptyBook();
+            // A restored snapshot is separate from the edits; serialize the live game only.
+            delete book.snapshot;
+            syncError = ""; conflict = null;
+            dealerProcessedHandIds.clear();
+            // Restore a row completed just before the tab was closed, before its UI timer ran.
+            if (book.unprocessed?.length) {
+                for (const id of book.unprocessed) {
+                    const h = game.hands.find(row => row.id === id);
+                    if (!h || !isHandComplete(h)) continue;
+                    const i = Math.max(0,game.players.findIndex(p => p.id === game.dealerId));
+                    game.dealerId = game.players[(i + 1) % game.players.length].id;
+                    queueEdit({kind:"dealer",key:"dealer",value:game.dealerId});
+                }
+                book.unprocessed = [];
+            }
+            game.hands.filter(isHandComplete).forEach(h => dealerProcessedHandIds.add(h.id));
+            normalizeGameTimer(); ensureMinimumHands();
+            const last = game.hands.at(-1);
+            if (game.status !== "finished" && isHandComplete(last) && !determineWinner()) {
+                game.hands.push(createEmptyHand());
+                const index = game.hands.length - 1;
+                queueEdit({kind:"hand",key:"h:"+index,index});
+            }
+            showPage("score"); runGameTimerDisplay();
+        }
+        function startupError(text, invite) {
+            openModal('<div class="modal-head"><h3>' + (invite ? 'Unable to join' : 'Unable to connect') +
+                '</h3></div><p>' + escapeHtml(text) + '</p><button id="retryLoad" class="manual-name">Try again</button>' +
+                (invite ? '<button id="returnGame" class="manual-name">Open my scorecard</button>' : ''));
+            $("retryLoad").onclick = () => location.reload();
+            if (invite) $("returnGame").onclick = () => { history.replaceState(null,"",location.pathname); location.reload(); };
+        }
         async function initializeApp() {
             applyTheme(themeRepository.load());
-            const { data: sessionData } = await supabaseClient.auth.getSession();
-            if (!sessionData.session) { const { error } = await supabaseClient.auth.signInAnonymously(); if (error) throw error }
-            const saved = await gameRepository.loadCurrentGame();
-            const savedIsUsable = saved && saved.status !== "finished" && saved.players.length >= APP_CONFIG.minPlayers && saved.hands.length > 0;
-            if (!savedIsUsable) localStorage.removeItem("ginRummyJoinedGameId");
-            game = savedIsUsable ? saved : await gameRepository.create();
-            game.hands.filter(isHandComplete).forEach(hand => dealerProcessedHandIds.add(hand.id));
-            normalizeGameTimer(); ensureMinimumHands(); subscribeToGame(); subscribeToStatsUpdates(); await renderAll(); showPage("score"); runGameTimerDisplay();
+            personalBests = readJSON("gin500.bests") || {};
+            const id = localStorage.getItem(joinedKey);
+            const saved = id && readJSON(bookKey(id));
+            const cached = saved?.snapshot?.id === id && saved.snapshot.status !== "finished" ? saved : null;
+            const requested = location.hash.startsWith("#join=");
+            const invite = parseInvite(location.hash);
+            if (requested && !invite) return startupError("This link is incomplete. Scan the current QR code.",true);
+            if (invite && invite.id !== id && cached?.edits.length)
+                return startupError("Open your scorecard to sync pending scores before joining another game.",true);
+            if (cached && (!invite || invite.id === id) && (!navigator.onLine || cached.edits.length || cached.unprocessed?.length)) {
+                restoring = true;
+                openScorebook(cached.snapshot,cached);
+                if (invite) history.replaceState(null,"",location.pathname);
+                return reconnectGame();
+            }
+            try {
+                await signInForGame();
+                let g;
+                if (invite) {
+                    g = await gameRepository.join(invite.code,invite.id);
+                    if (!g || g.status === "finished" || g.players.length < 2 || !g.hands.length) throw new Error("Invite expired");
+                    localStorage.setItem(joinedKey,g.id);
+                    history.replaceState(null,"",location.pathname);
+                } else {
+                    g = await gameRepository.loadCurrentGame();
+                    if (!g || g.status === "finished") g = await gameRepository.create();
+                    if (g.players.length < 2 || !g.hands.length) throw new Error("Incomplete scorecard");
+                }
+                const prior = readJSON(bookKey(g.id));
+                openScorebook(prior?.edits.length ? prior.snapshot : g,prior);
+                subscribeToGame(); subscribeToStatsUpdates();
+                if (book.edits.length) requestSync();
+                if (invite) showMessage("Joined game.");
+                renderStats();
+            } catch (e) {
+                if (!invite && cached) {
+                    restoring = true;
+                    openScorebook(cached.snapshot,cached);
+                    syncError = "Reconnecting · Saved on this phone";
+                    updateSyncNotice();
+                    if (supabaseClient) setTimeout(reconnectGame,5000);
+                } else startupError(invite ? "Check your connection and scan the latest code from an active game." :
+                    "Connect to the internet to open your first scorecard.",requested);
+            }
         }
 
         menuButton.addEventListener("click", e => { e.stopPropagation(); toggleMenu() });
@@ -5354,7 +5793,7 @@
             if (gameMenu.contains(event.target) || menuButton.contains(event.target)) return;
             closeMenu();
         }, true);
-        modalBackdrop.addEventListener("click", e => { if (e.target === modalBackdrop && !modalCard.querySelector("#gameResultForm button:disabled, #historyForm button:disabled")) closeModal() });
+        modalBackdrop.addEventListener("click", e => { if (game && e.target === modalBackdrop && !modalCard.querySelector("#gameResultForm button:disabled, #historyForm button:disabled")) closeModal() });
         $("finishButton").onclick = finishGame;
         $("gameTimer").onclick = openTimerControls;
         $("addPlayerButton").onclick = addPlayer;
@@ -5375,6 +5814,7 @@
                 requestAnimationFrame(fitPlayerNames);
             }).observe(scorecardElement);
         }
+        if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(console.warn);
         initializeApp();
     </script>
 </body>
