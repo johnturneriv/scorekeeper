@@ -4337,6 +4337,28 @@
             let winSession = 0;
             let winContext = null;
             const winSources = new Set();
+            // Give the device silent samples to render before closing the audio
+            // session. Closing immediately can leave the last block in iOS output.
+            function drainOutput(retired) {
+                if (retired.state !== "running") return retired.close().catch(() => {});
+                return new Promise(resolve => {
+                    const silence = retired.createBufferSource();
+                    silence.buffer = retired.createBuffer(1, Math.ceil(retired.sampleRate * 0.2), retired.sampleRate);
+                    silence.connect(retired.destination);
+                    const finish = () => {
+                        clearTimeout(timeout);
+                        silence.onended = null;
+                        silence.disconnect();
+                        retired.close().catch(() => {});
+                        resolve();
+                    };
+                    // A backgrounded or interrupted context may never fire ended.
+                    const timeout = setTimeout(finish, 400);
+                    silence.onended = finish;
+                    silence.start();
+                });
+            }
+
             function stopWin() {
                 ++winSession;
                 for (const source of winSources) {
@@ -4350,7 +4372,7 @@
                     const retired = winContext;
                     winContext = null;
                     if (context === retired) context = null;
-                    retired.close().catch(() => { });
+                    return drainOutput(retired).catch(() => retired.close().catch(() => {}));
                 }
             }
 
@@ -4364,7 +4386,7 @@
                 envelope.gain.exponentialRampToValueAtTime(0.0001, start + duration);
                 oscillator.connect(envelope);
                 envelope.connect(context.destination);
-                if (forWin) winSources.add(oscillator);
+                if (forWin || context === winContext) winSources.add(oscillator);
                 oscillator.onended = () => {
                     winSources.delete(oscillator);
                     oscillator.disconnect();
@@ -4411,8 +4433,13 @@
                 } catch { }
             }
 
-            document.addEventListener("pointerdown", unlock, { passive: true });
-            document.addEventListener("keydown", unlock);
+            // Only prime sound when scoring. Add Name and other unrelated
+            // gestures must never open or resume an audio session.
+            function primeScoreAudio(event) {
+                if (event.target.closest?.(".score-cell, #finishButton")) unlock();
+            }
+            document.addEventListener("pointerdown", primeScoreAudio, { passive: true });
+            document.addEventListener("keydown", primeScoreAudio);
             $("soundToggleButton").onclick = () => {
                 enabled = !enabled;
                 if (!enabled) stopWin();
@@ -4593,11 +4620,19 @@
                     return;
                 }
 
-                // Stop before the native dialog can interrupt audio playback.
-                gameSounds.stopWin();
-                if (!shouldSave && !confirm("Are you sure you want to delete this game?")) return;
-                const comment = field.value.trim();
+                const drained = gameSounds.stopWin();
                 buttons.forEach(button => button.disabled = true);
+                if (!shouldSave) {
+                    // A native confirmation pauses rendering on some phones.
+                    if (drained) await drained;
+                    if (game?.id !== gameId || !form.isConnected || game.status === "finished") return;
+                    if (conflict || !confirm("Are you sure you want to delete this game?")) {
+                        buttons.forEach(button => button.disabled = false);
+                        if (conflict) { closeModal(); reviewConflict(); }
+                        return;
+                    }
+                }
+                const comment = field.value.trim();
                 field.readOnly = true;
                 errorNotice.textContent = "";
                 try {
