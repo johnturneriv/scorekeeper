@@ -2661,7 +2661,7 @@
 
             .score-cell {
                 height: 52px;
-                font-size: 15px
+                font-size: 16px
             }
 
             .score-scroll-area {
@@ -2901,6 +2901,7 @@
             background: center / cover no-repeat;
         }
 
+        body[data-theme="tropical"] .scene::before,
         .scene::before {
             top: 0;
             aspect-ratio: var(--sky-ratio);
@@ -2909,6 +2910,7 @@
             mask-image: linear-gradient(black calc(100% - 6px), transparent);
         }
 
+        body[data-theme="tropical"] .scene::after,
         .scene::after {
             bottom: 0;
             aspect-ratio: var(--base-ratio);
@@ -2929,18 +2931,13 @@
             }
         }
         /* Invitation, connection status and personal bests */
-        #invite {
-            position:absolute; right:10px; top:46px; width:46px; height:46px;
-            border:0; background:white; padding:0; border-radius:6px; overflow:hidden;
-            box-shadow:0 1px 5px #0004;
-        }
-        #invite svg,.invite-large svg { display:block; width:100%; height:auto }
-        #invite[hidden],#syncNotice[hidden] { display:none }
-        body[data-theme="architect"] #menuButton { top:15px }
-        body[data-theme="architect"] #invite { top:59px; right:20px }
+        .invite-large svg { display:block; width:100%; height:auto }
+        #syncNotice[hidden] { display:none }
+        .game-menu { max-height:calc(100dvh - 150px); overflow-y:auto }
+        .invite-share { margin-bottom:8px }
         .invite-large { width:min(100%,340px); margin:14px auto; border-radius:12px; overflow:hidden }
         .invite-note { text-align:center; font-size:14px; line-height:1.45; color:var(--navy) }
-        .invite-copy { display:block; width:100%; padding:13px; border:1px solid var(--line);
+        .invite-copy, .invite-share { display:block; width:100%; padding:13px; border:1px solid var(--line);
             background:var(--soft); color:var(--navy); font-weight:700; border-radius:12px }
         #syncNotice { display:block; margin:10px auto 4px; border:1px solid var(--line);
             background:var(--card); color:var(--navy); border-radius:12px; font-size:12px;
@@ -3009,8 +3006,8 @@
                 <span class="menu-measure menu-measure-width">1 3/4&quot;</span>
                 <span class="menu-measure menu-measure-height">1&quot;</span>
             </button>
-            <button type="button" hidden id="invite" aria-label="Expand QR code to join this game"></button>
             <div id="gameMenu" class="game-menu hidden">
+                <button data-action="join">Join Game</button>
                 <button data-action="pause">Save & Pause Game</button>
                 <div class="menu-divider"></div>
                 <button data-action="players">Add Player</button>
@@ -3658,7 +3655,7 @@
             });
         }
 
-        function renderHands(container) {
+        function renderHands(container, completedIndex = null) {
             const lastUsedHandIndex = game.hands.reduce((lastIndex, hand, handIndex) => {
                 const hasScore = game.players.some(player => hand.scores[player.id] !== undefined && hand.scores[player.id] !== null && hand.scores[player.id] !== "");
                 return hasScore ? handIndex : lastIndex;
@@ -3669,7 +3666,10 @@
             );
 
             game.hands.slice(0, visibleHandCount).forEach((hand, handIndex) => {
-                const row = document.createElement("div");
+                // Keep the live inputs attached while the keyboard is open.
+                const existing = container.children?.[handIndex];
+                if (existing && handIndex !== completedIndex) return;
+                const row = existing || document.createElement("div");
                 row.className = "hand-row";
 
                 const num = document.createElement("div");
@@ -3684,33 +3684,40 @@
                     resolve.onclick = () => openHandTiebreak(hand);
                     num.replaceChildren(resolve);
                 }
-                row.appendChild(num);
+                if (existing) row.firstElementChild.replaceWith(num);
+                else row.appendChild(num);
 
                 const handWagerWinner = getHandWagerWinner(hand);
 
                 game.players.forEach((p, playerIndex) => {
-                    const wrap = document.createElement("div");
-                    wrap.className = "score-cell-wrap";
+                    let wrap = existing?.children[playerIndex + 1];
+                    if (wrap) {
+                        wrap.querySelector(".hand-payout")?.remove();
+                    } else {
+                        wrap = document.createElement("div");
+                        wrap.className = "score-cell-wrap";
 
-                    const input = document.createElement("input");
-                    input.className = "score-cell";
-                    input.type = "number";
-                    input.inputMode = "numeric";
-                    input.autocomplete = "off";
-                    input.placeholder = "—";
-                    input.dataset.handIndex = handIndex;
-                    input.dataset.playerIndex = playerIndex;
-                    input.dataset.playerId = p.id;
+                        const input = document.createElement("input");
+                        input.className = "score-cell";
+                        input.type = "number";
+                        input.inputMode = "numeric";
+                        input.autocomplete = "off";
+                        input.placeholder = "—";
+                        input.dataset.handIndex = handIndex;
+                        input.dataset.playerIndex = playerIndex;
+                        input.dataset.playerId = p.id;
 
-                    const s = hand.scores[p.id];
-                    input.value = s === undefined ? "" : s;
-                    input.disabled = game.status === "finished" || !isPlayerNamed(p);
+                        const s = hand.scores[p.id];
+                        input.value = s === undefined ? "" : s;
+                        input.disabled = game.status === "finished" || !isPlayerNamed(p);
 
-                    input.addEventListener("input", handleScoreInput);
-                    input.addEventListener("keydown", handleScoreKeyDown);
-                    input.addEventListener("blur", handleScoreBlur);
+                        input.addEventListener("input", handleScoreInput);
+                        input.addEventListener("keydown", handleScoreKeyDown);
+                        input.addEventListener("blur", handleScoreBlur);
 
-                    wrap.appendChild(input);
+                        wrap.appendChild(input);
+                        row.appendChild(wrap);
+                    }
 
                     if (handWagerWinner?.playerId === p.id) {
                         const payout = document.createElement("span");
@@ -3719,10 +3726,9 @@
                         wrap.appendChild(payout);
                     }
 
-                    row.appendChild(wrap);
                 });
 
-                container.appendChild(row);
+                if (!existing) container.appendChild(row);
             });
         }
         function renderTotals() {
@@ -3793,13 +3799,14 @@
         }
 
         function renderGameStatus() {
+            gameSounds.updateButtons();
             gameStatusElement.textContent = "scorecard";
 
             const dealerDisplay = $("dealerDisplay");
             const dealer = game.players.find(player => player.id === game.dealerId);
             if (dealerDisplay) dealerDisplay.textContent = dealer?.name?.trim().toUpperCase() || "—";
 
-            drawInvite();
+            updateInviteAvailability();
             persistGame();
             const gameFinished = game.status === "finished";
             $("finishButton").textContent = gameFinished ? "GAME ENDED & SAVED" : "END GAME";
@@ -3982,14 +3989,13 @@
                     const index = game.hands.length - 1;
                     queueEdit({kind:"hand",key:"h:"+index,index});
                 }
-                const editing = document.activeElement?.matches(".score-cell") ? document.activeElement : null;
-                const restoreFocus = editing && [editing.dataset.handIndex, editing.dataset.playerIndex];
-                renderGame();
+                renderHands(scorecardElement.querySelector(".score-scroll-area"), handIndex);
+                updateTotalsOnly();
+                renderGameStatus();
+                renderGameTimer();
 
                 const continueGame = () => {
                     if (winner) showWinnerPopup();
-                    else if (restoreFocus) focusScoreCell(...restoreFocus);
-                    else focusScoreCell(Math.min(handIndex + 1, game.hands.length - 1), 0);
                 };
                 if (!modalBackdrop.classList.contains("hidden")) return;
                 if (needsHandTiebreak(completedHand)) openHandTiebreak(completedHand, continueGame);
@@ -4260,6 +4266,10 @@
             };
         }
 
+        function johnIsPlaying() {
+            return !!game?.players?.some(p => p.name?.trim().toLowerCase() === "john");
+        }
+
         const gameSounds = (() => {
             let context = null;
             let enabled = true;
@@ -4285,7 +4295,7 @@
                 soundButton.textContent = `Sound: ${enabled ? "On" : "Off"}`;
                 soundButton.setAttribute("aria-pressed", String(enabled));
                 const statsButton = document.querySelector('.nav-btn[data-page="stats"]');
-                if (statsButton) statsButton.textContent = johnMode ? "STATS 🔥" : "STATS";
+                if (statsButton) statsButton.textContent = johnMode && johnIsPlaying() ? "STATS 🔥" : "STATS";
             }
 
             function toggleJohnModeFromLogo() {
@@ -4355,7 +4365,7 @@
                     unlock();
                     const buffers = await loadReactionBuffers();
                     if (!buffers || !context || context.state !== "running") return;
-                    const shouldBoo = johnMode && winnerName.trim().toLowerCase() !== "john";
+                    const shouldBoo = johnMode && johnIsPlaying() && winnerName.trim().toLowerCase() !== "john";
                     const source = context.createBufferSource();
                     const gain = context.createGain();
                     source.buffer = shouldBoo ? buffers.boo : buffers.cheer;
@@ -4395,6 +4405,18 @@
             updateButtons();
             return {
                 playWin,
+                updateButtons,
+                playRecord() {
+                    if (!enabled) return;
+                    try {
+                        unlock();
+                        if (!context) return;
+                        const t = context.currentTime;
+                        tone(1046.5, t, 0.75, 0.13);
+                        tone(2093, t, 0.4, 0.045);
+                        tone(2804, t, 0.19, 0.02);
+                    } catch { }
+                },
                 resetJohnMode,
                 toggleJohnModeFromLogo,
                 isController: () => isJohnController,
@@ -4441,7 +4463,7 @@
             if (pendingTie) return openHandTiebreak(pendingTie, showWinnerPopup);
             const winner = determineWinner() || determineLeader();
             if (!winner) return;
-            const johnModeActive = gameSounds.isJohnModeEnabled();
+            const johnModeActive = gameSounds.isJohnModeEnabled() && johnIsPlaying();
             const johnWon = winner.name.trim().toLowerCase() === "john";
             const johnDisapproved = johnModeActive && !johnWon;
             const johnTriumph = johnModeActive && johnWon;
@@ -4645,29 +4667,37 @@
             const match = /^#join=(\d{3})\.([0-9]{1,18}|[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12})$/i.exec(hash);
             return match && { code: match[1], id: match[2] };
         }
-        function drawInvite() {
-            const button = $("invite");
-            button.hidden = !game || game.status === "finished" || game.gameCode == null || !window.gameQR;
-            if (button.hidden) return;
-            const link = inviteUrl(game);
-            if (button.dataset.link === link) return;
-            button.innerHTML = gameQR(link);
-            button.dataset.link = link;
+        function canInvite() {
+            return game && game.status !== "finished" && game.gameCode != null;
+        }
+        function updateInviteAvailability() {
+            gameMenu.querySelector('[data-action="join"]').disabled = !canInvite();
+            if (!canInvite() && modalCard.querySelector(".invite-copy")) closeModal();
         }
         function expandInvite() {
+            if (!canInvite()) return;
             const link = inviteUrl(game);
-            openModal('<div class="modal-head"><h3>Scan to join</h3><button class="close-btn" aria-label="Close">×</button></div>' +
-                '<div class="invite-large">' + gameQR(link) + '</div>' +
-                '<p class="invite-note">Open your camera and tap the link to join this game. Anyone with the link can edit scores.</p>' +
-                '<button class="invite-copy">Copy game link</button>');
+            const qr = window.gameQR ? '<div class="invite-large">' + gameQR(link) + '</div>' : '';
+            openModal('<div class="modal-head"><h3>Join Game</h3><button class="close-btn" aria-label="Close">×</button></div>' +
+                qr + '<p class="invite-note">' +
+                (qr ? 'Scan with another phone’s camera or share the link. ' : '') +
+                'Anyone with the link can join and edit scores.</p>' +
+                (navigator.share ? '<button class="invite-share">Share Game Link</button>' : '') +
+                '<button class="invite-copy">Copy Link</button>');
             modalCard.querySelector(".close-btn").onclick = closeModal;
+            const share = modalCard.querySelector(".invite-share");
+            if (share) share.onclick = async () => {
+                try { await navigator.share({title:"Gin 500", url:link}); }
+                catch (error) {
+                    if (error.name !== "AbortError") share.textContent = "Sharing unavailable · use Copy Link";
+                }
+            };
             modalCard.querySelector(".invite-copy").onclick = async e => {
                 const button = e.currentTarget;
                 try { await navigator.clipboard.writeText(link); button.textContent = "Link copied"; }
                 catch { prompt("Copy this game link", link); }
             };
         }
-        $("invite").onclick = expandInvite;
         window.addEventListener("hashchange", () => {
             if (location.hash.startsWith("#join=")) location.reload();
         });
@@ -4695,6 +4725,7 @@
         }
         function celebrate(lines) {
             if (!lines.length) return;
+            gameSounds.playRecord();
             const toast = $("recordToast");
             clearTimeout(recordTimeout);
             toast.replaceChildren();
@@ -4938,7 +4969,8 @@
             const a = b.dataset.action;
 
             if (a === "players" && !onlineOnly()) return;
-            if (a === "pause") await togglePauseGame();
+            if (a === "join") expandInvite();
+            else if (a === "pause") await togglePauseGame();
             else if (a === "players") openPlayerListManager();
             else if (a === "remove-player") removePlayer();
             else if (a === "theme") openThemePicker();
@@ -5538,7 +5570,10 @@
                 if (activeScore) {
                     if (activeScore.dataset.remoteRefreshPending !== "true") {
                         activeScore.dataset.remoteRefreshPending = "true";
-                        activeScore.addEventListener("blur", () => scheduleRemoteRefresh(), { once: true });
+                        activeScore.addEventListener("blur", () => {
+                            delete activeScore.dataset.remoteRefreshPending;
+                            scheduleRemoteRefresh();
+                        }, { once: true });
                     }
                     return;
                 }
@@ -5591,6 +5626,10 @@
             playDetectedWinnerSound();
         }
         function applyRealtimePlayer(payload) {
+            if (document.activeElement?.matches(".score-cell")) {
+                scheduleRemoteRefresh();
+                return;
+            }
             const row = payload.new?.id ? payload.new : payload.old;
             if (!row) return;
             if (book.edits.length) { needsRefresh = true; return; }
@@ -5614,7 +5653,7 @@
             }
             if (payload.eventType === "DELETE") {
                 game.status = "finished";
-                drawInvite();
+                updateInviteAvailability();
                 stopGameTimer();
                 $("finishButton").textContent = "GAME ENDED & DELETED";
                 $("finishButton").disabled = true;
